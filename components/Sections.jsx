@@ -5,8 +5,9 @@ import Photo, { hasPhoto } from "./Photo";
 import BookForm, { PlanButton } from "./BookForm";
 import {
   BRAND, categories, pillars, journey, feel, faqs, trials, packages, addons, nannySteps, nannyTrust,
-  inr, wa, CONTACT, COMPANY, AREAS,
+  inr, wa, CONTACT, COMPANY, AREAS, OPEN_CITY, CITY_LINE, actionOf, ACTION_LABEL,
 } from "@/lib/data";
+import { content, generalSteps, DISCLAIMER } from "@/lib/content";
 
 export function Head({ eyebrow, title, text }) {
   return (
@@ -38,13 +39,14 @@ export function Hero() {
     <section className="hero" id="top">
       <div className={"container hero-grid" + (photo ? " with-photo" : "")}>
         <div>
-          <p className="kicker">The parenthood company · Bengaluru</p>
+          <p className="kicker">The parenthood company · {OPEN_CITY}</p>
           <h1>{BRAND.tagline}</h1>
           <p className="lead">{BRAND.welcome}</p>
           <div className="cta-row">
             <Link className="btn" href="/#services">EXPLORE SERVICES</Link>
-            <Link className="btn btn-ghost" href="/contact#book">TALK TO US</Link>
+            <Link className="btn btn-ghost" href="/contact?mode=enquire#book">ENQUIRE</Link>
           </div>
+          <p className="city-pill"><span className="dot" />Now open in {OPEN_CITY}. All services available.</p>
         </div>
         {photo && <div className="hero-photo"><Photo name="hero" alt="A family enjoying parenthood together" ratio="4 / 5" priority /></div>}
       </div>
@@ -103,6 +105,27 @@ export function Services() {
   );
 }
 
+export function CityBand() {
+  return (
+    <section className="section">
+      <div className="container city-band">
+        <div>
+          <p className="kicker">Where we operate</p>
+          <h2>City by city, starting with Bengaluru</h2>
+          <p className="sub" style={{ margin: ".75rem 0 0" }}>
+            Little Heaven operates city by city so that every service is delivered properly. Right now, <b>all of our services are open in {OPEN_CITY}</b>. We'll open in more cities as we grow.
+          </p>
+        </div>
+        <div>
+          <p className="city-tag"><span className="dot" />Open now · {OPEN_CITY}</p>
+          <ul className="chips">{AREAS.map((a) => <li key={a}>{a}</li>)}</ul>
+          <p className="muted" style={{ marginTop: "1rem" }}>Not in Bengaluru? <a className="src" target="_blank" rel="noopener" href={wa("Hi Little Heaven, please let me know when you open in my city.")}>Tell us your city ↗</a></p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Discovery({ compact = false }) {
   return (
     <section className="section" id="discover">
@@ -139,7 +162,7 @@ export function EssentialsSoon() {
     <section className="section">
       <div className="container soon-band">
         <div>
-          <span className="badge" style={{ background: "#fff", color: "#5C4533" }}>Coming soon</span>
+          <span className="badge" style={{ background: "#fff", color: "#142D52" }}>Coming soon</span>
           <h2 style={{ marginTop: ".75rem" }}>Mother &amp; Baby Essentials</h2>
         </div>
         <div>
@@ -172,7 +195,7 @@ export function CTA() {
         <p>From caring for your little one to discovering their interests, nurturing their talents and creating meaningful family experiences, we're here for every step of parenthood.</p>
         <div className="cta-row center-row">
           <Link className="btn btn-light" href="/#services">EXPLORE SERVICES</Link>
-          <Link className="btn btn-ghost light" href="/contact#book">TALK TO US</Link>
+          <Link className="btn btn-ghost light" href="/contact?mode=enquire#book">ENQUIRE NOW</Link>
         </div>
       </div>
     </section>
@@ -211,7 +234,7 @@ export function ServiceRows({ category }) {
                   ? <a className="btn btn-ghost" target="_blank" rel="noopener" href={wa(`Hi Little Heaven, please notify me when ${s.title} launches.`)}>NOTIFY ME</a>
                   : s.detail
                     ? <Link className="btn" href="#nanny-care">SEE TRIALS &amp; PACKAGES</Link>
-                    : <PlanButton plan={`${category.title} – ${s.title}`} className="btn">ENQUIRE</PlanButton>}
+                    : <PlanButton plan={`${category.title} – ${s.title}`} mode={actionOf(s)} className={"btn" + (actionOf(s) === "enquire" ? " btn-ghost" : "")}>{ACTION_LABEL[actionOf(s)]}</PlanButton>}
               </div>
             </article>
           ))}
@@ -262,7 +285,7 @@ export function Trial() {
               <p className="muted">{t.sub}</p>
               <p className="price">{inr(t.price)} <small>for 4 days</small></p>
               <ul className="plain">{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              <PlanButton plan={t.plan} className={"btn" + (t.popular ? " btn-light" : "")}>BOOK THIS TRIAL</PlanButton>
+              <PlanButton plan={t.plan} mode="book" className={"btn" + (t.popular ? " btn-light" : "")}>BOOK THIS TRIAL</PlanButton>
             </article>
           ))}
         </div>
@@ -281,7 +304,7 @@ export function Packages() {
             <article key={p.n} id={`package-${p.n}`} className="row">
               <div className="row-title"><span className="num">0{p.n}</span><h3>{p.title}</h3></div>
               <ul className="plain">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              <PlanButton plan={p.plan} className="btn btn-ghost">GET A QUOTE</PlanButton>
+              <PlanButton plan={p.plan} mode="enquire" className="btn btn-ghost">ENQUIRE FOR A QUOTE</PlanButton>
             </article>
           ))}
         </div>
@@ -309,6 +332,80 @@ export function Addons() {
   );
 }
 
+/* ---------------- Category extras (guide, milestones, FAQs) ---------------- */
+
+export function HowItWorks() {
+  return (
+    <section className="section tint">
+      <div className="container">
+        <Head eyebrow="How it works" title="Simple, from first message" />
+        <ol className="steps">
+          {generalSteps.map(([t, d], i) => (
+            <li key={t}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="muted">{d}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function Guide({ slug }) {
+  const c = content[slug];
+  if (!c?.facts) return null;
+  return (
+    <section className="section">
+      <div className="container">
+        <Head eyebrow="Good to know" title={c.factsTitle} />
+        <div className="facts-grid">
+          {c.facts.map((x) => (
+            <article key={x.title} className="fact">
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
+              <a className="src" href={x.src[1]} target="_blank" rel="noopener">Source: {x.src[0]} ↗</a>
+            </article>
+          ))}
+        </div>
+        {c.tips && (
+          <div className="tips">
+            <h3>{c.tips.title}</h3>
+            <ul className="plain">{c.tips.items.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        )}
+        <p className="fine-print">{DISCLAIMER}</p>
+      </div>
+    </section>
+  );
+}
+
+export function Milestones({ slug }) {
+  const m = content[slug]?.milestones;
+  if (!m) return null;
+  return (
+    <section className="section tint">
+      <div className="container">
+        <Head eyebrow="Watching them grow" title={m.title} text={m.text} />
+        <ul className="chips">{m.ages.map((a) => <li key={a}>{a}</li>)}</ul>
+        <p style={{ marginTop: "1.5rem" }}><a className="src" href={m.src[1]} target="_blank" rel="noopener">Source: {m.src[0]} ↗</a></p>
+      </div>
+    </section>
+  );
+}
+
+export function CategoryFAQ({ slug }) {
+  const faqs = content[slug]?.faqs;
+  if (!faqs) return null;
+  return (
+    <section className="section">
+      <div className="container narrow">
+        <Head eyebrow="FAQs" title="Common questions" />
+        {faqs.map(([q, a]) => (
+          <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{a}</p></details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- Other pages ---------------- */
 
 export function FAQ() {
@@ -328,7 +425,7 @@ export function Book() {
   return (
     <section className="section tint" id="book">
       <div className="container narrow">
-        <Head eyebrow="Book or enquire" title="Let's get you started" text="Share your details and we'll continue on WhatsApp." />
+        <Head eyebrow="Book or enquire" title="Let's get you started" text="Book a fixed-price service, or send an enquiry and we'll come back with details. Either way, we continue on WhatsApp." />
         <BookForm />
       </div>
     </section>
@@ -352,14 +449,14 @@ export function AboutStory() {
         <div className="container narrow prose">
           <h2>What makes us different</h2>
           <p>Traditional providers often focus on one service or one stage of childcare. Little Heaven brings multiple parenting needs together in one trusted ecosystem and builds a long-term relationship with families. Our focus is broader than childcare: it includes care, wellness, childhood development, discovery of interests, skill-building, family lifestyle and meaningful experiences.</p>
-          <p>We serve families across {AREAS.join(", ")} and the rest of Bengaluru.</p>
+          <p>We operate city by city, and all of our services are open in {OPEN_CITY}. We serve families across {AREAS.join(", ")} and the rest of Bengaluru.</p>
         </div>
       </section>
       <section className="section">
         <div className="container narrow">
           <div className="philosophy">
             <h2>Parenting is not just about keeping a child healthy, safe and happy. It is also about helping them discover who they are, what they love and what they may want to become.</h2>
-            <p style={{ marginTop: "1rem", color: "#EFE7DB" }}>Little Heaven wants to be a bridge between a child's curiosity and the opportunities that can help nurture it, while supporting parents and the whole family along the way.</p>
+            <p style={{ marginTop: "1rem", color: "#DCE6F2" }}>Little Heaven wants to be a bridge between a child's curiosity and the opportunities that can help nurture it, while supporting parents and the whole family along the way.</p>
           </div>
         </div>
       </section>
@@ -394,6 +491,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p>{BRAND.tagline} {BRAND.motto}</p>
+          <p className="floc"><Icon name="pin" size={16} stroke={2} /> {CITY_LINE}</p>
           <p className="faddr"><b>{COMPANY.legal}</b><br />{COMPANY.address}<br />GSTIN: {COMPANY.gst}</p>
         </div>
         <div className="flinks">
@@ -402,9 +500,12 @@ export function Footer() {
         </div>
         <div className="flinks">
           <h4>Company</h4>
+          <Link href="/">Home</Link>
           <Link href="/about">About us</Link>
           <Link href="/faq">FAQs</Link>
           <Link href="/contact">Contact</Link>
+          <Link href="/contact?mode=book#book">Book a service</Link>
+          <Link href="/contact?mode=enquire#book">Make an enquiry</Link>
           <h4>Legal</h4>
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/terms">Terms of service</Link>
@@ -417,7 +518,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container areas">
-        <h4>Serving families across Bengaluru</h4>
+        <h4>Serving families across</h4>
         <p>{AREAS.join(" · ")}</p>
       </div>
       <p className="container fine">© 2026 {COMPANY.legal}. Our services do not replace emergency medical care.</p>

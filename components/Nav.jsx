@@ -1,38 +1,29 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
-import { categories, BRAND } from "@/lib/data";
-
-const links = [["About", "/about"], ["FAQs", "/faq"], ["Contact", "/contact"]];
+import Icon from "./Icon";
+import { categories, BRAND, OPEN_CITY } from "@/lib/data";
 
 export default function Nav() {
-  const [open, setOpen] = useState(false);
   const path = usePathname();
-  const close = () => setOpen(false);
   return (
     <header className="nav">
       <div className="promo">
-        <span>{BRAND.tagline}</span>
-        <Link href="/#services">EXPLORE SERVICES</Link>
+        <div className="container promo-in">
+          <span className="promo-loc"><Icon name="pin" size={14} stroke={2} />{OPEN_CITY} · All services open</span>
+          <span className="promo-msg">{BRAND.tagline} <Link href="/#services">EXPLORE SERVICES</Link></span>
+        </div>
       </div>
       <div className="nav-bar container">
         <Link href="/" aria-label="Little Heaven home"><Logo /></Link>
-        <nav className={"menu" + (open ? " open" : "")} aria-label="Main">
-          {links.map(([l, h]) => (
-            <Link key={h} href={h} className={path === h ? "active" : ""} onClick={close}>{l}</Link>
-          ))}
-          <div className="mobile-only">
-            {categories.map((c) => (
-              <Link key={c.slug} href={`/services/${c.slug}`} onClick={close}>{c.title}</Link>
-            ))}
-          </div>
-          <Link className="btn btn-sm" href="/contact#book" onClick={close}>BOOK / ENQUIRE</Link>
-        </nav>
-        <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span /><span /><span />
-        </button>
+        <div className="nav-right">
+          <span className="loc-pill" title="All services are open here">
+            <Icon name="pin" size={18} stroke={2} />
+            <span><b>Bengaluru</b><b className="st">, Karnataka</b></span>
+          </span>
+          <Link className="btn btn-sm" href="/contact?mode=book#book">BOOK NOW</Link>
+        </div>
       </div>
       <nav className="subnav" aria-label="Services">
         <div className="container">

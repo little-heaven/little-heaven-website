@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { categories, getCategory } from "@/lib/data";
-import { PageHero, ServiceRows, NannyCare, Discovery, EssentialsSoon, CTA } from "@/components/Sections";
+import { categories, getCategory, OPEN_CITY } from "@/lib/data";
+import { PageHero, ServiceRows, NannyCare, Discovery, EssentialsSoon, Guide, Milestones, HowItWorks, CategoryFAQ, CTA } from "@/components/Sections";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
@@ -19,11 +19,15 @@ export default async function Page({ params }) {
   if (!c) notFound();
   return (
     <>
-      <PageHero eyebrow="Little Heaven" title={c.title} text={c.intro} />
+      <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={c.title} text={c.intro} />
       <ServiceRows category={c} />
       {c.slug === "baby-care" && <NannyCare />}
       {c.discovery && <Discovery compact />}
       {c.slug === "products" && <EssentialsSoon />}
+      <Guide slug={c.slug} />
+      <Milestones slug={c.slug} />
+      <HowItWorks />
+      <CategoryFAQ slug={c.slug} />
       <CTA />
     </>
   );

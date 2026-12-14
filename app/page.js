@@ -1,4 +1,4 @@
-import { Hero, Pillars, Services, Discovery, GrowsWithYou, EssentialsSoon, Feel, CTA } from "@/components/Sections";
+import { Hero, Pillars, Services, CityBand, Discovery, GrowsWithYou, EssentialsSoon, Feel, CTA } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -6,6 +6,7 @@ export default function Home() {
       <Hero />
       <Pillars />
       <Services />
+      <CityBand />
       <Discovery />
       <GrowsWithYou />
       <EssentialsSoon />

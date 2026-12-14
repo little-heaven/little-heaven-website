@@ -1,12 +1,12 @@
-import { Quicksand, Fraunces } from "next/font/google";
+import { Nunito, Young_Serif } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Footer } from "@/components/Sections";
 import { SITE_URL, COMPANY, CONTACT, AREAS, categories } from "@/lib/data";
 
-const quicksand = Quicksand({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-quicksand", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
+const body = Nunito({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body", display: "swap" });
+const heading = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-heading", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,6 +29,7 @@ const jsonLd = {
   email: CONTACT.email,
   vatID: COMPANY.gst,
   address: { "@type": "PostalAddress", streetAddress: "No. 42, 2nd Floor, 100 Feet Road, Indiranagar", addressLocality: "Bengaluru", addressRegion: "Karnataka", postalCode: "560038", addressCountry: "IN" },
+  description: "Little Heaven operates city by city. All services are open in Bengaluru, Karnataka.",
   areaServed: [{ "@type": "City", name: "Bengaluru" }, ...AREAS.map((n) => ({ "@type": "Place", name: `${n}, Bengaluru` }))],
   makesOffer: categories.flatMap((c) => c.services.filter((s) => s.status === "available").map((s) => ({
     "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, category: c.title },
@@ -36,11 +37,11 @@ const jsonLd = {
   }))),
 };
 
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#8A6A40" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#142D52" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${quicksand.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${body.variable} ${heading.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Nav />

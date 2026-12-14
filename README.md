@@ -14,7 +14,7 @@ Marketing and enquiry website for **Little Heaven**, a parenthood company based 
 | Pillar | Covers |
 |---|---|
 | Care & Wellness | Baby Care, Mother Wellness, Consultations |
-| Growth & Experiences | Development, Children's Interests, Experiences |
+| Growth & Experiences | Play & Learning, Children's Interests, Family Moments |
 | Family & Lifestyle | Products, Community |
 
 **Discovery-to-growth journey:** Explore → Discover → Identify → Nurture → Develop. The aim is never to label a child or force a specialisation, only to offer exposure and encouragement.
@@ -29,6 +29,8 @@ Marketing and enquiry website for **Little Heaven**, a parenthood company based 
 - The architecture must scale to new services, memberships, product categories and locations.
 - **Mother & Baby Essentials is shown as "Coming Soon"**, never as an available service.
 
+**Operating model:** Little Heaven operates **city by city**. Right now **all services are open in Bengaluru, Karnataka**. The site says this in the header promo bar, hero, a dedicated "Where we operate" section on the home page, every service page, the about page, the FAQ, the contact page and the footer. More cities will be added as the company grows; add one to `CITIES` in [lib/data.js](lib/data.js).
+
 ---
 
 ## 2. Services
@@ -39,9 +41,9 @@ All services are planned and available except Products.
 |---|---|
 | **Baby Care** | **Nanny care** (day and 24-hr, 4-day trials, 3 packages, add-ons; the complete nanny offering), Baby hydrotherapy, Baby massage & sleep routine |
 | **Mother Wellness** | Postnatal mom care & massage, Breastfeeding & recovery guidance, Gentle postnatal movement & wellbeing |
-| **Development** | Cognitive & sensory play, Speech & communication, Toddler programmes, School-readiness |
+| **Play & Learning** | Cognitive & sensory play, Speech & communication, Toddler programmes, School-readiness |
 | **Consultations** | Nutrition (₹1,999), Online paediatric & gynaecologist (₹1,999), Lactation & sleep consultations |
-| **Experiences** | Family experiences, Parent & baby workshops, Milestone celebrations |
+| **Family Moments** | Family outings & activities, Parent & baby workshops, Milestone celebrations |
 | **Children's Interests** | Sports, Arts & creativity, Learning, Skills & emerging interests, Hobbies & specialised training |
 | **Products** | Mother & Baby Essentials (**Coming Soon**) |
 | **Community** | Parent circles & meetups, Expert talks & Q&As, Family assistance |
@@ -60,7 +62,7 @@ All services are planned and available except Products.
 | Language | JavaScript (JSX), path alias `@/` set in `jsconfig.json` |
 | Rendering | Fully **static** (SSG): every page is prerendered at build time |
 | Styling | Plain CSS in `app/globals.css` (CSS variables, no CSS framework) |
-| Fonts | `next/font/google`: **Fraunces** (headings) and **Quicksand** (body) |
+| Fonts | `next/font/google`: **Young Serif** (headings) and **Nunito** (body) |
 | Images | `next/image` via `components/Photo.jsx` (see section 6) |
 | SEO | Per-page metadata, JSON-LD (`Organization`), `sitemap.xml`, `robots.txt` |
 | Booking | No backend. The enquiry form opens a pre-filled **WhatsApp** message |
@@ -95,6 +97,7 @@ components/
   Photo.jsx Icon.jsx Logo.jsx
 lib/
   data.js              Single source of truth: brand copy, services, prices, FAQs, contact details
+  content.js           Per-category 'Good to know' facts (with source links), FAQs, milestones
 next.config.mjs        Redirects: /packages -> Baby Care nanny section, /addons -> Consultations
 ```
 
@@ -104,7 +107,7 @@ next.config.mjs        Redirects: /packages -> Baby Care nanny section, /addons 
 |---|---|
 | `/` | Hero, pillars, 8 service cards, discovery journey, "grows with the family", Essentials Coming Soon, brand promises |
 | `/services/baby-care` | Baby Care services plus the full **nanny care** block (steps, trials, packages, trust, add-ons) |
-| `/services/mother-wellness`, `development`, `consultations`, `experiences`, `childrens-interests`, `products`, `community` | One page per category with a service list and an enquire button |
+| `/services/mother-wellness`, `play-and-learning`, `consultations`, `family-moments`, `childrens-interests`, `products`, `community` | One page per category with a service list and an enquire button |
 | `/about` | The story, what makes us different, central philosophy |
 | `/faq`, `/contact`, `/privacy`, `/terms` | Supporting pages (privacy and terms are draft placeholders) |
 
@@ -115,6 +118,7 @@ next.config.mjs        Redirects: /packages -> Baby Care nanny section, /addons 
 Everything is data-driven from [lib/data.js](lib/data.js).
 
 - **Add a service:** add an object to a category's `services` array. It appears on that category page, in the booking-form dropdown, and in the JSON-LD offers automatically.
+- **Add page content:** add an entry in [lib/content.js](lib/content.js) with the same slug: `facts` (each with a source link), optional `tips`, `milestones`, and `faqs`.
 - **Add a category:** add an object to `categories` (`slug`, `title`, `icon`, `pillar`, `short`, `intro`, `services`). It gets a page, a nav link, a footer link, a home card and a sitemap entry automatically.
 - **Launch a coming-soon item:** change `status: "soon"` to `"available"`.
 - **Add a membership or location:** add a category or edit `AREAS` and `CONTACT`. The structure doesn't need to change.
@@ -140,11 +144,144 @@ Search for `TODO` and "dummy" in [lib/data.js](lib/data.js):
 
 - **Sticky bottom bar** on every page: *WhatsApp* (opens a WhatsApp chat) and *Chat with us* (jumps to the enquiry form).
 - **Navigation:** the main bar has About, FAQs, Contact and Book/Enquire. A services sub-nav lists the 8 categories (on mobile they are inside the menu).
-- **Enquiry flow:** every service's *Enquire* button opens `/contact?plan=...#book` with that service pre-selected. Submitting opens WhatsApp with the details filled in.
+- **Book vs Enquire:** each service shows the action the client will actually take. **Book Now** for fixed-price services (nanny trials, priced consultations), **Enquire** for services that need a conversation (packages, pricing on enquiry), **Notify Me** for coming-soon items. The rule is `actionOf()` in [lib/data.js](lib/data.js); set `action: "book"` on a service to make it directly bookable. Buttons open `/contact?plan=...&mode=book|enquire#book`; the form pre-selects the service and mode, and has a Book / Enquire toggle. Booking adds a preferred start date. Submitting opens WhatsApp with "I'd like to BOOK…" or "I'd like to ENQUIRE about…".
 
 ---
 
-## 8. Git
+## 8. Page content and sources
+
+Each service page has: intro, service list with enquiry buttons, a sourced **Good to know** section, **How it works**, and **FAQs**. Play & Learning also has a milestone check-in section, and Consultations has "questions worth bringing". The facts are short paraphrases of public guidance, each linked to its source on the page. They are general information, not medical advice (a disclaimer appears on each page).
+
+| Topic | Source |
+|---|---|
+| Safe sleep, sleep products | [AAP – A Parent's Guide to Safe Sleep](https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx) |
+| Tummy time, screens, active play | [WHO – Guidelines for children under 5](https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age) · [WHO – Sit less, play more](https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more) |
+| Postnatal check-ups, first bath | [WHO – Postnatal care, 2022](https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth) · [WHO – 2013 recommendations](https://www.ncbi.nlm.nih.gov/books/NBK190090/) |
+| Maternal mental health | [WHO – Maternal mental health](https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health) |
+| Breastfeeding | [WHO – Infant and young child feeding](https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding) |
+| Starting solids | [WHO – Complementary feeding guideline](https://www.who.int/publications/i/item/9789240081864) |
+| Developmental milestones, screening | [CDC – Developmental milestones](https://www.cdc.gov/ncbddd/actearly/milestones/) |
+| Play and early learning | [UNICEF](https://www.unicef.org/zimbabwe/stories/development-young-child-stimulation-and-early-learning-make-world-difference) · [Head Start](https://headstart.gov/publication/playful-fun-learning-environments-infants-toddlers) · [OECD](https://www.oecd.org/en/publications/quality-early-childhood-education_cd5ca149-en/full-report/component-2.html) |
+| Sampling sports, late specialisation | [Johns Hopkins](https://www.hopkinsmedicine.org/health/conditions-and-diseases/sports-injuries/youth-sport-specialization) · [AAP 2019](https://www.aap.org/en/news-room/news-releases/aap/2019/aap-encourages-organized-sports-for-the-fun-of-it/) |
+| Peer support for parents | [Scottish Government evidence review](https://www.gov.scot/publications/peer-support-perinatal-mental-health-review-evidence-provision-scotland-internship-project-report/pages/2) |
+
+Guidance changes over time; re-check the links before launch and when updating.
+
+---
+
+## 9. Developer brief (source document, full content)
+
+*Little Heaven | Website Developer Brief: "Little Heaven: Everything Parenthood Needs. In One Place." Parenthood Company, Brand Concept & Website Developer Brief. Care. Discover. Nurture. Grow. A guide to understanding what Little Heaven stands for, the experience it wants to create for families, and the direction the website should communicate.*
+
+### 1. The story behind Little Heaven
+
+Parenthood is one of life's most beautiful journeys, but it can also be overwhelming. From the moment a baby joins a family, parents face new questions, responsibilities, decisions and experiences. They need guidance, trusted support, reliable services, meaningful activities and people they can depend on.
+
+Today, these needs are often scattered across different providers. Parents may have to search separately for childcare, baby and mother wellness, consultations, developmental activities, trusted products, grooming, learning opportunities and family support.
+
+**We believe parenthood deserves something better.**
+
+Little Heaven was created not simply as a nanny service provider, but as a parenthood company: a trusted ecosystem where families can discover, access and experience support throughout their parenting journey.
+
+### 2. What exactly is Little Heaven?
+
+**Little Heaven is a parenthood-focused service and lifestyle platform** that brings together baby care, mother wellness, expert consultations, developmental activities, children's interests and skill-building opportunities, trusted baby products, family experiences and parent community.
+
+We do not just want to help parents take care of their babies. We want to help families enjoy parenthood and give children opportunities to explore, learn and grow.
+
+**Our three core pillars**
+
+- **Care & Wellness:** Supporting mothers and babies through trusted care services, wellness programmes, consultations and professional assistance.
+- **Growth & Experiences:** Helping children explore, learn and develop through age-appropriate activities such as art, music, cognitive play, speech and communication activities, toddler programmes and school-readiness experiences.
+- **Family & Lifestyle:** Making family life easier and more enjoyable through trusted baby products, family assistance, social gatherings, parent communities and memorable family experiences.
+
+### 3. Discovering every child's potential
+
+Every child is unique. Some show an early interest in sports, others in music, art, dance, communication, technology, problem-solving or learning. Parents may notice these interests but not know how to recognise a child's strengths, explore them further or find suitable opportunities to nurture them.
+
+**This is another gap Little Heaven wants to fill.**
+
+We envision Little Heaven helping parents and children explore different fields, notice what a child enjoys and support those interests through age-appropriate activities, suitable instructors, mentors and structured programmes.
+
+**Areas children can explore**
+
+- **Sports & physical abilities:** Sports, movement, coordination, discipline and teamwork.
+- **Arts & creativity:** Drawing, painting, music, dance, crafts and other creative interests.
+- **Learning & intellectual development:** Curiosity, cognitive development, communication, problem-solving and early learning.
+- **Skills & emerging interests:** Technology, science, public speaking, creative thinking and other areas children may enjoy exploring.
+- **Hobbies & specialised training:** Connecting children with appropriate classes, coaches, instructors and mentors to develop interests over time.
+
+**The discovery-to-growth journey**
+
+1. **Explore:** Introduce children to a range of age-appropriate activities and experiences.
+2. **Discover:** Observe their interests, preferences, strengths and enthusiasm.
+3. **Identify:** Help parents understand which activities and fields their children naturally enjoy.
+4. **Nurture:** Connect children with suitable classes, mentors, coaches and learning opportunities.
+5. **Develop:** Support consistent practice, skill development and long-term growth as interests evolve.
+
+The intention is not to label children, force a specialisation or decide their future too early. It is to offer exposure, encouragement and opportunities so children can discover their own paths.
+
+### 4. The bigger vision
+
+We want Little Heaven to become a brand parents associate with every important stage of their parenting journey, not only when they need childcare.
+
+A family might first join when their baby is very young. As the child grows, the family can continue to find care and wellness support, developmental activities, learning and hobby opportunities, community experiences, family assistance and carefully selected products.
+
+**As the baby grows, Little Heaven grows with the family.**
+
+### 5. What makes Little Heaven different?
+
+Traditional providers often focus on one service or one stage of childcare. Little Heaven aims to bring multiple parenting needs together in one trusted ecosystem and build a long-term relationship with families.
+
+Our focus is broader than childcare: it includes care, wellness, childhood development, discovery of interests, skill-building, family lifestyle and meaningful experiences.
+
+### 6. What we want parents to feel
+
+- This is a place created for parents and families.
+- I can find trusted support for my baby and myself.
+- My child's development, interests and experiences matter here.
+- I can discover services without searching across multiple platforms.
+- This brand understands both the challenges and joys of parenthood.
+- I can connect with a community of parents like me.
+
+### 7. Website message and brand language
+
+**Welcome to Little Heaven.**
+
+**Everything Parenthood Needs. In One Place.**
+
+From your baby's first days to their growing milestones, we're here to make your parenting journey easier, happier and more meaningful.
+
+**Care. Discover. Nurture. Grow.**
+
+From caring for your little one to discovering their interests, nurturing their talents and creating meaningful family experiences, we're here for every step of parenthood.
+
+### 8. Direction for the website developer
+
+The website should **not** look like a typical nanny agency, babysitting website or childcare recruitment platform. It should feel like a premium parenthood ecosystem and lifestyle brand.
+
+- **Brand positioning:** Present Little Heaven as a parenthood company, not just a nanny or childcare service.
+- **Visual identity:** Warm, premium, elegant, welcoming and family-oriented.
+- **Navigation:** Make it easy to discover Baby Care, Mother Wellness, Development, Consultations, Experiences, Children's Interests, Products and Community.
+- **Service discovery:** Give each available service a clear description and a straightforward booking or enquiry journey.
+- **Scalability:** Build the website architecture to accommodate new services, memberships, product categories and locations as the company grows.
+- **Future offerings:** Present Mother & Baby Essentials as a 'Coming Soon' offering, not as a currently available service.
+
+> **Note:** the brief's navigation names *Development* and *Experiences* were renamed on the site to **Play & Learning** and **Family Moments** at the client's request, because the originals were too broad.
+
+### 9. The central philosophy
+
+Parenting is not just about keeping a child healthy, safe and happy. It is also about helping them discover who they are, what they love and what they may want to become.
+
+Parents should not have to independently search for every class, coach, mentor, service or developmental opportunity. Little Heaven wants to become a bridge between a child's curiosity and the opportunities that can help nurture it.
+
+Our ambition is to support a child's journey from their first milestones to discovering passions, developing skills and building confidence, while supporting parents and the whole family along the way.
+
+**LITTLE HEAVEN: WE ARE NOT JUST BUILDING A SERVICE PLATFORM. WE ARE BUILDING A WORLD AROUND PARENTHOOD.**
+
+---
+
+## 10. Git
 
 ```bash
 git remote -v   # origin -> https://github.com/little-heaven/little-heaven-website.git

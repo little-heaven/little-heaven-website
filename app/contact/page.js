@@ -5,7 +5,7 @@ export const metadata = { title: "Contact & Enquiries", description: "Book a cal
 export default function Page() {
   return (
     <>
-      <PageHero title="Get in" em="touch" text="Talk to our care team or leave your details and we'll reach out on WhatsApp." />
+      <PageHero title="Get in" em="touch" text="All services are open in Bengaluru, Karnataka. Talk to our team or leave your details and we'll reach out on WhatsApp." />
       <ContactInfo />
       <Book />
     </>
