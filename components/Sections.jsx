@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Icon from "./Icon";
 import Logo from "./Logo";
+import Illo from "./Illo";
 import Photo, { hasPhoto } from "./Photo";
+import { photoAlt } from "@/lib/photos";
 import BookForm, { PlanButton } from "./BookForm";
 import {
   BRAND, categories, pillars, journey, feel, faqs, trials, packages, addons, nannySteps, nannyTrust,
@@ -19,13 +21,17 @@ export function Head({ eyebrow, title, text }) {
   );
 }
 
-export function PageHero({ title, em, text, eyebrow }) {
+export function PageHero({ title, em, text, eyebrow, image }) {
+  const photo = image && hasPhoto(image);
   return (
     <section className="page-hero">
-      <div className="container">
-        {eyebrow && <p className="kicker">{eyebrow}</p>}
-        <h1>{title} {em}</h1>
-        {text && <p className="lead">{text}</p>}
+      <div className={"container" + (photo ? " ph-grid" : "")}>
+        <div>
+          {eyebrow && <p className="kicker">{eyebrow}</p>}
+          <h1>{title} {em}</h1>
+          {text && <p className="lead">{text}</p>}
+        </div>
+        {photo && <div className="ph-photo"><Photo name={image} alt={photoAlt(image)} ratio="4 / 3" priority sizes="(min-width:768px) 40vw, 100vw" /></div>}
       </div>
     </section>
   );
@@ -48,7 +54,7 @@ export function Hero() {
           </div>
           <p className="city-pill"><span className="dot" />Now open in {OPEN_CITY}. All services available.</p>
         </div>
-        {photo && <div className="hero-photo"><Photo name="hero" alt="A family enjoying parenthood together" ratio="4 / 5" priority /></div>}
+        {photo && <div className="hero-photo"><Photo name="hero" alt={photoAlt("hero")} ratio="4 / 5" priority /></div>}
       </div>
       <div className="container facts">
         <div><b>Care.</b><span>Trusted support for baby and mother</span></div>
@@ -70,6 +76,7 @@ export function Pillars() {
             const cats = categories.filter((c) => c.pillar === p.id);
             return (
               <article key={p.id} className="pillar">
+                {hasPhoto(`pillar-${p.id}`) && <Photo name={`pillar-${p.id}`} alt={photoAlt(`pillar-${p.id}`)} ratio="4 / 3" sizes="(min-width:768px) 33vw, 100vw" />}
                 <h3>{p.title}</h3>
                 <p className="muted">{p.text}</p>
                 <p>{cats.map((c, i) => (
@@ -84,22 +91,103 @@ export function Pillars() {
   );
 }
 
+const NEEDS = [
+  { label: "A nanny", sub: "Trial from ₹3,499", icon: "nanny", href: "/services/baby-care#nanny-care" },
+  { label: "Mum recovery", sub: "Postnatal care", icon: "mum", href: "/services/mother-wellness" },
+  { label: "Doctor advice", sub: "Online, ₹1,999", icon: "doctor", href: "/services/consultations" },
+  { label: "Toddler play", sub: "Classes & activities", icon: "toddler", href: "/services/play-and-learning" },
+  { label: "Meet parents", sub: "Circles & talks", icon: "parents", href: "/services/community" },
+];
+
+export function StartHere() {
+  return (
+    <section className="starthere" aria-label="What do you need today?">
+      <div className="container">
+        <h2 className="h-sm">What do you need today?</h2>
+        <div className="need-row">
+          {NEEDS.map((n) => (
+            <Link key={n.label} href={n.href} className="need">
+              <Illo name={n.icon} size={52} />
+              <b>{n.label}</b><small>{n.sub}</small>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Short status line for a category tile: price if there is one, else the action.
+function tileStatus(c) {
+  if (c.services.every((s) => s.status === "soon")) return { text: "Coming soon", soon: true };
+  const prices = c.services.map((s) => s.price).filter(Boolean);
+  if (c.slug === "baby-care") prices.push(...trials.map((t) => t.price));
+  return prices.length ? { text: `From ${inr(Math.min(...prices))}` } : { text: "Enquire" };
+}
+
 export function Services() {
   return (
     <section className="section tint" id="services">
       <div className="container">
-        <Head eyebrow="Services" title="Everything in one place" text="Choose an area to see what's available and how to book." />
-        <div className="cat-grid">
-          {categories.map((c) => (
-            <Link key={c.slug} href={`/services/${c.slug}`} className="card cat">
-              <span className="ico"><Icon name={c.icon} /></span>
-              <h3>{c.title}</h3>
-              <p className="muted">{c.short}</p>
-              {c.services.some((s) => s.status === "soon") && c.services.every((s) => s.status === "soon") && <span className="badge soon">Coming soon</span>}
-              <span className="go">EXPLORE →</span>
-            </Link>
-          ))}
+        <Head eyebrow="Services" title="Everything in one place" text="Tap an area to see what's available and how to book." />
+        <div className="tile-grid">
+          {categories.map((c) => {
+            const st = tileStatus(c);
+            return (
+              <Link key={c.slug} href={`/services/${c.slug}`} className="tile">
+                <Illo name={c.slug} size={64} />
+                <h3>{c.title}</h3>
+                <p className="muted">{c.short}</p>
+                <span className={"tile-chip" + (st.soon ? " soon" : "")}>{st.text}</span>
+              </Link>
+            );
+          })}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// "Popular with new parents": quick list, each row has one clear action (like a transaction list).
+const POPULAR = [
+  { trial: 0, icon: "baby-care", sub: "4-day trial, daytime care" },
+  { trial: 1, icon: "baby-care", sub: "4-day trial, including nights" },
+  { cat: "consultations", id: "consult", sub: "Video consult from home" },
+  { cat: "mother-wellness", id: "postnatal-care", sub: "Recovery support at home" },
+  { cat: "play-and-learning", id: "toddler", sub: "Play-led programmes" },
+  { cat: "products", id: "essentials", sub: "Launching soon" },
+];
+
+export function PopularList() {
+  const rows = POPULAR.map((p) => {
+    if (p.trial !== undefined) {
+      const t = trials[p.trial];
+      return { key: t.id, icon: p.icon, title: `${t.name} trial`, sub: p.sub, price: inr(t.price), mode: "book", href: `/contact?plan=${encodeURIComponent(t.plan)}&mode=book#book` };
+    }
+    const c = categories.find((x) => x.slug === p.cat);
+    const sv = c.services.find((x) => x.id === p.id);
+    const mode = actionOf(sv);
+    return {
+      key: sv.id, icon: c.slug, title: sv.title, sub: p.sub, price: sv.price ? inr(sv.price) : "", mode,
+      href: mode === "notify" ? wa(`Hi Little Heaven, please notify me when ${sv.title} launches.`) : `/contact?plan=${encodeURIComponent(`${c.title} – ${sv.title}`)}&mode=${mode}#book`,
+      ext: mode === "notify",
+    };
+  });
+  return (
+    <section className="section">
+      <div className="container narrow">
+        <Head eyebrow="Popular" title="Popular with new parents" />
+        <ul className="pop-list">
+          {rows.map((r) => (
+            <li key={r.key}>
+              <Illo name={r.icon} size={44} />
+              <div className="pop-t"><b>{r.title}</b><small>{r.sub}{r.price && ` · ${r.price}`}</small></div>
+              {r.ext
+                ? <a className="pop-act soon" target="_blank" rel="noopener" href={r.href}>{ACTION_LABEL[r.mode]}</a>
+                : <Link className={"pop-act " + r.mode} href={r.href}>{ACTION_LABEL[r.mode]}</Link>}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -171,6 +259,25 @@ export function EssentialsSoon() {
             <a className="btn btn-light" target="_blank" rel="noopener" href={wa("Hi Little Heaven, please notify me when Mother & Baby Essentials launches.")}>NOTIFY ME</a>
           </p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const HOME_QA = ["What is Little Heaven?", "Which cities do you operate in?", "How do I book a service?", "How does the nanny trial work?", "Will you push my child into one activity?"];
+export const homeFaqs = () => HOME_QA.map((q) => faqs.find((f) => f[0] === q)).filter(Boolean);
+
+export function QuickAnswers() {
+  return (
+    <section className="section">
+      <div className="container narrow">
+        <Head eyebrow="Quick answers" title="The short version" />
+        <dl className="qa">
+          {homeFaqs().map(([q, a]) => (
+            <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+          ))}
+        </dl>
+        <More href="/faq">SEE ALL FAQS</More>
       </div>
     </section>
   );
@@ -502,6 +609,7 @@ export function Footer() {
           <h4>Company</h4>
           <Link href="/">Home</Link>
           <Link href="/about">About us</Link>
+          <Link href="/blog">The Journal</Link>
           <Link href="/faq">FAQs</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/contact?mode=book#book">Book a service</Link>

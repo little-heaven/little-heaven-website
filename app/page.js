@@ -1,16 +1,20 @@
-import { Hero, Pillars, Services, CityBand, Discovery, GrowsWithYou, EssentialsSoon, Feel, CTA } from "@/components/Sections";
+import { Hero, StartHere, Services, PopularList, HowItWorks, Pillars, CityBand, Discovery, QuickAnswers, homeFaqs, CTA } from "@/components/Sections";
+import JsonLd from "@/components/JsonLd";
+import { faqLd } from "@/lib/seo";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqLd(homeFaqs())} />
       <Hero />
-      <Pillars />
+      <StartHere />
       <Services />
+      <PopularList />
+      <HowItWorks />
+      <Pillars />
       <CityBand />
       <Discovery />
-      <GrowsWithYou />
-      <EssentialsSoon />
-      <Feel />
+      <QuickAnswers />
       <CTA />
     </>
   );

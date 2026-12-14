@@ -4,23 +4,33 @@ import Nav from "@/components/Nav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Footer } from "@/components/Sections";
 import { SITE_URL, COMPANY, CONTACT, AREAS, categories } from "@/lib/data";
+import { HOME } from "@/lib/seo";
 
 const body = Nunito({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body", display: "swap" });
 const heading = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-heading", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Little Heaven – Everything Parenthood Needs. In One Place.", template: "%s | Little Heaven" },
-  description: "Little Heaven is a parenthood company in Bengaluru: baby care, nanny services, mother wellness, consultations, child development, children's interests, family experiences and community.",
+  title: { default: HOME.title, template: "%s | Little Heaven" },
+  description: HOME.description,
+  applicationName: "Little Heaven",
   keywords: ["parenthood company Bengaluru", "baby care at home Bangalore", "nanny services Bengaluru", "postnatal care Bangalore", "baby hydrotherapy Bangalore", "child development activities Bangalore", "parent community Bengaluru"],
+  authors: [{ name: "Little Heaven" }],
+  creator: "Little Heaven",
+  publisher: "Little Heaven",
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "en_IN", siteName: "Little Heaven", title: "Little Heaven – Everything Parenthood Needs. In One Place.", description: "Care. Discover. Nurture. Grow. Baby care, mother wellness, development, consultations, experiences and community." },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Little Heaven", url: "/", title: HOME.title, description: HOME.description },
+  twitter: { card: "summary_large_image", title: HOME.title, description: HOME.description },
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   other: { "geo.region": "IN-KA", "geo.placename": "Bengaluru" },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const organization = {
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  logo: `${SITE_URL}/icon.svg`,
+  image: `${SITE_URL}/opengraph-image`,
   name: "Little Heaven",
   legalName: COMPANY.legal,
   slogan: "Everything Parenthood Needs. In One Place.",
@@ -37,11 +47,14 @@ const jsonLd = {
   }))),
 };
 
+const website = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Little Heaven", description: HOME.description, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } };
+const jsonLd = { "@context": "https://schema.org", "@graph": [organization, website] };
+
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#142D52" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${body.variable} ${heading.variable}`}>
+    <html lang="en-IN" className={`${body.variable} ${heading.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Nav />

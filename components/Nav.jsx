@@ -30,6 +30,7 @@ export default function Nav() {
           {categories.map((c) => (
             <Link key={c.slug} href={`/services/${c.slug}`} className={path === `/services/${c.slug}` ? "active" : ""}>{c.title}</Link>
           ))}
+          <Link href="/blog" className={path.startsWith("/blog") ? "active" : ""}>Journal</Link>
         </div>
       </nav>
     </header>

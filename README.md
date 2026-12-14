@@ -7,6 +7,8 @@ Marketing and enquiry website for **Little Heaven**, a parenthood company based 
 
 ---
 
+> **Design approach, per-page SEO/AEO notes and the Journal plan:** see [docs/DESIGN_APPROACH.md](docs/DESIGN_APPROACH.md). To add a blog post, add one entry to `lib/blog.js`.
+
 ## 1. Brand concept (from the developer brief)
 
 **Three pillars**
@@ -66,7 +68,7 @@ All services are planned and available except Products.
 | Images | `next/image` via `components/Photo.jsx` (see section 6) |
 | SEO | Per-page metadata, JSON-LD (`Organization`), `sitemap.xml`, `robots.txt` |
 | Booking | No backend. The enquiry form opens a pre-filled **WhatsApp** message |
-| Hosting | Any Node or static host (Vercel, Netlify, etc.) |
+| Hosting | Any Node host (Vercel, Netlify, etc.). All pages are pre-built |
 
 **Scripts**
 
@@ -88,16 +90,21 @@ app/
   services/[slug]/     One dynamic page for every service category
   about/ faq/ contact/ privacy/ terms/
   sitemap.js robots.js icon.svg
+  llms.txt/route.js    /llms.txt summary for AI assistants (built from lib/data.js)
+  opengraph-image.js   Link-preview card for the home page (and per-page ones in about/, contact/, faq/, services/[slug]/)
   globals.css          All styles and design tokens
 components/
   Nav.jsx              Header: promo bar, main bar, services sub-nav, mobile menu
   Sections.jsx         All page sections (Hero, Pillars, Services, ServiceRows, NannyCare, FAQ, Footer...)
   BookForm.jsx         Enquiry form -> WhatsApp message (+ PlanButton deep links)
   WhatsAppFloat.jsx    Sticky bottom bar: WhatsApp + Chat buttons (every page)
-  Photo.jsx Icon.jsx Logo.jsx
+  Photo.jsx Icon.jsx Logo.jsx JsonLd.jsx
 lib/
   data.js              Single source of truth: brand copy, services, prices, FAQs, contact details
   content.js           Per-category 'Good to know' facts (with source links), FAQs, milestones
+  seo.js               Page titles + descriptions, metadata helper, JSON-LD builders
+  photos.js            Photo names, alt text and Pexels IDs
+  ogImage.js           Renders the 1200x630 link-preview cards
 next.config.mjs        Redirects: /packages -> Baby Care nanny section, /addons -> Consultations
 ```
 
@@ -166,6 +173,28 @@ Each service page has: intro, service list with enquiry buttons, a sourced **Goo
 | Peer support for parents | [Scottish Government evidence review](https://www.gov.scot/publications/peer-support-perinatal-mental-health-review-evidence-provision-scotland-internship-project-report/pages/2) |
 
 Guidance changes over time; re-check the links before launch and when updating.
+
+---
+
+## SEO, link previews and AEO
+
+**Titles and descriptions** live in [lib/seo.js](lib/seo.js): one hand-written, unique title (about 30-60 characters, the `| Little Heaven` suffix is added automatically) and description (about 140-155 characters) per page. A new service category without an entry gets an auto-generated fallback.
+
+**Link previews.** Sharing any page on WhatsApp, Facebook, LinkedIn, X or iMessage shows a **photo-style card + title + description**. Every page has Open Graph and Twitter tags. The card image is generated (1200x630): the home page shows the brand tagline; About, Contact, FAQs and each service page show their own title on the card. Privacy and Terms use the home card.
+
+**Search (SEO):** canonical URL on every page, `lang="en-IN"`, `robots.txt`, `sitemap.xml` (12 pages), and Bengaluru, Karnataka geo tags. Privacy and Terms are set to `noindex` until their real text is added (delete the `noindex: true` lines in `lib/seo.js` then).
+
+**Answer engines (AEO):**
+- **Structured data (JSON-LD):** Organization + WebSite on every page; `Service`, `BreadcrumbList` and `FAQPage` on service pages; `FAQPage` on the home page and FAQs page (the same Q&As are visible on the page).
+- **Direct answers:** a visible "Quick answers" section on the home page and a full FAQ page, written answer-first.
+- **`/llms.txt`:** a plain-text summary of the company, services, prices, city and FAQs for AI assistants.
+- **`robots.txt`:** explicitly welcomes search engines and AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and others). To block AI training crawlers, remove their names from `AI_BOTS` in `app/robots.js`.
+
+**Before launch:** set the real domain in `SITE_URL` ([lib/data.js](lib/data.js)). Link previews, the sitemap, canonicals and JSON-LD all use it, and until then they point at a placeholder domain. Replace the dummy company address, GSTIN, phone and email too, because they appear in the structured data and `/llms.txt`. After launch, check previews with the Facebook Sharing Debugger and the LinkedIn Post Inspector, and submit the sitemap in Google Search Console and Bing Webmaster Tools.
+
+## Photos
+
+Real, free-to-use stock photos (pregnancy, motherhood, babies, children, families) from [Pexels](https://www.pexels.com/license/) are in `public/images/`: the home hero, the three pillar cards, a photo beside each service page's heading, and the About page. File names, alt text and Pexels links are in [lib/photos.js](lib/photos.js) and [public/images/CREDITS.md](public/images/CREDITS.md). To swap a photo, replace the file with the same name. Before launch, consider using your own photos (with consent), especially for the home hero.
 
 ---
 

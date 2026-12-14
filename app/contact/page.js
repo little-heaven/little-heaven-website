@@ -1,6 +1,7 @@
+import { pageMeta } from "@/lib/seo";
 import { PageHero, ContactInfo, Book } from "@/components/Sections";
 
-export const metadata = { title: "Contact & Enquiries", description: "Book a call or chat on WhatsApp to book or ask about any Little Heaven service.", alternates: { canonical: "/contact" } };
+export const metadata = pageMeta("contact");
 
 export default function Page() {
   return (

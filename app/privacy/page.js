@@ -1,7 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/Sections";
 import { COMPANY } from "@/lib/data";
 
-export const metadata = { title: "Privacy policy", robots: { index: true } };
+export const metadata = pageMeta("privacy");
 
 export default function Page() {
   return (

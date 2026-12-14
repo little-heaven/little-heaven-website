@@ -1,7 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/Sections";
 import { COMPANY } from "@/lib/data";
 
-export const metadata = { title: "Terms of service", robots: { index: true } };
+export const metadata = pageMeta("terms");
 
 export default function Page() {
   return (

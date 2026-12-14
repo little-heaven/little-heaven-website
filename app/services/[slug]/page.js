@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
 import { categories, getCategory, OPEN_CITY } from "@/lib/data";
+import { serviceMeta, serviceLd, faqLd, breadcrumbLd } from "@/lib/seo";
+import { content } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
 import { PageHero, ServiceRows, NannyCare, Discovery, EssentialsSoon, Guide, Milestones, HowItWorks, CategoryFAQ, CTA } from "@/components/Sections";
 
 export function generateStaticParams() {
@@ -8,9 +11,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const c = getCategory(slug);
-  if (!c) return {};
-  return { title: `${c.title} in Bengaluru`, description: c.short + " " + c.intro, alternates: { canonical: `/services/${c.slug}` } };
+  if (!getCategory(slug)) return {};
+  return serviceMeta(slug);
 }
 
 export default async function Page({ params }) {
@@ -19,7 +21,10 @@ export default async function Page({ params }) {
   if (!c) notFound();
   return (
     <>
-      <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={c.title} text={c.intro} />
+      <JsonLd data={serviceLd(c)} />
+      <JsonLd data={breadcrumbLd([["Home", "/"], [c.title, `/services/${c.slug}`]])} />
+      {content[c.slug]?.faqs && <JsonLd data={faqLd(content[c.slug].faqs)} />}
+      <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={c.title} text={c.intro} image={`cat-${c.slug}`} />
       <ServiceRows category={c} />
       {c.slug === "baby-care" && <NannyCare />}
       {c.discovery && <Discovery compact />}
