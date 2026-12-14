@@ -3,54 +3,10 @@ import Icon from "./Icon";
 import Logo from "./Logo";
 import Photo, { hasPhoto } from "./Photo";
 import BookForm, { PlanButton } from "./BookForm";
-import { trials, packages, addons, steps, why, faqs, testimonials, inr, wa, CONTACT, COMPANY, AREAS } from "@/lib/data";
-
-export function Hero() {
-  const photo = hasPhoto("hero");
-  return (
-    <section className="hero" id="top">
-      <div className={"container hero-grid" + (photo ? " with-photo" : "")}>
-        <div>
-          <p className="kicker">Nanny &amp; postnatal care · Bengaluru</p>
-          <h1>Calm, trained hands for your newborn. Real rest for you.</h1>
-          <p className="lead">Background-verified nannies for day and 24-hour newborn care, new-mom care and baby hydrotherapy, at home.</p>
-          <div className="cta-row">
-            <Link className="btn" href="/packages#trial">START A 4-DAY TRIAL</Link>
-            <Link className="btn btn-ghost" href="/packages">SEE PACKAGES</Link>
-          </div>
-        </div>
-        {photo && <div className="hero-photo"><Photo name="hero" alt="Nanny caring for a newborn at home" ratio="4 / 5" priority /></div>}
-      </div>
-      <div className="container facts">
-        <div><b>4 days</b><span>risk-free trial</span></div>
-        <div><b>100%</b><span>verified nannies</span></div>
-        <div><b>Day &amp; 24-hr</b><span>care options</span></div>
-        <div><b>From ₹3,499</b><span>to get started</span></div>
-      </div>
-    </section>
-  );
-}
-
-export function Gallery() {
-  const items = [
-    ["care-baby", "A trained nanny settling a baby", "Newborn care"],
-    ["care-mom", "Postnatal care for a new mother", "Mom care"],
-    ["care-hydro", "Baby hydrotherapy session", "Baby hydrotherapy"],
-  ].filter(([n]) => hasPhoto(n));
-  if (!items.length) return null;
-  return (
-    <section className="section">
-      <div className="container">
-        <Head eyebrow="In the home" title="Care, up close" />
-        <div className="gallery">
-          {items.map(([n, alt, cap]) => (
-            <figure key={n}><Photo name={n} alt={alt} ratio="4 / 5" sizes="(min-width:768px) 33vw, 100vw" /><figcaption>{cap}</figcaption></figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+import {
+  BRAND, categories, pillars, journey, feel, faqs, trials, packages, addons, nannySteps, nannyTrust,
+  inr, wa, CONTACT, COMPANY, AREAS,
+} from "@/lib/data";
 
 export function Head({ eyebrow, title, text }) {
   return (
@@ -59,6 +15,238 @@ export function Head({ eyebrow, title, text }) {
       <h2>{title}</h2>
       {text && <p className="sub">{text}</p>}
     </header>
+  );
+}
+
+export function PageHero({ title, em, text, eyebrow }) {
+  return (
+    <section className="page-hero">
+      <div className="container">
+        {eyebrow && <p className="kicker">{eyebrow}</p>}
+        <h1>{title} {em}</h1>
+        {text && <p className="lead">{text}</p>}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Home ---------------- */
+
+export function Hero() {
+  const photo = hasPhoto("hero");
+  return (
+    <section className="hero" id="top">
+      <div className={"container hero-grid" + (photo ? " with-photo" : "")}>
+        <div>
+          <p className="kicker">The parenthood company · Bengaluru</p>
+          <h1>{BRAND.tagline}</h1>
+          <p className="lead">{BRAND.welcome}</p>
+          <div className="cta-row">
+            <Link className="btn" href="/#services">EXPLORE SERVICES</Link>
+            <Link className="btn btn-ghost" href="/contact#book">TALK TO US</Link>
+          </div>
+        </div>
+        {photo && <div className="hero-photo"><Photo name="hero" alt="A family enjoying parenthood together" ratio="4 / 5" priority /></div>}
+      </div>
+      <div className="container facts">
+        <div><b>Care.</b><span>Trusted support for baby and mother</span></div>
+        <div><b>Discover.</b><span>Find what each child loves</span></div>
+        <div><b>Nurture.</b><span>Classes, mentors and experiences</span></div>
+        <div><b>Grow.</b><span>Together, at every stage</span></div>
+      </div>
+    </section>
+  );
+}
+
+export function Pillars() {
+  return (
+    <section className="section">
+      <div className="container">
+        <Head eyebrow="What we are" title="A world around parenthood" text="Little Heaven brings baby care, mother wellness, expert consultations, developmental activities, family experiences and community together in one trusted place." />
+        <div className="pillars">
+          {pillars.map((p) => {
+            const cats = categories.filter((c) => c.pillar === p.id);
+            return (
+              <article key={p.id} className="pillar">
+                <h3>{p.title}</h3>
+                <p className="muted">{p.text}</p>
+                <p>{cats.map((c, i) => (
+                  <span key={c.slug}>{i > 0 && " · "}<Link href={`/services/${c.slug}`}>{c.title}</Link></span>
+                ))}</p>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Services() {
+  return (
+    <section className="section tint" id="services">
+      <div className="container">
+        <Head eyebrow="Services" title="Everything in one place" text="Choose an area to see what's available and how to book." />
+        <div className="cat-grid">
+          {categories.map((c) => (
+            <Link key={c.slug} href={`/services/${c.slug}`} className="card cat">
+              <span className="ico"><Icon name={c.icon} /></span>
+              <h3>{c.title}</h3>
+              <p className="muted">{c.short}</p>
+              {c.services.some((s) => s.status === "soon") && c.services.every((s) => s.status === "soon") && <span className="badge soon">Coming soon</span>}
+              <span className="go">EXPLORE →</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Discovery({ compact = false }) {
+  return (
+    <section className="section" id="discover">
+      <div className="container">
+        <Head eyebrow="Discovering every child's potential" title="From first milestones to first passions"
+          text="Every child is unique. We help parents notice what a child enjoys and connect them with suitable activities, instructors and mentors. Never to label a child, only to offer exposure and encouragement so they can find their own path." />
+        <ol className="journey">
+          {journey.map(([t, d], i) => (
+            <li key={t}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="muted">{d}</p></li>
+          ))}
+        </ol>
+        {!compact && <More href="/services/childrens-interests">SEE CHILDREN'S INTERESTS</More>}
+      </div>
+    </section>
+  );
+}
+
+export function GrowsWithYou() {
+  return (
+    <section className="section tint">
+      <div className="container">
+        <p className="kicker">The bigger vision</p>
+        <p className="big-line">As the baby grows, Little Heaven grows with the family.</p>
+        <p className="lead muted" style={{ maxWidth: "40rem" }}>
+          A family might first join when their baby is very young. As the child grows, they can keep finding care and wellness support, developmental activities, learning and hobby opportunities, community experiences, family assistance and carefully selected products, all in one place.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function EssentialsSoon() {
+  return (
+    <section className="section">
+      <div className="container soon-band">
+        <div>
+          <span className="badge" style={{ background: "#fff", color: "#5C4533" }}>Coming soon</span>
+          <h2 style={{ marginTop: ".75rem" }}>Mother &amp; Baby Essentials</h2>
+        </div>
+        <div>
+          <p>A carefully selected range of trusted products for mothers and babies. Message us and we'll tell you the moment it's ready.</p>
+          <p style={{ marginTop: "1rem" }}>
+            <a className="btn btn-light" target="_blank" rel="noopener" href={wa("Hi Little Heaven, please notify me when Mother & Baby Essentials launches.")}>NOTIFY ME</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Feel() {
+  return (
+    <section className="section tint">
+      <div className="container">
+        <Head eyebrow="What you can expect" title="Made for parents and families" />
+        <ul className="feel">{feel.map((f) => <li key={f}>{f}</li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
+export function CTA() {
+  return (
+    <section className="section">
+      <div className="container cta-band">
+        <h2>{BRAND.motto}</h2>
+        <p>From caring for your little one to discovering their interests, nurturing their talents and creating meaningful family experiences, we're here for every step of parenthood.</p>
+        <div className="cta-row center-row">
+          <Link className="btn btn-light" href="/#services">EXPLORE SERVICES</Link>
+          <Link className="btn btn-ghost light" href="/contact#book">TALK TO US</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function More({ href, children }) {
+  return <p className="more"><Link className="btn btn-ghost" href={href}>{children}</Link></p>;
+}
+
+/* ---------------- Service category page ---------------- */
+
+export function ServiceRows({ category }) {
+  return (
+    <section className="section">
+      <div className="container">
+        <div className="rows">
+          {category.services.map((s) => (
+            <article key={s.id} id={s.id} className="svc">
+              <div className="svc-title">
+                <span className="ico"><Icon name={s.icon || category.icon} /></span>
+                <div>
+                  <h3>{s.title}</h3>
+                  {s.status === "soon" ? <span className="badge soon">Coming soon</span> : <span className="badge">Available</span>}
+                </div>
+              </div>
+              <div>
+                <p className="muted">{s.text}</p>
+                {s.points && <ul className="plain" style={{ marginBottom: 0 }}>{s.points.map((x) => <li key={x}>{x}</li>)}</ul>}
+              </div>
+              <div className="svc-actions">
+                {s.price && <p className="price sm">{inr(s.price)}</p>}
+                {s.priceNote && <p className="muted">{s.priceNote}</p>}
+                {!s.price && !s.priceNote && s.status !== "soon" && <p className="muted">Pricing on enquiry</p>}
+                {s.status === "soon"
+                  ? <a className="btn btn-ghost" target="_blank" rel="noopener" href={wa(`Hi Little Heaven, please notify me when ${s.title} launches.`)}>NOTIFY ME</a>
+                  : s.detail
+                    ? <Link className="btn" href="#nanny-care">SEE TRIALS &amp; PACKAGES</Link>
+                    : <PlanButton plan={`${category.title} – ${s.title}`} className="btn">ENQUIRE</PlanButton>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function NannyCare() {
+  return (
+    <>
+      <section className="section tint" id="nanny-care">
+        <div className="container">
+          <Head eyebrow="Nanny care" title="Calm, trained hands for your newborn"
+            text="Background-verified nannies for day and 24-hour care at home. Start with a 4-day trial, then choose the package that fits your family." />
+          <ol className="steps">
+            {nannySteps.map(([t, d], i) => (
+              <li key={t}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="muted">{d}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <Trial />
+      <Packages />
+      <section className="section">
+        <div className="container">
+          <Head eyebrow="Why families trust our nannies" title="What you can count on" />
+          <div className="why">
+            {nannyTrust.map(([t, d]) => <div key={t}><h3>{t}</h3><p className="muted">{d}</p></div>)}
+          </div>
+        </div>
+      </section>
+      <Addons />
+    </>
   );
 }
 
@@ -104,12 +292,12 @@ export function Packages() {
 
 export function Addons() {
   return (
-    <section className="section" id="addons">
+    <section className="section tint" id="addons">
       <div className="container">
         <Head eyebrow="Add-ons" title="Expert support, when you need it" text="Add to any trial or package." />
         <div className="rows">
           {addons.map((a) => (
-            <article key={a.id} id={a.id} className="row">
+            <article key={a.id} className="row">
               <div className="row-title"><h3>{a.title}</h3></div>
               <p className="muted">{a.text}</p>
               <p className="price sm">{inr(a.price)}</p>
@@ -121,46 +309,7 @@ export function Addons() {
   );
 }
 
-export function How() {
-  return (
-    <section className="section tint" id="how">
-      <div className="container">
-        <Head eyebrow="How it works" title="Getting started takes a day" />
-        <ol className="steps">
-          {steps.map(([t, d], i) => (
-            <li key={t}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="muted">{d}</p></li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-export function Why() {
-  return (
-    <section className="section">
-      <div className="container">
-        <Head eyebrow="Why Little Heaven" title="What you can count on" />
-        <div className="why">
-          {why.map(([t, d]) => (
-            <div key={t}><h3>{t}</h3><p className="muted">{d}</p></div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Testimonials() {
-  const [q, c] = testimonials[0];
-  return (
-    <section className="section green">
-      <div className="container narrow">
-        <blockquote className="big"><p>“{q}”</p><cite>{c}</cite></blockquote>
-      </div>
-    </section>
-  );
-}
+/* ---------------- Other pages ---------------- */
 
 export function FAQ() {
   return (
@@ -179,105 +328,48 @@ export function Book() {
   return (
     <section className="section tint" id="book">
       <div className="container narrow">
-        <Head eyebrow="Book" title="Let's get you started" text="Share your details and we'll continue on WhatsApp." />
+        <Head eyebrow="Book or enquire" title="Let's get you started" text="Share your details and we'll continue on WhatsApp." />
         <BookForm />
       </div>
     </section>
   );
 }
 
-export function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container foot-grid">
-        <div>
-          <Logo light />
-          <p>Trusted nanny, mom and baby care at home in Bengaluru.</p>
-          <p className="faddr"><b>{COMPANY.legal}</b><br />{COMPANY.address}<br />GSTIN: {COMPANY.gst}</p>
-        </div>
-        <div className="flinks">
-          <h4>Care</h4>
-          <Link href="/packages#trial-day">Day nanny trial</Link>
-          <Link href="/packages#trial-24">24-hr nanny trial</Link>
-          <Link href="/packages#package-1">Child care</Link>
-          <Link href="/packages#package-2">Child &amp; mom care</Link>
-          <Link href="/packages#package-3">Baby hydrotherapy</Link>
-        </div>
-        <div className="flinks">
-          <h4>Add-ons</h4>
-          <Link href="/addons#nutrition">Nutrition consultation</Link>
-          <Link href="/addons#consult">Paediatric &amp; gynae consults</Link>
-          <h4>Company</h4>
-          <Link href="/about">About us</Link>
-          <Link href="/faq">FAQs</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div className="flinks">
-          <h4>Contact</h4>
-          <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <a href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
-          <h4>Legal</h4>
-          <Link href="/privacy">Privacy policy</Link>
-          <Link href="/terms">Terms of service</Link>
-        </div>
-      </div>
-      <div className="container areas">
-        <h4>Nanny services across Bengaluru</h4>
-        <p>{AREAS.map((a) => `Nanny in ${a}`).join(" · ")}</p>
-      </div>
-      <p className="container fine">© 2026 {COMPANY.legal}. Our services do not replace emergency medical care.</p>
-    </footer>
-  );
-}
-
-export function PageHero({ title, em, text }) {
-  return (
-    <section className="page-hero">
-      <div className="container">
-        <h1>{title} {em}</h1>
-        {text && <p className="lead">{text}</p>}
-      </div>
-    </section>
-  );
-}
-
-export function CTA() {
-  return (
-    <section className="section">
-      <div className="container cta-band">
-        <h2>Ready to give it a try?</h2>
-        <p>Start with a 4-day trial from ₹3,499, or talk to our care team first.</p>
-        <div className="cta-row center-row">
-          <Link className="btn" href="/packages#trial">START A TRIAL</Link>
-          <Link className="btn btn-ghost light" href="/contact#book">TALK TO US</Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function More({ href, children }) {
-  return <p className="more"><Link className="btn btn-ghost" href={href}>{children}</Link></p>;
-}
-
 export function AboutStory() {
   return (
-    <section className="section">
-      <div className="container narrow prose">
-        <h2>Our story</h2>
-        <p>Little Heaven was started to give new parents what every family needs in the first months: calm, trained hands and a little rest. {/* TODO: replace with your founding story */}</p>
-        <p>We provide verified, trained nannies for day and 24-hour care, postnatal care for mothers, and baby hydrotherapy, all at home, so mom and baby recover and grow comfortably.</p>
-        <p className="muted">Replace this copy with your own story, founders and team photos.</p>
-        <p>We serve families across {AREAS.join(", ")} and the rest of Bengaluru.</p>
-      </div>
-    </section>
+    <>
+      <section className="section">
+        <div className="container narrow prose">
+          <h2>The story behind Little Heaven</h2>
+          <p>Parenthood is one of life's most beautiful journeys, but it can also be overwhelming. From the moment a baby joins a family, parents face new questions, responsibilities, decisions and experiences. They need guidance, trusted support, reliable services, meaningful activities and people they can depend on.</p>
+          <p>Today, these needs are often scattered across different providers. Parents may have to search separately for childcare, baby and mother wellness, consultations, developmental activities, trusted products, grooming, learning opportunities and family support.</p>
+          <p><b>We believe parenthood deserves something better.</b></p>
+          <p>Little Heaven was created not simply as a nanny service provider, but as a parenthood company: a trusted ecosystem where families can discover, access and experience support throughout their parenting journey.</p>
+          <p>We do not just want to help parents take care of their babies. We want to help families enjoy parenthood and give children opportunities to explore, learn and grow.</p>
+        </div>
+      </section>
+      <section className="section tint">
+        <div className="container narrow prose">
+          <h2>What makes us different</h2>
+          <p>Traditional providers often focus on one service or one stage of childcare. Little Heaven brings multiple parenting needs together in one trusted ecosystem and builds a long-term relationship with families. Our focus is broader than childcare: it includes care, wellness, childhood development, discovery of interests, skill-building, family lifestyle and meaningful experiences.</p>
+          <p>We serve families across {AREAS.join(", ")} and the rest of Bengaluru.</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container narrow">
+          <div className="philosophy">
+            <h2>Parenting is not just about keeping a child healthy, safe and happy. It is also about helping them discover who they are, what they love and what they may want to become.</h2>
+            <p style={{ marginTop: "1rem", color: "#EFE7DB" }}>Little Heaven wants to be a bridge between a child's curiosity and the opportunities that can help nurture it, while supporting parents and the whole family along the way.</p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 
 export function ContactInfo() {
   const rows = [
-    ["WhatsApp", "Chat with our care team", wa("Hi Little Heaven, I'd like to know more.")],
+    ["WhatsApp", "Chat with our team", wa("Hi Little Heaven, I'd like to know more.")],
     ["Phone", CONTACT.phone, `tel:${CONTACT.phone.replace(/\s/g, "")}`],
     ["Email", CONTACT.email, `mailto:${CONTACT.email}`],
   ];
@@ -292,5 +384,43 @@ export function ContactInfo() {
         <div className="card"><p className="eyebrow">HOURS</p><h3>{CONTACT.hours}</h3><p className="muted">{CONTACT.area}</p></div>
       </div>
     </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container foot-grid">
+        <div>
+          <Logo light />
+          <p>{BRAND.tagline} {BRAND.motto}</p>
+          <p className="faddr"><b>{COMPANY.legal}</b><br />{COMPANY.address}<br />GSTIN: {COMPANY.gst}</p>
+        </div>
+        <div className="flinks">
+          <h4>Services</h4>
+          {categories.map((c) => <Link key={c.slug} href={`/services/${c.slug}`}>{c.title}</Link>)}
+        </div>
+        <div className="flinks">
+          <h4>Company</h4>
+          <Link href="/about">About us</Link>
+          <Link href="/faq">FAQs</Link>
+          <Link href="/contact">Contact</Link>
+          <h4>Legal</h4>
+          <Link href="/privacy">Privacy policy</Link>
+          <Link href="/terms">Terms of service</Link>
+        </div>
+        <div className="flinks">
+          <h4>Contact</h4>
+          <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+      <div className="container areas">
+        <h4>Serving families across Bengaluru</h4>
+        <p>{AREAS.join(" · ")}</p>
+      </div>
+      <p className="container fine">© 2026 {COMPANY.legal}. Our services do not replace emergency medical care.</p>
+    </footer>
   );
 }

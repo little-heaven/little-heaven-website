@@ -1,6 +1,6 @@
 import { PageHero, FAQ, CTA } from "@/components/Sections";
 
-export const metadata = { title: "Nanny Service FAQs, Bengaluru", description: "Answers about nanny verification, trials, packages and add-ons for families in Bengaluru.", alternates: { canonical: "/faq" } };
+export const metadata = { title: "FAQs", description: "Answers about Little Heaven services, booking, nanny care, trials and consultations.", alternates: { canonical: "/faq" } };
 
 export default function Page() {
   return (

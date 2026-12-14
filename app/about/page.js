@@ -1,14 +1,12 @@
-import { PageHero, AboutStory, Why, Testimonials, CTA } from "@/components/Sections";
+import { PageHero, AboutStory, CTA } from "@/components/Sections";
 
-export const metadata = { title: "About Little Heaven – Bengaluru Nanny Service", description: "Who we are and why Bengaluru families trust Little Heaven for newborn, mom and baby care.", alternates: { canonical: "/about" } };
+export const metadata = { title: "About Little Heaven – The Parenthood Company", description: "Little Heaven is a parenthood company: care, wellness, development, experiences and community for families in Bengaluru.", alternates: { canonical: "/about" } };
 
 export default function Page() {
   return (
     <>
-      <PageHero title="About" em="Little Heaven" text="Trusted nanny and mom care, at home." />
+      <PageHero title="About" em="Little Heaven" text="We are not just building a service platform. We are building a world around parenthood." />
       <AboutStory />
-      <Why />
-      <Testimonials />
       <CTA />
     </>
   );

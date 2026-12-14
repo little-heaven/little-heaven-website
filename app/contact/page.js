@@ -1,6 +1,6 @@
 import { PageHero, ContactInfo, Book } from "@/components/Sections";
 
-export const metadata = { title: "Contact – Book a Nanny in Bengaluru", description: "Book a call or chat on WhatsApp to arrange a nanny in Bengaluru.", alternates: { canonical: "/contact" } };
+export const metadata = { title: "Contact & Enquiries", description: "Book a call or chat on WhatsApp to book or ask about any Little Heaven service.", alternates: { canonical: "/contact" } };
 
 export default function Page() {
   return (

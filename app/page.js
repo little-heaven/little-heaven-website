@@ -1,17 +1,15 @@
-import { Hero, Gallery, Trial, Packages, Addons, How, Why, Testimonials, CTA, More } from "@/components/Sections";
+import { Hero, Pillars, Services, Discovery, GrowsWithYou, EssentialsSoon, Feel, CTA } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Gallery />
-      <Trial />
-      <Packages />
-      <More href="/packages">VIEW ALL PACKAGES</More>
-      <Addons />
-      <How />
-      <Why />
-      <Testimonials />
+      <Pillars />
+      <Services />
+      <Discovery />
+      <GrowsWithYou />
+      <EssentialsSoon />
+      <Feel />
       <CTA />
     </>
   );
