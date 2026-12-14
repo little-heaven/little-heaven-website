@@ -92,11 +92,11 @@ export function Pillars() {
 }
 
 const NEEDS = [
-  { label: "A nanny", sub: "Trial from ₹3,499", icon: "nanny", href: "/services/baby-care#nanny-care" },
-  { label: "Mum recovery", sub: "Postnatal care", icon: "mum", href: "/services/mother-wellness" },
-  { label: "Doctor advice", sub: "Online, ₹1,999", icon: "doctor", href: "/services/consultations" },
-  { label: "Toddler play", sub: "Classes & activities", icon: "toddler", href: "/services/play-and-learning" },
-  { label: "Meet parents", sub: "Circles & talks", icon: "parents", href: "/services/community" },
+  { label: "A nanny", sub: "Trial from ₹3,499", icon: "nanny", cat: "baby-care", href: "/services/baby-care#nanny-care" },
+  { label: "Mum recovery", sub: "Postnatal care", icon: "mum", cat: "mother-wellness", href: "/services/mother-wellness" },
+  { label: "Doctor advice", sub: "Online, ₹1,999", icon: "doctor", cat: "consultations", href: "/services/consultations" },
+  { label: "Toddler play", sub: "Classes & activities", icon: "toddler", cat: "play-and-learning", href: "/services/play-and-learning" },
+  { label: "Meet parents", sub: "Circles & talks", icon: "parents", cat: "community", href: "/services/community" },
 ];
 
 export function StartHere() {
@@ -107,7 +107,10 @@ export function StartHere() {
         <div className="need-row">
           {NEEDS.map((n) => (
             <Link key={n.label} href={n.href} className="need">
-              <Illo name={n.icon} size={52} />
+              <span className="need-photo">
+                {hasPhoto(`cat-${n.cat}`) && <Photo name={`cat-${n.cat}`} alt={photoAlt(`cat-${n.cat}`)} ratio="4 / 3" sizes="180px" />}
+                <span className="tile-badge"><Illo name={n.icon} size={36} /></span>
+              </span>
               <b>{n.label}</b><small>{n.sub}</small>
             </Link>
           ))}
@@ -135,7 +138,10 @@ export function Services() {
             const st = tileStatus(c);
             return (
               <Link key={c.slug} href={`/services/${c.slug}`} className="tile">
-                <Illo name={c.slug} size={64} />
+                <span className="tile-photo">
+                  {hasPhoto(`cat-${c.slug}`) && <Photo name={`cat-${c.slug}`} alt={photoAlt(`cat-${c.slug}`)} ratio="4 / 3" sizes="(min-width:900px) 22vw, (min-width:640px) 30vw, 46vw" />}
+                  <span className="tile-badge"><Illo name={c.slug} size={44} /></span>
+                </span>
                 <h3>{c.title}</h3>
                 <p className="muted">{c.short}</p>
                 <span className={"tile-chip" + (st.soon ? " soon" : "")}>{st.text}</span>
@@ -323,7 +329,7 @@ export function ServiceRows({ category }) {
           {category.services.map((s) => (
             <article key={s.id} id={s.id} className="svc">
               <div className="svc-title">
-                <span className="ico"><Icon name={s.icon || category.icon} /></span>
+                <span className="svc-ill"><Illo name={category.slug} size={60} /><span className="svc-badge"><Icon name={s.icon || category.icon} size={15} stroke={2.2} /></span></span>
                 <div>
                   <h3>{s.title}</h3>
                   {s.status === "soon" ? <span className="badge soon">Coming soon</span> : <span className="badge">Available</span>}
