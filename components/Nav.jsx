@@ -1,17 +1,28 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Icon from "./Icon";
-import Illo from "./Illo";
 import { categories, BRAND, OPEN_CITY } from "@/lib/data";
 
+// Sub-header has three items: Services (dropdown of the service categories), Community and Journal.
 export default function Nav() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const box = useRef(null);
   useEffect(() => { setOpen(false); }, [path]);
-  const current = categories.find((c) => path === `/services/${c.slug}`)?.title || (path.startsWith("/blog") ? "Journal" : null);
+  useEffect(() => {
+    const away = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("click", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("click", away); document.removeEventListener("keydown", esc); };
+  }, []);
+  const services = categories.filter((c) => c.slug !== "community");
+  const onCommunity = path === "/services/community";
+  const onServices = path.startsWith("/services") && !onCommunity;
+  const onJournal = path.startsWith("/blog");
   return (
     <header className="nav">
       <div className="promo">
@@ -30,28 +41,22 @@ export default function Nav() {
           <Link className="btn btn-sm nav-book" href="/contact?mode=book#book">BOOK NOW</Link>
         </div>
       </div>
-      <div className="m-browse">
-        <button type="button" className={open ? "open" : ""} aria-expanded={open} aria-controls="m-panel" onClick={() => setOpen(!open)}>
-          <Icon name="grid" size={18} stroke={2} />
-          <span>{current ? <>Browsing: <b>{current}</b></> : "Browse our services"}</span>
-          <Icon name="chev" size={18} stroke={2.2} />
-        </button>
-        {open && (
-          <div className="m-panel" id="m-panel">
-            <Link href="/#services" className="all">All services</Link>
-            {categories.map((c) => (
-              <Link key={c.slug} href={`/services/${c.slug}`} className={path === `/services/${c.slug}` ? "on" : ""}>{c.title}</Link>
-            ))}
-            <Link href="/blog" className={path.startsWith("/blog") ? "on" : ""}>Journal</Link>
+      <nav className="subbar" aria-label="Main sections">
+        <div className="container subbar-in">
+          <div className="sub-services" ref={box}>
+            <button type="button" className={"sub-item" + (onServices ? " on" : "") + (open ? " open" : "")} aria-expanded={open} aria-haspopup="true" aria-controls="sub-panel" onClick={() => setOpen(!open)}>
+              <span>Services</span><Icon name="chev" size={16} stroke={2.4} />
+            </button>
+            {open && (
+              <div className="sub-panel" id="sub-panel">
+                {services.map((c) => (
+                  <Link key={c.slug} href={`/services/${c.slug}`} className={path === `/services/${c.slug}` ? "on" : ""}>{c.title}{c.slug === "products" && <em>Soon</em>}</Link>
+                ))}
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      <nav className="subnav" aria-label="Services">
-        <div className="container">
-          {categories.map((c) => (
-            <Link key={c.slug} href={`/services/${c.slug}`} className={path === `/services/${c.slug}` ? "active" : ""}><span className="chip-ico"><Illo name={c.slug} size={24} /></span><span className="chip-t">{c.title}</span></Link>
-          ))}
-          <Link href="/blog" className={path.startsWith("/blog") ? "active" : ""}><span className="chip-ico"><Icon name="book" size={18} stroke={2} /></span><span className="chip-t">Journal</span></Link>
+          <Link href="/services/community" className={"sub-item" + (onCommunity ? " on" : "")}>Community</Link>
+          <Link href="/blog" className={"sub-item" + (onJournal ? " on" : "")}>Journal</Link>
         </div>
       </nav>
     </header>

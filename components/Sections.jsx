@@ -10,6 +10,7 @@ import {
   inr, wa, CONTACT, COMPANY, AREAS, OPEN_CITY, CITY_LINE, actionOf, ACTION_LABEL,
 } from "@/lib/data";
 import { content, generalSteps, DISCLAIMER } from "@/lib/content";
+import { publishedPosts, TOPICS, fmtDate } from "@/lib/blog";
 
 export function Head({ eyebrow, title, text }) {
   return (
@@ -296,6 +297,32 @@ export function Feel() {
       <div className="container">
         <Head eyebrow="What you can expect" title="Made for parents and families" />
         <ul className="feel">{feel.map((f) => <li key={f}>{f}</li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
+export function JournalTeaser() {
+  const posts = publishedPosts().slice(0, 3);
+  if (!posts.length) return null;
+  return (
+    <section className="section tint">
+      <div className="container">
+        <Head eyebrow="The Journal" title="For mums, for dads, for the little one" text="Warm, practical reading for the whole family." />
+        <div className="post-grid">
+          {posts.map((p) => (
+            <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card">
+              {p.image && hasPhoto(p.image) && <div className="post-img"><Photo name={p.image} alt={photoAlt(p.image)} ratio="16 / 10" sizes="(min-width:768px) 33vw, 100vw" /></div>}
+              <div className="post-body">
+                <span className="badge">{TOPICS[p.topic]?.title}</span>
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <small>{fmtDate(p.date)} · {p.readMins} min read</small>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <More href="/blog">READ THE JOURNAL</More>
       </div>
     </section>
   );
