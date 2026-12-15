@@ -96,6 +96,7 @@ const NEEDS = [
   { label: "Mum recovery", sub: "Postnatal care", icon: "mum", cat: "mother-wellness", href: "/services/mother-wellness" },
   { label: "Doctor advice", sub: "Online, ₹1,999", icon: "doctor", cat: "consultations", href: "/services/consultations" },
   { label: "Toddler play", sub: "Classes & activities", icon: "toddler", cat: "play-and-learning", href: "/services/play-and-learning" },
+  { label: "Kids' interests", sub: "Sports, arts & more", icon: "childrens-interests", cat: "childrens-interests", href: "/services/childrens-interests" },
   { label: "Meet parents", sub: "Circles & talks", icon: "parents", cat: "community", href: "/services/community" },
 ];
 
@@ -626,9 +627,10 @@ export function Footer() {
         </div>
         <div className="flinks">
           <h4>Contact</h4>
-          <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <a href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
+          <a className="fc" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}><span className="fi"><Icon name="phone" size={18} stroke={2} /></span>{CONTACT.phone}</a>
+          <a className="fc" href={`mailto:${CONTACT.email}`}><span className="fi"><Icon name="mail" size={18} stroke={2} /></span>{CONTACT.email}</a>
+          <a className="fc" href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener"><span className="fi wa"><Icon name="whatsapp" size={18} /></span>WhatsApp us</a>
+          <p className="fc plain"><span className="fi"><Icon name="pin" size={18} stroke={2} /></span>{OPEN_CITY}</p>
         </div>
       </div>
       <div className="container areas">

@@ -499,3 +499,67 @@ body{padding-bottom:4.5rem}
 .need-photo .photo{border-radius:0;box-shadow:none}
 .need-photo .tile-badge{left:.6rem;bottom:-1.1rem}
 @media(min-width:900px){.need{width:11.5rem}}
+
+/* ===== Phone redesign: app header, story-style categories, floating dock, need grid ===== */
+.nav-wa{display:none}
+.chip-ico{display:none}
+.need-row{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;overflow:visible;padding:.25rem 0 .5rem}
+.need{width:auto}
+@media(min-width:640px){.need-row{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.need-row{grid-template-columns:repeat(6,1fr);gap:1rem}.need{width:auto}}
+.need-photo .photo{aspect-ratio:4/3}
+
+/* footer contact rows (all sizes) */
+.fc{display:flex;align-items:center;gap:.65rem;margin:.35rem 0}
+.fc.plain{color:#C5D6EA;font-size:.9375rem}
+.fi{flex:0 0 auto;width:2.1rem;height:2.1rem;border-radius:50%;background:rgba(207,181,140,.16);color:#CFB58C;display:grid;place-items:center}
+.fi.wa{background:#25D366;color:#fff}
+
+@media(max-width:767px){
+  /* slim location strip */
+  .promo{padding:.35rem 0}
+  .promo-in{flex-direction:row;justify-content:center}
+  .promo-msg{display:none}
+  .promo-loc{display:inline-flex;font-size:.75rem;letter-spacing:.02em}
+  .promo-loc .dotsep{display:inline-block;width:4px;height:4px;border-radius:50%;background:#CFB58C;margin:0 .15rem}
+
+  /* main bar */
+  .nav-bar{min-height:3.5rem;padding-top:.4rem;padding-bottom:.4rem;gap:.5rem}
+  .nav-bar .logo{gap:.5rem}
+  .nav-bar .logo svg{width:38px;height:38px}
+  .nav-bar .logo-name{font-size:.8125rem;letter-spacing:.14em}
+  .nav-right{display:flex;align-items:center;gap:.5rem}
+  .nav-wa{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 3px 10px rgba(37,211,102,.35)}
+  .nav-book{white-space:nowrap;padding:.55rem 1rem;font-size:.8125rem;letter-spacing:.04em;border-radius:5rem}
+
+  /* story-style category row */
+  .subnav{border-top:0;box-shadow:0 6px 14px rgba(20,45,82,.06)}
+  .subnav .container{gap:.9rem;padding:.55rem 1rem .65rem;-webkit-mask-image:none;mask-image:none}
+  .subnav a{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0;border:0;width:4.4rem;flex:0 0 auto;font-size:.6875rem;line-height:1.2;text-align:center;white-space:normal;color:#2A3F5C}
+  .chip-ico{display:grid;place-items:center;width:3.3rem;height:3.3rem;border-radius:50%;padding:2px;background:linear-gradient(135deg,#CFB58C,#315C91);color:#142D52}
+  .chip-ico .illo{width:100%;height:100%;border:2px solid #fff;border-radius:50%;background:#fff}
+  .chip-ico svg:not(.illo){background:#fff;border-radius:50%;padding:.6rem;width:100%;height:100%}
+  .subnav a.active .chip-ico{background:#142D52;box-shadow:0 0 0 2px #fff,0 0 0 4px #142D52}
+  .subnav a.active .chip-t{font-weight:800;color:#142D52}
+  .chip-t{display:block}
+
+  /* floating dock */
+  .tabbar{left:.75rem;right:.75rem;bottom:calc(.6rem + env(safe-area-inset-bottom));border-radius:1.75rem;background:#142D52;padding:.4rem .35rem;box-shadow:0 10px 28px rgba(8,20,40,.45);align-items:center}
+  .tabbar a{color:#A9C4E0;font-size:.625rem;gap:.1rem;padding:.2rem 0;letter-spacing:.02em}
+  .tabbar .ti{display:grid;place-items:center;width:2.6rem;height:1.9rem;border-radius:1rem;transition:background .2s}
+  .tabbar a.on{color:#fff}
+  .tabbar a.on .ti{background:rgba(207,181,140,.25);color:#CFB58C}
+  .tabbar .tab-wa{color:#8FE6B0}
+  .tabbar .tab-wa .ti{color:#25D366}
+  .tabbar .tab-fab{margin-top:-1.7rem;color:#CFB58C}
+  .tabbar .fab{width:3.5rem;height:3.5rem;background:linear-gradient(135deg,#E6D3AC,#BFA06C);color:#142D52;border:4px solid #142D52;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  body{padding-bottom:6rem}
+}
+@media(max-width:767px){
+  .nav-bar .logo-name{font-size:.75rem;letter-spacing:.1em}
+  .nav-bar .logo svg{width:34px;height:34px}
+  .nav-book{padding:.5rem .85rem;font-size:.75rem}
+  .nav-wa{width:2.3rem;height:2.3rem}
+  .nav-wa svg{width:20px;height:20px}
+}
+@media(max-width:350px){.nav-bar .logo-name{display:none}}
