@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Icon from "./Icon";
 import Illo from "./Illo";
-import { categories, BRAND, OPEN_CITY, wa } from "@/lib/data";
+import { categories, BRAND, OPEN_CITY } from "@/lib/data";
 
 export default function Nav() {
   const path = usePathname();
@@ -27,7 +27,6 @@ export default function Nav() {
             <Icon name="pin" size={18} stroke={2} />
             <span><b>Bengaluru</b><b className="st">, Karnataka</b></span>
           </span>
-          <a className="nav-wa" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" href={wa("Hi Little Heaven, I'd like to know more.")}><Icon name="whatsapp" size={22} /></a>
           <Link className="btn btn-sm nav-book" href="/contact?mode=book#book">BOOK NOW</Link>
         </div>
       </div>

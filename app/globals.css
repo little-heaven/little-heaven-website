@@ -581,3 +581,5 @@ body{padding-bottom:4.5rem}
   .m-panel a.on{background:#142D52;color:#fff}
   .m-panel a.all{grid-column:1/-1;background:#EAF0F8;color:#315C91;justify-content:center}
 }
+
+@media(max-width:767px){.nav-book{padding:.55rem 1.1rem;font-size:.8125rem}.nav-bar .logo-name{font-size:.8125rem;letter-spacing:.14em}}
