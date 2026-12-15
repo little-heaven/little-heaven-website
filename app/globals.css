@@ -563,3 +563,21 @@ body{padding-bottom:4.5rem}
   .nav-wa svg{width:20px;height:20px}
 }
 @media(max-width:350px){.nav-bar .logo-name{display:none}}
+
+/* Phone sub-header: text-only "Browse" bar with dropdown (no sideways scrolling) */
+.m-browse{display:none}
+@media(max-width:767px){
+  .subnav{display:none!important}
+  .nav{position:sticky;top:0}
+  .m-browse{display:block;position:relative;background:#fff;border-top:1px solid #DCE4EF;box-shadow:0 6px 14px rgba(20,45,82,.06)}
+  .m-browse>button{width:100%;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;background:none;border:0;font:600 .875rem var(--sans);color:#2A3F5C;text-align:left;cursor:pointer}
+  .m-browse>button b{color:#142D52}
+  .m-browse>button svg:first-child{color:#315C91}
+  .m-browse>button span{flex:1}
+  .m-browse>button svg:last-child{transition:transform .2s}
+  .m-browse>button.open svg:last-child{transform:rotate(180deg)}
+  .m-panel{position:absolute;left:0;right:0;top:100%;background:#fff;padding:.5rem 1rem 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;box-shadow:0 18px 30px rgba(20,45,82,.2);border-top:1px solid #EAF0F8;max-height:70vh;overflow:auto}
+  .m-panel a{display:flex;align-items:center;min-height:2.9rem;padding:.55rem .9rem;border-radius:.75rem;background:#F5F7FA;color:#142D52;font:700 .875rem/1.25 var(--sans)}
+  .m-panel a.on{background:#142D52;color:#fff}
+  .m-panel a.all{grid-column:1/-1;background:#EAF0F8;color:#315C91;justify-content:center}
+}

@@ -1,4 +1,5 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
@@ -8,6 +9,9 @@ import { categories, BRAND, OPEN_CITY, wa } from "@/lib/data";
 
 export default function Nav() {
   const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [path]);
+  const current = categories.find((c) => path === `/services/${c.slug}`)?.title || (path.startsWith("/blog") ? "Journal" : null);
   return (
     <header className="nav">
       <div className="promo">
@@ -26,6 +30,22 @@ export default function Nav() {
           <a className="nav-wa" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" href={wa("Hi Little Heaven, I'd like to know more.")}><Icon name="whatsapp" size={22} /></a>
           <Link className="btn btn-sm nav-book" href="/contact?mode=book#book">BOOK NOW</Link>
         </div>
+      </div>
+      <div className="m-browse">
+        <button type="button" className={open ? "open" : ""} aria-expanded={open} aria-controls="m-panel" onClick={() => setOpen(!open)}>
+          <Icon name="grid" size={18} stroke={2} />
+          <span>{current ? <>Browsing: <b>{current}</b></> : "Browse our services"}</span>
+          <Icon name="chev" size={18} stroke={2.2} />
+        </button>
+        {open && (
+          <div className="m-panel" id="m-panel">
+            <Link href="/#services" className="all">All services</Link>
+            {categories.map((c) => (
+              <Link key={c.slug} href={`/services/${c.slug}`} className={path === `/services/${c.slug}` ? "on" : ""}>{c.title}</Link>
+            ))}
+            <Link href="/blog" className={path.startsWith("/blog") ? "on" : ""}>Journal</Link>
+          </div>
+        )}
       </div>
       <nav className="subnav" aria-label="Services">
         <div className="container">

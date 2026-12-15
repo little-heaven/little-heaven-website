@@ -18,6 +18,7 @@ const paths = {
   pin: <><path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21Z" /><circle cx="12" cy="9.500" r="2.500" /></>,
   check: <path d="m5 12 5 5 9-10" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  chev: <path d="m6 9 6 6 6-6" />,
   home: <><path d="M3 11.500 12 4l9 7.500" /><path d="M5.500 10v9.500a.5.5 0 0 0 .5.500h4v-5.500h4V20h4a.5.5 0 0 0 .5-.5V10" /></>,
   grid: <><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></>,
   phone: <path d="M5 4h3.500l1.800 4.500-2.300 1.500a11 11 0 0 0 5.500 5.500l1.500-2.300L20 15v3.500a2 2 0 0 1-2 2A15.500 15.500 0 0 1 3 6a2 2 0 0 1 2-2Z" />,
