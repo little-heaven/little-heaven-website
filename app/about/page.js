@@ -6,7 +6,7 @@ export const metadata = pageMeta("about");
 export default function Page() {
   return (
     <>
-      <PageHero image="about" title="About" em="Little Heaven" text="We are not just building a service platform. We are building a world around parenthood." />
+      <PageHero image="about" title="About" em="Little Heaven" text="We are not just building a service platform. We are building a world around parenthood." crumbs={[["About us", "/about"]]} />
       <AboutStory />
       <GrowsWithYou />
       <Feel />

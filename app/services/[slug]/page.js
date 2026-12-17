@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { categories, getCategory, OPEN_CITY } from "@/lib/data";
-import { serviceMeta, serviceLd, faqLd, breadcrumbLd } from "@/lib/seo";
+import { serviceMeta, serviceLd, faqLd } from "@/lib/seo";
 import { content } from "@/lib/content";
 import JsonLd from "@/components/JsonLd";
 import { PageHero, ServiceRows, NannyCare, Discovery, EssentialsSoon, Guide, Milestones, HowItWorks, CategoryFAQ, CTA } from "@/components/Sections";
@@ -22,9 +22,8 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={serviceLd(c)} />
-      <JsonLd data={breadcrumbLd([["Home", "/"], [c.title, `/services/${c.slug}`]])} />
       {content[c.slug]?.faqs && <JsonLd data={faqLd(content[c.slug].faqs)} />}
-      <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={c.title} text={c.intro} image={`cat-${c.slug}`} />
+      <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={c.title} text={c.intro} image={`cat-${c.slug}`} crumbs={[[c.title, `/services/${c.slug}`]]} />
       <ServiceRows category={c} />
       {c.slug === "baby-care" && <NannyCare />}
       {c.discovery && <Discovery compact />}

@@ -1,4 +1,4 @@
-import { pageMeta, faqLd, breadcrumbLd } from "@/lib/seo";
+import { pageMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { faqs } from "@/lib/data";
 import { PageHero, FAQ, CTA } from "@/components/Sections";
@@ -9,8 +9,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={faqLd(faqs)} />
-      <JsonLd data={breadcrumbLd([["Home", "/"], ["FAQs", "/faq"]])} />
-      <PageHero title="Frequently asked" em="questions" text="Everything you need to know before you start." />
+      <PageHero title="Frequently asked" em="questions" text="Everything you need to know before you start." crumbs={[["FAQs", "/faq"]]} />
       <FAQ />
       <CTA />
     </>

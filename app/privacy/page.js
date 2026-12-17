@@ -7,7 +7,7 @@ export const metadata = pageMeta("privacy");
 export default function Page() {
   return (
     <>
-      <PageHero title="Privacy" em="policy" />
+      <PageHero title="Privacy" em="policy" crumbs={[["Privacy policy", "/privacy"]]} />
       <section className="section"><div className="container narrow prose legal">
         <p className="muted">Draft placeholder text. Have this reviewed by a lawyer before launch.</p>
         <h2>Who we are</h2><p>{COMPANY.legal}, {COMPANY.address}. GSTIN {COMPANY.gst}.</p>

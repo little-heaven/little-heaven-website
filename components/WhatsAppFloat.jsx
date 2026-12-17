@@ -25,7 +25,7 @@ export default function WhatsAppFloat() {
       </div>
       <nav className="tabbar" aria-label="Main">
         <Link href="/" className={onHome ? "on" : ""} aria-current={onHome ? "page" : undefined}><span className="ti"><Icon name="home" size={22} stroke={1.9} /></span><span>Home</span></Link>
-        <Link href="/#services" className={onServices ? "on" : ""}><span className="ti"><Icon name="grid" size={22} stroke={1.9} /></span><span>Services</span></Link>
+        <Link href="/#for-families" className={onServices ? "on" : ""}><span className="ti"><Icon name="grid" size={22} stroke={1.9} /></span><span>Services</span></Link>
         <Link href="/contact?mode=book#book" className={"tab-fab" + (onBook ? " on" : "")} aria-label="Book a service"><span className="fab"><Icon name="calendar" size={26} stroke={2} /></span><span>Book</span></Link>
         <a href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener" className="tab-wa"><span className="ti"><Icon name="whatsapp" size={22} /></span><span>WhatsApp</span></a>
         <Link href="/contact#book"><span className="ti"><Icon name="chat" size={22} stroke={1.9} /></span><span>Chat</span></Link>

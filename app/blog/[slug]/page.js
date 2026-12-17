@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { buildMeta, breadcrumbLd, faqLd } from "@/lib/seo";
+import { buildMeta, faqLd } from "@/lib/seo";
 import { SITE_URL, getCategory } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { CTA } from "@/components/Sections";
 import Photo, { hasPhoto } from "@/components/Photo";
 import { photoAlt } from "@/lib/photos";
@@ -40,11 +41,10 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={article} />
-      <JsonLd data={breadcrumbLd([["Home", "/"], ["Journal", "/blog"], [p.title, `/blog/${p.slug}`]])} />
       {p.faqs?.length > 0 && <JsonLd data={faqLd(p.faqs)} />}
       <article className="section">
         <div className="container prose">
-          <p className="crumbs"><Link href="/blog">← The Journal</Link></p>
+          <Breadcrumbs items={[["The Journal", "/blog"], [p.title, `/blog/${p.slug}`]]} />
           <span className="badge">{TOPICS[p.topic]?.title}</span>
           <h1>{p.title}</h1>
           <p className="meta">By {p.author} · {fmtDate(p.date)} · {p.readMins} min read</p>

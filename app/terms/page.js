@@ -7,7 +7,7 @@ export const metadata = pageMeta("terms");
 export default function Page() {
   return (
     <>
-      <PageHero title="Terms" em="of service" />
+      <PageHero title="Terms" em="of service" crumbs={[["Terms of service", "/terms"]]} />
       <section className="section"><div className="container narrow prose legal">
         <p className="muted">Draft placeholder text. Have this reviewed by a lawyer before launch.</p>
         <h2>Who we are</h2><p>{COMPANY.legal}, {COMPANY.address}. GSTIN {COMPANY.gst}.</p>

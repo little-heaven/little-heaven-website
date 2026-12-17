@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { pageMeta, breadcrumbLd } from "@/lib/seo";
-import JsonLd from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo";
 import { PageHero, CTA } from "@/components/Sections";
 import Photo, { hasPhoto } from "@/components/Photo";
 import { photoAlt } from "@/lib/photos";
@@ -12,8 +11,7 @@ export default function Page() {
   const posts = publishedPosts();
   return (
     <>
-      <JsonLd data={breadcrumbLd([["Home", "/"], ["Journal", "/blog"]])} />
-      <PageHero eyebrow="THE JOURNAL" title="For mums, for dads," em="for the little one" text="Gentle, practical reading for the whole family. New posts are added regularly." />
+      <PageHero eyebrow="THE JOURNAL" title="For mums, for dads," em="for the little one" text="Gentle, practical reading for the whole family. New posts are added regularly." crumbs={[["The Journal", "/blog"]]} />
       <section className="section">
         <div className="container">
           <div className="topic-row" role="list">

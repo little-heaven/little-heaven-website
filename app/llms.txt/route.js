@@ -1,6 +1,7 @@
 import { SITE_URL, BRAND, categories, OPEN_CITY, CONTACT, trials, packages, addons, inr, faqs } from "@/lib/data";
 import { serviceSeo } from "@/lib/seo";
 import { publishedPosts } from "@/lib/blog";
+import { AUDIENCES, SERVICES } from "@/lib/audience";
 
 // /llms.txt: a plain-text summary for AI assistants and answer engines.
 // Built from the same data as the site, so it never goes out of date.
@@ -21,7 +22,13 @@ export function GET() {
     `- Consultations: ${addons.map((a) => `${a.title} ${inr(a.price)}`).join("; ")}.`,
     "- Mother & Baby Essentials (products) is coming soon and is not yet available.",
     "",
-    "## Services",
+    "## Services for your family",
+    ...AUDIENCES.map((a) => `- [For ${a.title}](${SITE_URL}/for/${a.slug}): ${a.intro}`),
+    "",
+    "## Service details (what is included and not included)",
+    ...SERVICES.map((s) => `- [${s.title}](${SITE_URL}/guide/${s.slug})${s.status === "soon" ? " (coming soon)" : ""}: ${s.short}`),
+    "",
+    "## Service categories",
     ...categories.map((c) => `- [${c.title}](${SITE_URL}/services/${c.slug}): ${serviceSeo(c.slug).description}`),
     "",
     "## Company",

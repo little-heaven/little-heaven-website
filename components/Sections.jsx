@@ -5,6 +5,8 @@ import Illo from "./Illo";
 import Photo, { hasPhoto } from "./Photo";
 import { photoAlt } from "@/lib/photos";
 import BookForm, { PlanButton } from "./BookForm";
+import Breadcrumbs from "./Breadcrumbs";
+import { AUDIENCES, servicesFor } from "@/lib/audience";
 import {
   BRAND, categories, pillars, journey, feel, faqs, trials, packages, addons, nannySteps, nannyTrust,
   inr, wa, CONTACT, COMPANY, AREAS, OPEN_CITY, CITY_LINE, actionOf, ACTION_LABEL,
@@ -22,12 +24,14 @@ export function Head({ eyebrow, title, text }) {
   );
 }
 
-export function PageHero({ title, em, text, eyebrow, image }) {
+// `crumbs` is the trail below Home, e.g. [["About", "/about"]]. It renders the visible breadcrumb and its JSON-LD.
+export function PageHero({ title, em, text, eyebrow, image, crumbs }) {
   const photo = image && hasPhoto(image);
   return (
     <section className="page-hero">
       <div className={"container" + (photo ? " ph-grid" : "")}>
         <div>
+          {crumbs && <Breadcrumbs items={crumbs} />}
           {eyebrow && <p className="kicker">{eyebrow}</p>}
           <h1>{title} {em}</h1>
           {text && <p className="lead">{text}</p>}
@@ -50,7 +54,7 @@ export function Hero() {
           <h1>{BRAND.tagline}</h1>
           <p className="lead">{BRAND.welcome}</p>
           <div className="cta-row">
-            <Link className="btn" href="/#services">EXPLORE SERVICES</Link>
+            <Link className="btn" href="/#for-families">EXPLORE SERVICES</Link>
             <Link className="btn btn-ghost" href="/contact?mode=enquire#book">ENQUIRE</Link>
           </div>
           <p className="city-pill"><span className="dot" />Now open in {OPEN_CITY}. All services available.</p>
@@ -62,6 +66,33 @@ export function Hero() {
         <div><b>Discover.</b><span>Find what each child loves</span></div>
         <div><b>Nurture.</b><span>Classes, mentors and experiences</span></div>
         <div><b>Grow.</b><span>Together, at every stage</span></div>
+      </div>
+    </section>
+  );
+}
+
+// Home: three doors (baby, mom, baby & mom). Each door lists its top services with links to their full pages.
+export function FamilyDoors() {
+  return (
+    <section className="section tint" id="for-families">
+      <div className="container">
+        <Head eyebrow="Start with your family" title="Find what fits you" text="Every service is tagged for baby, mom, or both. Choose a door to see what's included, what isn't, and how to book." />
+        <div className="door-grid">
+          {AUDIENCES.map((a) => {
+            const items = servicesFor(a.slug).filter((s) => s.status === "available").slice(0, 5);
+            return (
+              <article key={a.slug} className="door">
+                <p className="kicker">For</p>
+                <h3>{a.title}</h3>
+                <p className="muted">{a.rule}</p>
+                <ul className="door-list">
+                  {items.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}
+                </ul>
+                <Link className="btn btn-ghost door-btn" href={`/for/${a.slug}`}>SEE ALL FOR {a.title.toUpperCase()}</Link>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -272,7 +303,7 @@ export function EssentialsSoon() {
   );
 }
 
-const HOME_QA = ["What is Little Heaven?", "Which cities do you operate in?", "How do I book a service?", "How does the nanny trial work?", "Will you push my child into one activity?"];
+const HOME_QA = ["Which services are for me?", "What is Little Heaven?", "Do you offer services at home?", "How does the nanny trial work?", "How do I book a service?", "Which cities do you operate in?"];
 export const homeFaqs = () => HOME_QA.map((q) => faqs.find((f) => f[0] === q)).filter(Boolean);
 
 export function QuickAnswers() {
@@ -335,7 +366,7 @@ export function CTA() {
         <h2>{BRAND.motto}</h2>
         <p>From caring for your little one to discovering their interests, nurturing their talents and creating meaningful family experiences, we're here for every step of parenthood.</p>
         <div className="cta-row center-row">
-          <Link className="btn btn-light" href="/#services">EXPLORE SERVICES</Link>
+          <Link className="btn btn-light" href="/#for-families">EXPLORE SERVICES</Link>
           <Link className="btn btn-ghost light" href="/contact?mode=enquire#book">ENQUIRE NOW</Link>
         </div>
       </div>
@@ -636,7 +667,9 @@ export function Footer() {
           <p className="faddr"><b>{COMPANY.legal}</b><br />{COMPANY.address}<br />GSTIN: {COMPANY.gst}</p>
         </div>
         <div className="flinks">
-          <h4>Services</h4>
+          <h4>For your family</h4>
+          {AUDIENCES.map((a) => <Link key={a.slug} href={`/for/${a.slug}`}>For {a.title}</Link>)}
+          <h4>Service areas</h4>
           {categories.map((c) => <Link key={c.slug} href={`/services/${c.slug}`}>{c.title}</Link>)}
         </div>
         <div className="flinks">
