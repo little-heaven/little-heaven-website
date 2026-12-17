@@ -1,4 +1,8 @@
 import { Nunito, Young_Serif } from "next/font/google";
+import Script from "next/script";
+
+// Optional: set NEXT_PUBLIC_GA_ID (GA4, e.g. G-XXXXXXXXXX) and GOOGLE_SITE_VERIFICATION (Search Console token) in .env.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 import "./globals.css";
 import Nav from "@/components/Nav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -22,6 +26,7 @@ export const metadata = {
   openGraph: { type: "website", locale: "en_IN", siteName: "Little Heaven", url: "/", title: HOME.title, description: HOME.description },
   twitter: { card: "summary_large_image", title: HOME.title, description: HOME.description },
   formatDetection: { telephone: false, email: false, address: false },
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   other: { "geo.region": "IN-KA", "geo.placename": "Bengaluru" },
 };
@@ -57,6 +62,12 @@ export default function RootLayout({ children }) {
     <html lang="en-IN" className={`${body.variable} ${heading.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}</Script>
+          </>
+        )}
         <Nav />
         <main>{children}</main>
         <Footer />

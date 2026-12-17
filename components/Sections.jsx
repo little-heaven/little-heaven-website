@@ -667,13 +667,13 @@ export function Footer() {
           <p className="faddr"><b>{COMPANY.legal}</b><br />{COMPANY.address}<br />GSTIN: {COMPANY.gst}</p>
         </div>
         <div className="flinks">
-          <h4>For your family</h4>
+          <h3>For your family</h3>
           {AUDIENCES.map((a) => <Link key={a.slug} href={`/for/${a.slug}`}>For {a.title}</Link>)}
-          <h4>Service areas</h4>
+          <h3>Service areas</h3>
           {categories.map((c) => <Link key={c.slug} href={`/services/${c.slug}`}>{c.title}</Link>)}
         </div>
         <div className="flinks">
-          <h4>Company</h4>
+          <h3>Company</h3>
           <Link href="/">Home</Link>
           <Link href="/about">About us</Link>
           <Link href="/blog">The Journal</Link>
@@ -681,12 +681,12 @@ export function Footer() {
           <Link href="/contact">Contact</Link>
           <Link href="/contact?mode=book#book">Book a service</Link>
           <Link href="/contact?mode=enquire#book">Make an enquiry</Link>
-          <h4>Legal</h4>
+          <h3>Legal</h3>
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/terms">Terms of service</Link>
         </div>
         <div className="flinks">
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <a className="fc" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}><span className="fi"><Icon name="phone" size={18} stroke={2} /></span>{CONTACT.phone}</a>
           <a className="fc" href={`mailto:${CONTACT.email}`}><span className="fi"><Icon name="mail" size={18} stroke={2} /></span>{CONTACT.email}</a>
           <a className="fc" href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener"><span className="fi wa"><Icon name="whatsapp" size={18} /></span>WhatsApp us</a>
@@ -694,7 +694,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container areas">
-        <h4>Serving families across</h4>
+        <h3>Serving families across</h3>
         <p>{AREAS.join(" · ")}</p>
       </div>
       <p className="container fine">© 2026 {COMPANY.legal}. Our services do not replace emergency medical care.</p>

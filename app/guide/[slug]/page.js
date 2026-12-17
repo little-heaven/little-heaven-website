@@ -52,11 +52,11 @@ export default async function Page({ params }) {
         <div className="container">
           <div className="inc-grid">
             <div className="inc-card yes">
-              <h3>What's included</h3>
+              <h2>What's included</h2>
               <ul className="plain">{s.included.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
             <div className="inc-card no">
-              <h3>What's not included</h3>
+              <h2>What's not included</h2>
               <ul className="plain">{s.excluded.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
           </div>
