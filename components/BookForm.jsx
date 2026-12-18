@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { wa, enquiryOptions, GENERAL, OPEN_CITY } from "@/lib/data";
+import { wa, GENERAL, OPEN_CITY } from "@/lib/data";
+import { enquiryOptions } from "@/lib/audience";
 
 // mode: "book" (fixed-price services) or "enquire" (needs a conversation)
 export function PlanButton({ plan, mode = "enquire", className = "btn", children }) {
@@ -61,10 +62,10 @@ export default function BookForm() {
     <form className="form" onSubmit={submit}>
       <div className="seg" role="radiogroup" aria-label="What would you like to do?">
         <button type="button" role="radio" aria-checked={booking} className={booking ? "on" : ""} onClick={() => setMode("book")}>
-          <b>Book a service</b><span>Fixed-price, ready to go</span>
+          <b>Book now</b><span>Fixed price, ready to go</span>
         </button>
         <button type="button" role="radio" aria-checked={!booking} className={!booking ? "on" : ""} onClick={() => setMode("enquire")}>
-          <b>Make an enquiry</b><span>Questions, quotes, details</span>
+          <b>Enquire now</b><span>Questions, quotes, details</span>
         </button>
       </div>
 
@@ -83,7 +84,7 @@ export default function BookForm() {
       </label>
 
       <div className="form-row">
-        <label>{booking ? "What would you like to book?" : "What are you looking for?"}
+        <label>Care group
           <select value={cat} onChange={(e) => pickCategory(e.target.value)}>
             <option value="">{GENERAL}</option>
             {enquiryOptions.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}
@@ -91,7 +92,7 @@ export default function BookForm() {
         </label>
         <label>Service
           <select value={service} onChange={(e) => pickService(e.target.value)} disabled={!current}>
-            <option value="">{current ? "Select a service" : "Choose an area first"}</option>
+            <option value="">{current ? "Select a service" : "Choose a care group first"}</option>
             {current?.items.map((i) => <option key={i.value} value={i.value}>{i.label}</option>)}
           </select>
         </label>
@@ -119,7 +120,7 @@ export default function BookForm() {
         <textarea name="notes" rows={3} placeholder={booking ? "Timings, languages, address area, special needs..." : "Pricing, availability, what's included, anything else..."} />
       </label>
 
-      <button className="btn" type="submit">{booking ? "BOOK ON WHATSAPP" : "SEND ENQUIRY ON WHATSAPP"}</button>
+      <button className="btn" type="submit">{booking ? "BOOK ON WHATSAPP" : "ENQUIRE ON WHATSAPP"}</button>
       <p className="hint">{booking ? "We'll confirm availability, timing and payment details on WhatsApp." : "We'll reply on WhatsApp with details and pricing."}</p>
     </form>
   );

@@ -1,14 +1,13 @@
-import Icon from "./Icon";
-import { serviceArt } from "@/lib/audience";
+import { servicePhoto } from "@/lib/audience";
 
-// Unique artwork for a service: its own colour and icon. Sizes: "sm" (menu thumbnail),
-// "card" (wide card top), "banner" (service page header).
+// Photo for a service. Sizes: "sm" (menu thumbnail), "card" (wide card top), "banner" (service page header).
+// Photos are decorative on cards and menus (the title sits next to them) and described on the service page.
 export default function ServiceArt({ slug, size = "card" }) {
-  const { hue, icon } = serviceArt(slug);
-  const glyph = size === "sm" ? 26 : size === "banner" ? 72 : 44;
+  const p = servicePhoto(slug);
+  if (!p) return null;
   return (
-    <span className={`svc-art svc-art-${size}`} style={{ "--h": hue }} aria-hidden="true">
-      <span className="svc-art-glyph"><Icon name={icon} size={glyph} stroke={1.8} /></span>
+    <span className={`svc-art svc-art-${size}`}>
+      <img src={p.src} alt={size === "banner" ? p.alt : ""} loading={size === "banner" ? "eager" : "lazy"} decoding="async" />
     </span>
   );
 }

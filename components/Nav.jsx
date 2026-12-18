@@ -9,17 +9,16 @@ import { AUDIENCES, NAV_LABEL, servicesFor } from "@/lib/audience";
 import ServiceArt from "./ServiceArt";
 
 // Sub-header: one button per family group (Baby Care, Mom Care, Baby & Mom), each opening a
-// mega-menu of its services with a photo and a short description, then Community and Journal.
+// mega-menu of its services with a photo and a short description, then the Journal.
 export default function Nav() {
   const path = usePathname();
-  const onCommunity = path === "/services/community";
   const onJournal = path.startsWith("/blog");
   return (
     <header className="nav">
       <div className="promo">
         <div className="container promo-in">
           <span className="promo-loc"><Icon name="pin" size={14} stroke={2} />{OPEN_CITY}<i className="dotsep" />All services open</span>
-          <span className="promo-msg">{BRAND.tagline} <Link href="/#for-families">EXPLORE SERVICES</Link></span>
+          <span className="promo-msg">{BRAND.tagline} <Link href="/#for-families">FIND A SERVICE</Link></span>
         </div>
       </div>
       <div className="nav-bar container">
@@ -35,7 +34,6 @@ export default function Nav() {
       <nav className="subbar" aria-label="Main sections">
         <div className="container subbar-in">
           {AUDIENCES.map((a) => <MegaMenu key={a.slug} audience={a} />)}
-          <Link href="/services/community" className={"sub-item" + (onCommunity ? " on" : "")}>Community</Link>
           <Link href="/blog" className={"sub-item" + (onJournal ? " on" : "")}>Journal</Link>
         </div>
       </nav>
@@ -69,10 +67,10 @@ function MegaMenu({ audience }) {
         <div className="sub-mega">
           <div className="sm-head">
             <div>
-              <b>{audience.heading}</b>
+              <b>{audience.title}</b>
               <small>{audience.rule}</small>
             </div>
-            <Link className="sm-all" href={`/for/${audience.slug}`}>See all for {audience.title} →</Link>
+            <Link className="sm-all" href={`/for/${audience.slug}`}>View all {audience.title} →</Link>
           </div>
           <div className="sm-grid">
             {items.map((s) => (

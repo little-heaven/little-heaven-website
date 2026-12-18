@@ -1,4 +1,4 @@
-import { SITE_URL, categories } from "@/lib/data";
+import { SITE_URL } from "@/lib/data";
 import { publishedPosts } from "@/lib/blog";
 import { AUDIENCES, SERVICES } from "@/lib/audience";
 
@@ -7,7 +7,6 @@ export default function sitemap() {
   const entry = (path, priority, changeFrequency = "monthly") => ({ url: SITE_URL + path, lastModified: now, changeFrequency, priority });
   return [
     entry("", 1, "weekly"),
-    ...categories.map((c) => entry(`/services/${c.slug}`, 0.9)),
     ...AUDIENCES.map((a) => entry(`/for/${a.slug}`, 0.85)),
     ...SERVICES.map((s) => entry(`/guide/${s.slug}`, 0.75)),
     entry("/blog", 0.8, "weekly"),

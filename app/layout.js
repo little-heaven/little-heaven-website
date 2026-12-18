@@ -7,7 +7,8 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Footer } from "@/components/Sections";
-import { SITE_URL, COMPANY, CONTACT, AREAS, categories } from "@/lib/data";
+import { SITE_URL, COMPANY, CONTACT, AREAS } from "@/lib/data";
+import { SERVICES, AUDIENCES, getAudience } from "@/lib/audience";
 import { HOME } from "@/lib/seo";
 
 const body = Nunito({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body", display: "swap" });
@@ -46,10 +47,9 @@ const organization = {
   address: { "@type": "PostalAddress", streetAddress: "No. 42, 2nd Floor, 100 Feet Road, Indiranagar", addressLocality: "Bengaluru", addressRegion: "Karnataka", postalCode: "560038", addressCountry: "IN" },
   description: "Little Heaven operates city by city. All services are open in Bengaluru, Karnataka.",
   areaServed: [{ "@type": "City", name: "Bengaluru" }, ...AREAS.map((n) => ({ "@type": "Place", name: `${n}, Bengaluru` }))],
-  makesOffer: categories.flatMap((c) => c.services.filter((s) => s.status === "available").map((s) => ({
-    "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, category: c.title },
-    ...(s.price ? { price: String(s.price), priceCurrency: "INR" } : {}),
-  }))),
+  makesOffer: SERVICES.filter((s) => s.status === "available").map((s) => ({
+    "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, category: getAudience(s.audiences[0]).title },
+  })),
 };
 
 const website = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Little Heaven", description: HOME.description, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } };

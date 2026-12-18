@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY } from "@/lib/data";
-import { SERVICES, getService, getAudience, serviceLd, serviceTitle } from "@/lib/audience";
+import { SERVICES, getService, getAudience, serviceLd, serviceTitle, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { PageHero, Head, CTA } from "@/components/Sections";
+import { PageHero, Head, CTA, NannyCare } from "@/components/Sections";
 import { PlanButton } from "@/components/BookForm";
 import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
@@ -34,7 +34,7 @@ export default async function Page({ params }) {
       <JsonLd data={serviceLd(s)} />
       {s.faqs && <JsonLd data={faqLd(s.faqs)} />}
 
-      <PageHero eyebrow={`For ${audiences.map((a) => a.title).join(" · ")}`} title={s.title} text={s.short} crumbs={[[first.title, `/for/${first.slug}`], [s.title, `/guide/${s.slug}`]]} />
+      <PageHero eyebrow={audiences.map((a) => a.title).join(" · ")} title={s.title} text={s.short} price={priceFrom(s.slug)} crumbs={[[first.title, `/for/${first.slug}`], [s.title, `/guide/${s.slug}`]]} />
 
       <section className="section guide-meta-band">
         <div className="container"><ServiceArt slug={s.slug} size="banner" /></div>
@@ -44,7 +44,7 @@ export default async function Page({ params }) {
         <div className="container guide-meta">
           {isSoon ? <span className="badge soon">Coming soon</span> : <span className="badge">Available</span>}
           {s.ages && <span className="chip-line"><Icon name="spark" size={16} stroke={2} />{s.ages}</span>}
-          {s.price && <span className="chip-line"><Icon name="gift" size={16} stroke={2} />{s.price}</span>}
+          {s.price && !/^(Pricing on enquiry|Free|Coming soon)/.test(s.price) && <span className="chip-line"><Icon name="gift" size={16} stroke={2} />{s.price}</span>}
         </div>
       </section>
 
@@ -70,14 +70,14 @@ export default async function Page({ params }) {
           <ol className="steps-list">
             {s.how.map((x, i) => <li key={x}><span className="step-n">{i + 1}</span>{x}</li>)}
           </ol>
-          {!isSoon && (
-            <div className="guide-cta">
-              <PlanButton plan={`Little Heaven – ${s.title}`} mode="enquire" className="btn">ENQUIRE ABOUT THIS SERVICE</PlanButton>
-              <Link className="btn btn-ghost" href="/faq">Read the FAQs</Link>
-            </div>
-          )}
+          <div className="guide-cta">
+            <PlanButton plan={planOf(s)} mode={isSoon ? "enquire" : actionOf(s)} className="btn">{ACTION_LABEL[actionOf(s)]}</PlanButton>
+            <Link className="btn btn-ghost" href="/faq">VIEW FAQS</Link>
+          </div>
         </div>
       </section>
+
+      {s.slug === "nanny-care" && <div id="trials-and-packages"><NannyCare /></div>}
 
       {s.providers.length > 0 && (
         <section className="section tint">
@@ -121,8 +121,8 @@ export default async function Page({ params }) {
 
       <section className="section">
         <div className="container narrow">
-          <p className="muted">Also see: {audiences.map((a, i) => (
-            <span key={a.slug}>{i > 0 && " · "}<Link className="src" href={`/for/${a.slug}`}>Services for {a.title}</Link></span>
+          <p className="muted">Also in: {audiences.map((a, i) => (
+            <span key={a.slug}>{i > 0 && " · "}<Link className="src" href={`/for/${a.slug}`}>{a.title}</Link></span>
           ))}</p>
         </div>
       </section>

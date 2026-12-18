@@ -11,7 +11,7 @@ export default function Page() {
   const posts = publishedPosts();
   return (
     <>
-      <PageHero eyebrow="THE JOURNAL" title="For mums, for dads," em="for the little one" text="Gentle, practical reading for the whole family. New posts are added regularly." crumbs={[["The Journal", "/blog"]]} />
+      <PageHero eyebrow="THE JOURNAL" title="For moms, for dads," em="for the little one" text="Gentle, practical reading for the whole family. New posts are added regularly." crumbs={[["The Journal", "/blog"]]} />
       <section className="section">
         <div className="container">
           <div className="topic-row" role="list">

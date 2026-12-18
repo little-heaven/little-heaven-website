@@ -5,5 +5,5 @@ export const alt = "The Journal | Little Heaven";
 export const contentType = "image/png";
 
 export default function Image() {
-  return renderOg({ title: "The Little Heaven Journal", sub: "Warm, practical reading for mums and dads." });
+  return renderOg({ title: "The Little Heaven Journal", sub: "Warm, practical reading for moms and dads." });
 }

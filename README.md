@@ -35,24 +35,21 @@ Marketing and enquiry website for **Little Heaven**, a parenthood company based 
 
 ---
 
-## 2. Services
+## 2. Services (three care groups, one catalogue)
 
-All services are planned and available except Products.
+Every service lives **once**, in [lib/audience.js](lib/audience.js), with one name and one page (`/guide/<slug>`). A service that serves more than one group (for example Nanny care or Nutrition consultation) appears on each group's page under the same name.
 
-| Category (nav) | Services |
-|---|---|
-| **Baby Care** | **Nanny care** (day and 24-hr, 4-day trials, 3 packages, add-ons; the complete nanny offering), Baby hydrotherapy, Baby massage & sleep routine |
-| **Mother Wellness** | Postnatal mom care & massage, Breastfeeding & recovery guidance, Gentle postnatal movement & wellbeing |
-| **Play & Learning** | Cognitive & sensory play, Speech & communication, Toddler programmes, School-readiness |
-| **Consultations** | Nutrition (₹1,999), Online paediatric & gynaecologist (₹1,999), Lactation & sleep consultations |
-| **Family Moments** | Family outings & activities, Parent & baby workshops, Milestone celebrations |
-| **Children's Interests** | Sports, Arts & creativity, Learning, Skills & emerging interests, Hobbies & specialised training |
-| **Products** | Mother & Baby Essentials (**Coming Soon**) |
-| **Community** | Parent circles & meetups, Expert talks & Q&As, Family assistance |
+| Care group | Page | Services |
+|---|---|---|
+| **Baby Care** (birth to about 5 years) | `/for/baby` | Nanny care (day & 24-hr), Baby massage, Baby hydrotherapy, Baby sleep consultation, Play & early learning, Speech & communication activities, Toddler programmes, School-readiness experiences, Sports & physical abilities, Arts & creativity, Skills & hobby classes |
+| **Mom Care** | `/for/mom` | Postnatal massage, Breastfeeding & lactation support, Postnatal movement & pelvic floor, Postnatal emotional wellbeing support (**coming soon**) |
+| **Baby & Mom Care** | `/for/baby-and-mom` | Nutrition consultation, Online paediatric & gynaecologist consultations, Parent & baby workshops, Parent circles & meetups, Expert talks & Q&As, Family assistance, Family outings & activities, Milestone celebrations, Mom & Baby Essentials (**coming soon**); plus the shared Nanny care, Breastfeeding & lactation support and Postnatal emotional wellbeing support |
 
-**Pricing on the site (real, from the original brief):** Day Nanny trial ₹3,499 · 24-hr Nanny trial ₹4,999 · each consultation add-on ₹1,999. Nanny packages 1–3 are "get a quote". Every other service shows "Pricing on enquiry". No prices have been invented.
+The original eight category pages (`/services/*`) were retired. Their URLs redirect to the matching care group or service page (see `next.config.mjs`).
 
-> The service lists beyond nanny care, hydrotherapy and consultations were drafted from the brief's themes. Review the copy and details with the team before launch.
+**Prices.** Only the nanny trials (₹3,499 Day, ₹4,999 24-hr) and the ₹1,999 consultations were set by the business. All other "Starts from" prices are proposals benchmarked to market research in [docs/PRICING_RESEARCH.md](docs/PRICING_RESEARCH.md). Confirm them before launch.
+
+> Inclusions, exclusions and policy points (for example, no cry-it-out sleep training) are proposals. Review the copy with the team, and have clinical pages reviewed by a qualified clinician.
 
 ---
 
@@ -112,6 +109,14 @@ next.config.mjs        Redirects: /packages -> Baby Care nanny section, /addons 
 
 | Route | Purpose |
 |---|---|
+| `/` | Hero, the three care groups, popular bookings, how it works, growing up, where we operate, FAQ, Journal |
+| `/for/baby`, `/for/mom`, `/for/baby-and-mom` | One page per care group: its services, shared services, FAQs |
+| `/guide/<service>` | One page per service: "Starts from" price, what is included and not included, how it works, market references, sources, FAQs. `/guide/nanny-care` also holds the trials and packages |
+| `/about` | The story, what makes us different, central philosophy |
+| `/faq`, `/contact`, `/privacy`, `/terms` | Supporting pages (privacy and terms are draft placeholders) |
+| `/blog`, `/blog/<post>` | The Journal |
+
+---|---|
 | `/` | Hero, pillars, 8 service cards, discovery journey, "grows with the family", Essentials Coming Soon, brand promises |
 | `/services/baby-care` | Baby Care services plus the full **nanny care** block (steps, trials, packages, trust, add-ons) |
 | `/services/mother-wellness`, `play-and-learning`, `consultations`, `family-moments`, `childrens-interests`, `products`, `community` | One page per category with a service list and an enquire button |
@@ -122,22 +127,23 @@ next.config.mjs        Redirects: /packages -> Baby Care nanny section, /addons 
 
 ## 5. Scalability: how to extend
 
-Everything is data-driven from [lib/data.js](lib/data.js).
+Services and care groups are data-driven from [lib/audience.js](lib/audience.js).
 
-- **Add a service:** add an object to a category's `services` array. It appears on that category page, in the booking-form dropdown, and in the JSON-LD offers automatically.
-- **Add page content:** add an entry in [lib/content.js](lib/content.js) with the same slug: `facts` (each with a source link), optional `tips`, `milestones`, and `faqs`.
-- **Add a category:** add an object to `categories` (`slug`, `title`, `icon`, `pillar`, `short`, `intro`, `services`). It gets a page, a nav link, a footer link, a home card and a sitemap entry automatically.
+- **Add a service:** add an object to `SERVICES` (`slug`, `title`, `audiences`, `status`, `short`, `included`, `excluded`, `how`, `providers`, `sources`, `faqs`). It gets a page, a card on each care group page, a nav menu entry, a booking-form option and a sitemap entry automatically. Add its photo at `public/images/services/<slug>.jpg` plus an alt text in `ALT`, and a "from" price in `PRICE_FROM`.
+- **Use one name per service.** Never list the same service under a second title. To serve another care group, add it to `audiences`.
+- **Make a service bookable:** add its slug to `BOOKABLE` (fixed price, "Book now"). Others show "Enquire now"; `status: "soon"` shows "Notify me".
 - **Launch a coming-soon item:** change `status: "soon"` to `"available"`.
-- **Add a membership or location:** add a category or edit `AREAS` and `CONTACT`. The structure doesn't need to change.
+- **Move or merge a service:** change the slug and add a redirect in `next.config.mjs`.
+- **Add a location:** edit `AREAS` and `CONTACT` in [lib/data.js](lib/data.js).
 - **New icon:** add an SVG path to `components/Icon.jsx`.
 
-Service fields: `id`, `title`, `text`, `points[]`, `status` (`available` | `soon`), optional `price` (number), `priceNote`, `icon`.
+Nanny trials and packages live in [lib/data.js](lib/data.js) (`trials`, `packages`).
 
 ---
 
 ## 6. Content to replace before launch
 
-Search for `TODO` and "dummy" in [lib/data.js](lib/data.js):
+Search for `TODO` and "dummy" in [lib/data.js](lib/data.js) (the domain is already set to `https://littleheaven.in`):
 
 - `WHATSAPP_NUMBER`: currently a placeholder.
 - `SITE_URL`: your real domain (used by the sitemap, canonical URLs and Open Graph).

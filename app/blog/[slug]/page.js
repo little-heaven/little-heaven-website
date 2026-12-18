@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildMeta, faqLd } from "@/lib/seo";
-import { SITE_URL, getCategory } from "@/lib/data";
+import { SITE_URL } from "@/lib/data";
+import { getService } from "@/lib/audience";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CTA } from "@/components/Sections";
@@ -24,7 +25,7 @@ export default async function Page({ params }) {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) notFound();
-  const related = (p.related || []).map(getCategory).filter(Boolean);
+  const related = (p.related || []).map(getService).filter(Boolean);
   const article = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -62,7 +63,7 @@ export default async function Page({ params }) {
             </>
           )}
           {related.length > 0 && (
-            <p className="related">Related: {related.map((c, i) => <span key={c.slug}>{i > 0 && " · "}<Link href={`/services/${c.slug}`}>{c.title}</Link></span>)}</p>
+            <p className="related">Related: {related.map((c, i) => <span key={c.slug}>{i > 0 && " · "}<Link href={`/guide/${c.slug}`}>{c.title}</Link></span>)}</p>
           )}
           {p.sources?.length > 0 && (
             <p className="sources">Sources: {p.sources.map(([l, u], i) => <span key={u}>{i > 0 && " · "}<a href={u} target="_blank" rel="noopener">{l}</a></span>)}</p>

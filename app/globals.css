@@ -252,14 +252,15 @@ a.cat{gap:.5rem;transition:box-shadow .2s}
 
 /* Sticky bottom bar (WhatsApp + Chat) on every page */
 body{padding-bottom:4.5rem}
-/* Desktop/tablet dock: a floating navy pill, centred above the page bottom */
-.sticky-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:1.25rem;z-index:60;display:flex;gap:.3rem;align-items:center;padding:.35rem;border-radius:999px;background:#142D52;box-shadow:0 14px 34px rgba(8,20,40,.35),0 0 0 1px rgba(207,181,140,.25)}
-.sb-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:800 .75rem var(--sans);letter-spacing:.08em;padding:.7rem 1.25rem;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+/* Desktop/tablet dock: icon-only buttons stacked on the right edge */
+.sticky-bar{position:fixed;right:1.25rem;bottom:1.5rem;z-index:60;display:flex;flex-direction:column;gap:.6rem;align-items:center}
+.sb-btn{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;box-shadow:0 10px 24px rgba(8,20,40,.3);border:2px solid #fff;transition:background .2s,transform .2s}
 .sb-btn svg{flex:0 0 auto}
-.sb-btn:hover{transform:translateY(-1px)}
+.sb-btn:hover{transform:translateY(-2px)}
 .sb-wa{background:#25D366;color:#fff}.sb-wa:hover{background:#1EBE5A}
-.sb-chat{background:#CFB58C;color:#142D52}.sb-chat:hover{background:#E6D3AC}
+.sb-chat{background:#142D52;color:#fff}.sb-chat:hover{background:#315C91}
 .sb-btn:focus-visible{outline:3px solid #CFB58C;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 
 /* Logo lockup */
@@ -402,6 +403,8 @@ body{padding-bottom:4.5rem}
 .post-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border,#DCE4EF);border-radius:1rem;overflow:hidden;transition:transform .2s,box-shadow .2s;color:inherit;text-decoration:none}
 .post-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,45,82,.12)}
 .post-img img{display:block;width:100%;height:auto}
+.post-img .photo{border-radius:0;box-shadow:none}
+.post-body .badge{align-self:flex-start}
 .post-body{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}
 .post-body h2{font-size:1.25rem;margin:.15rem 0 0}
 .post-body p{margin:0;color:#2A3F5C}
@@ -605,6 +608,34 @@ body{padding-bottom:4.5rem}
 .footer .fi{background:rgba(255,255,255,.16);color:#EBDBB8}
 .footer .fi.wa{background:#25D366;color:#fff}
 .footer .fine,.footer .areas p,.footer .fc.plain{color:#E2ECF7}
+
+/* Footer groups: stacked links on desktop, pills / tiles on phones */
+.f-pills,.f-topics,.f-list,.f-tiles{display:flex;flex-direction:column;gap:.5rem}
+.fs{display:none}
+@media(max-width:767px){
+  .footer{padding-top:2rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.5rem}
+  .f-fam{order:2}.f-contact{order:3}.f-co{order:4}
+  .f-pills{flex-direction:row;flex-wrap:wrap}
+  .f-pills a{padding:.6rem 1rem;border-radius:5rem;background:rgba(255,255,255,.14);border:1px solid rgba(235,219,184,.5);font-weight:700;font-size:.875rem;color:#fff}
+  .f-topics,.f-list{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1rem}
+  .f-topics a,.f-list a{font-size:.875rem}
+  .f-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .f-tiles .fc{flex-direction:column;justify-content:center;text-align:center;gap:.4rem;margin:0;padding:.85rem .3rem;border-radius:1rem;background:rgba(255,255,255,.12)}
+  .f-tiles .fc.plain{display:none}
+  .ft{display:none}
+  .fs{display:block;font-size:.8125rem;font-weight:700;color:#fff}
+  .footer .fine{padding-bottom:6rem}
+}
+
+/* Family page cards: Details and Enquire sit side by side */
+.guide-actions{flex-wrap:nowrap}
+.guide-actions .btn{flex:1 1 0;width:auto;min-width:0;white-space:nowrap;padding-left:.5rem;padding-right:.5rem;font-size:.8125rem;text-align:center}
+
+/* "Starts from" price in page heroes */
+.hero-price{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .6rem;margin-top:1.1rem;padding:.6rem 1.1rem;border-radius:5rem;background:#fff;border:1px solid var(--g300);color:var(--g800);font-weight:600;font-size:.875rem}
+.hero-price b{font:500 1.5rem/1.2 var(--serif);color:var(--primary-d)}
+.hero-price small{color:var(--g700);font-size:.8125rem}
 @media(max-width:767px){
   .tabbar{background:#315C91;box-shadow:0 10px 28px rgba(20,45,82,.4)}
   .tabbar a{color:#DCE8F6}
@@ -644,17 +675,13 @@ body{padding-bottom:4.5rem}
 .sm-txt small{font-size:.8125rem;line-height:1.4;color:#4A5D75}
 .sm-txt em{font:800 .625rem var(--sans);font-style:normal;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .45rem;border-radius:5rem;background:#CFB58C;color:#142D52}
 
-/* Unique service artwork: colour from --h, icon in a white disc */
-.svc-art{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,hsl(var(--h) 80% 94%),hsl(var(--h) 60% 84%));color:hsl(var(--h) 55% 30%);width:100%}
-.svc-art::before,.svc-art::after{content:"";position:absolute;border-radius:50%;z-index:-1}
-.svc-art::before{width:72%;aspect-ratio:1;right:-20%;top:-26%;background:hsl(var(--h) 65% 70% / .3)}
-.svc-art::after{width:48%;aspect-ratio:1;left:-14%;bottom:-20%;background:hsl(var(--h) 60% 60% / .22)}
-.svc-art-glyph{display:grid;place-items:center;background:#fff;border-radius:50%;padding:.7rem;box-shadow:0 6px 16px hsl(var(--h) 55% 30% / .15)}
+/* Service photos */
+.svc-art{display:block;position:relative;overflow:hidden;width:100%;background:var(--g300)}
+.svc-art img{display:block;width:100%;height:100%;object-fit:cover}
 .svc-art-sm{height:100%;border-radius:0}
-.svc-art-sm .svc-art-glyph{padding:.35rem;box-shadow:none}
-.svc-art-card{aspect-ratio:16/8;border-radius:1rem;margin-bottom:.6rem}
-.svc-art-banner{aspect-ratio:16/5;min-height:9rem;border-radius:1.5rem}
-.svc-art-banner .svc-art-glyph{padding:1.25rem}
+.svc-art-card{aspect-ratio:16/9;border-radius:1rem;margin-bottom:.6rem}
+.svc-art-banner{aspect-ratio:16/6;min-height:11rem;border-radius:1.5rem;box-shadow:0 10px 30px rgba(20,45,82,.15)}
+.svc-art-banner img{object-position:center 30%}
 
 /* Audience and service guide pages */
 .inc-grid{display:grid;gap:1.25rem;grid-template-columns:1fr}
@@ -710,3 +737,60 @@ body{padding-bottom:4.5rem}
   .sm-img{flex-basis:4.5rem;height:4.5rem}
   .nav-journal{display:none}
 }
+.card-price{margin:.25rem 0 0;font-weight:600;color:var(--g800);font-size:.875rem}
+.card-price b{font:500 1.25rem var(--serif);color:var(--primary-d)}
+.card-price small{color:var(--g700)}
+.pop-img{flex:0 0 3rem;width:3rem;height:3rem;border-radius:50%;overflow:hidden;display:block}
+
+/* Home hero (short): badge, two-tone headline, care-group info, labelled photo collage */
+.hv{background:linear-gradient(180deg,#EAF0F8 0%,#F8FAFD 100%);padding:1.75rem 0 2rem}
+.hv-grid{display:grid;gap:1.5rem;align-items:center}
+.hv-badge{display:inline-block;padding:.45rem .9rem;border-radius:.75rem;background:#fff;border:1px solid var(--g300);font:800 .6875rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+.hv h1{font-size:2.1rem;line-height:1.12;margin:.9rem 0 .6rem;color:var(--g900);text-align:left}
+.hv h1 span{display:block;color:var(--primary)}
+.hv-sub{color:var(--g700);font-size:1rem;max-width:30rem}
+.hv-care{display:grid;grid-template-columns:1fr 1fr 1.35fr;margin-top:1.25rem}
+.hv-care li{padding:0 .75rem;border-left:1px solid var(--g300)}
+.hv-care li:first-child{padding-left:0;border-left:0}
+.hv-care a{display:block}
+.hv-care b{display:block;font:500 1rem/1.25 var(--serif);color:var(--primary-d);white-space:nowrap}
+.hv-care span{display:block;font-size:.75rem;line-height:1.35;color:var(--g700);margin-top:.15rem}
+.hv-care small{display:block;font:800 .6875rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--primary);margin-top:.35rem}
+.hv-care a:hover b{color:var(--primary)}
+.hv-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.65rem;height:16rem}
+.hv-tile{position:relative;display:block;border-radius:1.1rem;overflow:hidden;background:var(--g300);box-shadow:0 10px 26px rgba(20,45,82,.15)}
+.hv-tile.t1{grid-row:1/3}
+.hv-label{position:absolute;left:.6rem;bottom:.6rem;padding:.35rem .8rem;border-radius:2rem;background:rgba(255,255,255,.95);font:700 .75rem var(--sans);color:var(--g900)}
+@media(min-width:900px){
+  .hv{padding:2.25rem 0 2.5rem}
+  .hv-grid{grid-template-columns:1.25fr 1fr;gap:2.5rem}
+  .hv h1{font-size:2.4rem;line-height:1.12}
+  .hv-sub{font-size:1.0625rem}
+  .hv-care li{padding:0 1.25rem}
+  .hv-collage{height:21rem;gap:.8rem}
+  .hv-label{font-size:.8125rem;left:.8rem;bottom:.8rem}
+}
+
+/* Spacing: a section heading that follows a card grid needs room above it */
+.section .guide-grid+.head,.section .grid+.head,.section .rows+.head{margin-top:3.5rem}
+
+/* Steps: keep every step aligned to the top when one has a longer paragraph */
+.steps li{align-content:start}
+/* Two tinted sections in a row share one block of padding */
+.section.tint+.section.tint{padding-top:0}
+/* Service page: room between the photo banner and the badge row */
+.guide-meta{margin-top:1.25rem}
+/* Four cards in one row (contact details) */
+@media(min-width:900px){.g4{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px) and (max-width:899px){.g4{grid-template-columns:repeat(2,1fr)}}
+
+/* Care group pages: service cards, four in a row on desktop */
+.svc-grid{grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:640px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+.svc-grid .card{padding:1.1rem}
+.svc-grid .card h3{font-size:1.0625rem;line-height:1.35}
+.svc-grid .card .muted{font-size:.875rem;line-height:1.5}
+.svc-grid .guide-actions{gap:.5rem}
+.svc-grid .guide-actions .btn{font-size:.6875rem;letter-spacing:.04em;padding:.7rem .4rem}
+.section.tint:has(+ .section.tint){padding-bottom:2.5rem}

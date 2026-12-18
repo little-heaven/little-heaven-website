@@ -1,3 +1,5 @@
+> **Superseded structure.** This document describes the original eight category pages (`/services/*`), which were folded into three care groups (Baby Care, Mom Care, Baby & Mom Care) with one page per service. The SEO and AEO reasoning below is still useful. For the current structure see the README and [lib/audience.js](../lib/audience.js).
+
 # Little Heaven: design approach, page by page, with SEO and AEO notes
 
 Last updated: 15 Dec 2026. Keyword data: OpenRush (search index and live Google SERP, India / Bengaluru).
