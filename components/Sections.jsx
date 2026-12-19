@@ -6,11 +6,11 @@ import Photo, { hasPhoto } from "./Photo";
 import { photoAlt } from "@/lib/photos";
 import BookForm, { PlanButton } from "./BookForm";
 import Breadcrumbs from "./Breadcrumbs";
-import { AUDIENCES, NAV_LABEL, SERVICES, servicesFor, getService, priceFrom, actionOf, ACTION_LABEL, planOf } from "@/lib/audience";
+import { AUDIENCES, NAV_LABEL, SERVICES, KIND_LABEL, servicesFor, getService } from "@/lib/audience";
 import ServiceArt from "./ServiceArt";
 import {
-  BRAND, journey, feel, faqs, trials, packages, nannySteps, nannyTrust,
-  inr, wa, CONTACT, COMPANY, AREAS, OPEN_CITY, CITY_LINE,
+  BRAND, feel, faqs,
+  wa, CONTACT, COMPANY, AREAS, OPEN_CITY, CITY_LINE,
 } from "@/lib/data";
 import { generalSteps } from "@/lib/content";
 import { publishedPosts, TOPICS, fmtDate } from "@/lib/blog";
@@ -96,29 +96,28 @@ export function Hero() {
   );
 }
 
-// Home: three doors (baby, mom, baby & mom). Each door lists its top services with links to their full pages.
-// Services featured on each home door. Each service appears on one door only, so nothing repeats on the home page.
-const DOOR_SERVICES = {
-  baby: ["nanny-care", "baby-massage", "baby-hydrotherapy", "baby-sleep-consult", "cognitive-play"],
-  mom: ["postnatal-massage", "breastfeeding", "postnatal-movement"],
-  "baby-and-mom": ["nutrition", "online-consult", "parent-baby-workshops", "parent-circles", "family-days"],
-};
-
-// Home: the three care groups. Each door lists its main services with links to their pages.
+// Home: the three care groups. Each door lists its core packages, with its add-ons underneath.
 export function FamilyDoors() {
   return (
     <section className="section tint" id="for-families">
       <div className="container">
-        <Head eyebrow="Our care" title="Choose the care you need" text="Three care groups, one page per service. Each service shows what is included, what is not, and how to book." />
+        <Head eyebrow="Our care" title="Choose the care you need" text="Three care groups. Each has core care packages, plus individual services and expert consultations you can add to them." />
         <div className="door-grid">
           {AUDIENCES.map((a) => {
-            const items = DOOR_SERVICES[a.slug].map(getService);
+            const all = servicesFor(a.slug);
+            const pk = all.filter((s) => s.kind === "package");
+            const ad = all.filter((s) => s.kind === "service" || s.kind === "expert");
             return (
               <article key={a.slug} className="door">
                 <h3>{a.title}</h3>
                 <p className="muted">{a.intro}</p>
+                <p className="door-h">{KIND_LABEL.package}</p>
                 <ul className="door-list">
-                  {items.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}
+                  {pk.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}
+                </ul>
+                <p className="door-h">Add-ons &amp; consultations</p>
+                <ul className="chips">
+                  {ad.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}
                 </ul>
                 <Link className="btn btn-ghost door-btn" href={`/for/${a.slug}`}>VIEW ALL {a.title.toUpperCase()}</Link>
               </article>
@@ -130,46 +129,26 @@ export function FamilyDoors() {
   );
 }
 
-// Home: the services families book most often, each with one clear action.
-const POPULAR = [
-  { slug: "nanny-care", trial: 0, sub: "4-day trial, daytime care" },
-  { slug: "nanny-care", trial: 1, sub: "4-day trial, including nights" },
-  { slug: "online-consult", sub: "Video consult from home" },
-  { slug: "postnatal-massage", sub: "Recovery support at home" },
-  { slug: "toddler-programmes", sub: "Play-led group sessions" },
-  { slug: "essentials", sub: "Launching soon" },
-];
-
-export function PopularList() {
-  const rows = POPULAR.map((p) => {
-    const sv = getService(p.slug);
-    if (p.trial !== undefined) {
-      const t = trials[p.trial];
-      return { key: t.id, slug: p.slug, title: `${t.name} trial`, sub: p.sub, price: inr(t.price), mode: "book", href: `/contact?plan=${encodeURIComponent(t.plan)}&mode=book#book` };
-    }
-    const mode = actionOf(sv);
-    const pf = priceFrom(sv.slug);
-    return {
-      key: sv.slug, slug: sv.slug, title: sv.title, sub: p.sub, price: pf?.value ? `from ${pf.value}` : "", mode,
-      href: mode === "notify" ? wa(`Hi Little Heaven, please notify me when ${sv.title} launches.`) : `/contact?plan=${encodeURIComponent(planOf(sv))}&mode=${mode}#book`,
-      ext: mode === "notify",
-    };
-  });
+// Home: add-ons that can be added to any package, and the expert consultations.
+export function AddOnsBand() {
+  const seen = new Set();
+  const uniq = (kind) => SERVICES.filter((s) => s.kind === kind && s.status !== "soon" && !seen.has(s.slug) && seen.add(s.slug));
+  const services = uniq("service");
+  const experts = uniq("expert");
   return (
     <section className="section">
-      <div className="container narrow">
-        <Head eyebrow="Popular" title="Popular with new parents" />
-        <ul className="pop-list">
-          {rows.map((r) => (
-            <li key={r.key}>
-              <span className="pop-img"><ServiceArt slug={r.slug} size="sm" /></span>
-              <div className="pop-t"><b>{r.title}</b><small>{r.sub}{r.price && ` · ${r.price}`}</small></div>
-              {r.ext
-                ? <a className="pop-act soon" target="_blank" rel="noopener" href={r.href}>{ACTION_LABEL[r.mode]}</a>
-                : <Link className={"pop-act " + r.mode} href={r.href}>{ACTION_LABEL[r.mode]}</Link>}
-            </li>
-          ))}
-        </ul>
+      <div className="container">
+        <Head eyebrow="Add-ons" title="Add to any care package" text="Book these on their own, or add them to a package: individual services and consultations with experts." />
+        <div className="addon-cols">
+          <div>
+            <h3>{KIND_LABEL.service}</h3>
+            <ul className="chips">{services.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h3>{KIND_LABEL.expert}</h3>
+            <ul className="chips">{experts.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}</ul>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -196,23 +175,6 @@ export function CityBand() {
   );
 }
 
-export function Discovery({ compact = false }) {
-  return (
-    <section className="section" id="discover">
-      <div className="container">
-        <Head eyebrow="Baby Care · Growing up" title="From first milestones to first passions"
-          text="Every child is different. Through play, sports, arts and skill classes, we help you notice what your child enjoys and connect them with the right class, coach or mentor. We never label a child. We offer tasters and encouragement so they can find their own path." />
-        <ol className="journey">
-          {journey.map(([t, d], i) => (
-            <li key={t}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="muted">{d}</p></li>
-          ))}
-        </ol>
-        {!compact && <More href="/for/baby">VIEW BABY CARE</More>}
-      </div>
-    </section>
-  );
-}
-
 export function GrowsWithYou() {
   return (
     <section className="section tint">
@@ -220,13 +182,13 @@ export function GrowsWithYou() {
         <p className="kicker">The bigger vision</p>
         <p className="big-line">As the baby grows, Little Heaven grows with the family.</p>
         <p className="lead muted" style={{ maxWidth: "40rem" }}>
-          A family might first join when their baby is very young. As the child grows, the same trusted support grows with them: Baby Care, Mom Care and Baby &amp; Mom Care, from newborn care to play, sports, arts and new skills, all in one place.</p>
+          A family might first join when their baby is very young. As the child grows, the same trusted support grows with them: Baby Care, Mom Care and Baby &amp; Mom Care, from newborn care to toddler care, from postnatal recovery to expert consultations, all in one place.</p>
       </div>
     </section>
   );
 }
 
-const HOME_QA = ["Which services are for me?", "What is Little Heaven?", "Do you offer services at home?", "How does the nanny trial work?", "How do I book a service?", "Which cities do you operate in?"];
+const HOME_QA = ["Which services are for me?", "What is Little Heaven?", "Do you offer services at home?", "What are add-ons?", "How do I book a service?", "Which cities do you operate in?"];
 export const homeFaqs = () => HOME_QA.map((q) => faqs.find((f) => f[0] === q)).filter(Boolean);
 
 export function QuickAnswers() {
@@ -301,100 +263,6 @@ export function More({ href, children }) {
   return <p className="more"><Link className="btn btn-ghost" href={href}>{children}</Link></p>;
 }
 
-/* ---------------- Service category page ---------------- */
-
-export function NannyCare() {
-  return (
-    <>
-      <section className="section tint" id="nanny-care">
-        <div className="container">
-          <Head eyebrow="Nanny care" title="Calm, trained hands for your newborn"
-            text="Background-verified nannies for day and 24-hour care at home. Start with a 4-day trial, then choose the package that fits your family." />
-          <ol className="steps">
-            {nannySteps.map(([t, d], i) => (
-              <li key={t}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="muted">{d}</p></li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <Trial />
-      <Packages />
-      <section className="section">
-        <div className="container">
-          <Head eyebrow="Why families trust our nannies" title="What you can count on" />
-          <div className="why">
-            {nannyTrust.map(([t, d]) => <div key={t}><h3>{t}</h3><p className="muted">{d}</p></div>)}
-          </div>
-        </div>
-      </section>
-      <Addons />
-    </>
-  );
-}
-
-export function Trial() {
-  return (
-    <section className="section" id="trial">
-      <div className="container">
-        <Head eyebrow="Start here" title="Try us for 4 days" text="Meet your nanny, see the routine, then decide. Both trials are valid for 4 days." />
-        <div className="grid g2">
-          {trials.map((t) => (
-            <article key={t.id} id={t.id} className={"card trial" + (t.popular ? " dark" : "")}>
-              <h3>{t.name}</h3>
-              <p className="muted">{t.sub}</p>
-              <p className="price">{inr(t.price)} <small>for 4 days</small></p>
-              <ul className="plain">{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              <PlanButton plan={t.plan} mode="book" className={"btn" + (t.popular ? " btn-light" : "")}>BOOK THIS TRIAL</PlanButton>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Packages() {
-  return (
-    <section className="section tint" id="packages">
-      <div className="container">
-        <Head eyebrow="Care packages" title="Three levels of care" text="Each package builds on the one before. We share pricing on a quick call." />
-        <div className="rows">
-          {packages.map((p) => (
-            <article key={p.n} id={`package-${p.n}`} className="row">
-              <div className="row-title"><span className="num">0{p.n}</span><h3>{p.title}</h3></div>
-              <ul className="plain">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              <PlanButton plan={p.plan} mode="enquire" className="btn btn-ghost">ENQUIRE NOW</PlanButton>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Addons() {
-  const items = ["nutrition", "online-consult"].map(getService);
-  return (
-    <section className="section tint" id="addons">
-      <div className="container">
-        <Head eyebrow="Add a consultation" title="Expert advice, when you need it" text="Add either of these to any trial or package." />
-        <div className="rows">
-          {items.map((a) => (
-            <article key={a.slug} className="row">
-              <div className="row-title"><h3>{a.title}</h3></div>
-              <p className="muted">{a.short}</p>
-              <div>
-                <p className="price sm">{priceFrom(a.slug).value}</p>
-                <Link className="btn btn-ghost" href={`/guide/${a.slug}`}>VIEW DETAILS</Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Category extras (guide, milestones, FAQs) ---------------- */
 
 export function HowItWorks() {
@@ -445,9 +313,9 @@ export function AboutStory() {
         <div className="container narrow prose">
           <h2>The story behind Little Heaven</h2>
           <p>Parenthood is one of life's most beautiful journeys, but it can also be overwhelming. From the moment a baby joins a family, parents face new questions, responsibilities, decisions and experiences. They need guidance, trusted support, reliable services, meaningful activities and people they can depend on.</p>
-          <p>Today, these needs are often scattered across different providers. Parents may have to search separately for a nanny, mom recovery, doctor consults, classes and activities, and trusted products.</p>
+          <p>Today, these needs are often scattered across different providers. Parents may have to search separately for a caregiver, mom recovery, doctor consults, classes and activities, and trusted products.</p>
           <p><b>We believe parenthood deserves something better.</b></p>
-          <p>Little Heaven was created as a parenthood company, not only a nanny service: one trusted place where families find care for the baby, care for mom, and services for both of you.</p>
+          <p>Little Heaven was created as a parenthood company, not only a caregiving service: one trusted place where families find care for the baby, care for mom, and services for both of you.</p>
           <p>We do not just want to help parents take care of their babies. We want to help families enjoy parenthood and give children opportunities to explore, learn and grow.</p>
         </div>
       </section>
@@ -491,7 +359,7 @@ export function ContactInfo() {
 }
 
 // Services linked from the footer (every other service is reachable from its care group page).
-const FOOT_SERVICES = ["nanny-care", "baby-massage", "baby-sleep-consult", "postnatal-massage", "breastfeeding", "nutrition", "online-consult", "parent-circles"];
+const FOOT_SERVICES = ["newborn-infant-care", "toddler-childcare", "postnatal-mother-care", "baby-and-mom-care", "personalised-mother-baby-care", "baby-massage", "postnatal-massage", "paediatrician"];
 
 export function Footer() {
   return (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY } from "@/lib/data";
-import { AUDIENCES, getAudience, servicesFor, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
+import { AUDIENCES, KIND_LABEL, getAudience, servicesFor, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { PageHero, Head, CTA } from "@/components/Sections";
@@ -24,6 +24,14 @@ export async function generateMetadata({ params }) {
   });
 }
 
+const KINDS = ["package", "service", "expert", "soon"];
+const KIND_TEXT = {
+  package: "Complete care, bundled with a set duration.",
+  service: "Book on their own, or add to a care package.",
+  expert: "Add a consultation to any package, or book one on its own.",
+  soon: "Not yet bookable. Tell us you are interested and we will let you know.",
+};
+
 export default async function Page({ params }) {
   const { audience } = await params;
   const a = getAudience(audience);
@@ -34,12 +42,14 @@ export default async function Page({ params }) {
       <JsonLd data={faqLd(a.faqs)} />
       <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={a.heading} text={a.intro} crumbs={[[a.title, `/for/${a.slug}`]]} />
 
-      <section className="section">
-        <div className="container">
-          <Head eyebrow={a.title} title={`${a.title} services`} />
-          <ServiceCards items={items} />
-        </div>
-      </section>
+      {KINDS.filter((k) => items.some((s) => s.kind === k)).map((k, i) => (
+        <section key={k} className={"section" + (i % 2 ? " tint" : "")} id={k}>
+          <div className="container">
+            <Head eyebrow={a.title} title={KIND_LABEL[k]} text={KIND_TEXT[k]} />
+            <ServiceCards items={items.filter((s) => s.kind === k)} />
+          </div>
+        </section>
+      ))}
 
       <section className="section tint">
         <div className="container narrow">
@@ -57,7 +67,7 @@ export default async function Page({ params }) {
           <Head eyebrow="How this page works" title="What is in, and what is not" text={`${a.rule} Each service above opens a full page with its inclusions, exclusions, how it works and how other providers offer it.`} />
           <ul className="plain">
             <li>A service marked <b>Coming soon</b> is not yet bookable. We'll tell you when it launches.</li>
-            <li>Prices shown are starting prices. We confirm the final price when you book or enquire.</li>
+            <li>Pricing is shared when you enquire, so we can match it to the care you need.</li>
           </ul>
         </div>
       </section>
@@ -76,6 +86,7 @@ function ServiceCards({ items }) {
           </div>
           <h3>{s.title}</h3>
           <p className="muted">{s.short}</p>
+          {(s.duration || s.booking) && <p className="card-price"><b>{s.duration || s.booking}</b></p>}
           {priceFrom(s.slug) && <p className="card-price">{priceFrom(s.slug).text ? priceFrom(s.slug).text : <>From <b>{priceFrom(s.slug).value}</b> <small>{priceFrom(s.slug).unit}</small></>}</p>}
           <div className="guide-actions">
             <Link className="btn btn-ghost" href={`/guide/${s.slug}`}>VIEW DETAILS</Link>

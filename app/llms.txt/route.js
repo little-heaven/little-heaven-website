@@ -1,4 +1,4 @@
-import { SITE_URL, BRAND, OPEN_CITY, CONTACT, trials, packages, inr, faqs } from "@/lib/data";
+import { SITE_URL, BRAND, OPEN_CITY, CONTACT, faqs } from "@/lib/data";
 import { publishedPosts } from "@/lib/blog";
 import { AUDIENCES, SERVICES } from "@/lib/audience";
 
@@ -10,16 +10,14 @@ export function GET() {
   const lines = [
     "# Little Heaven",
     "",
-    `> ${BRAND.tagline} Little Heaven is a parenthood company, not just a nanny service: three care groups (Baby Care, Mom Care, and Baby & Mom Care) with one page per service, plus a parent community, in one trusted place.`,
+    `> ${BRAND.tagline} Little Heaven is a parenthood company, not just a caregiving service: three care groups (Baby Care, Mom Care, and Baby & Mom Care) with one page per service, plus a parent community, in one trusted place.`,
     "",
     "## Key facts",
     `- Where we operate: city by city. All services are open in ${OPEN_CITY}.`,
     `- Brand promise: ${BRAND.motto}`,
     `- Contact: WhatsApp and phone ${CONTACT.phone}, email ${CONTACT.email}`,
-    `- Booking: fixed-price services can be booked directly; others start with an enquiry. Both continue on WhatsApp.`,
-    `- Nanny care: 4-day trials from ${inr(Math.min(...trials.map((t) => t.price)))} (${trials.map((t) => `${t.name} ${inr(t.price)}`).join(", ")}), then ${packages.length} care packages (quote on request).`,
-    `- Consultations: Nutrition and online paediatric or gynaecologist consultations are ${inr(1999)} each.`,
-    "- Mom & Baby Essentials (products) is coming soon and is not yet available.",
+    `- Booking: every service starts with an enquiry. Pricing is shared on enquiry, and we continue on WhatsApp.`,
+    "- Offerings: 5 core care packages, 17 individual services and add-ons, 5 expert consultations, and 2 coming soon (Parent & Baby Workshops, Mom & Baby Essentials).",
     "",
     "## Care groups",
     ...AUDIENCES.map((a) => `- [${a.title}](${SITE_URL}/for/${a.slug}): ${a.intro}`),
@@ -29,7 +27,7 @@ export function GET() {
     "",
     "## Company",
     `- [About](${SITE_URL}/about): story, vision and philosophy`,
-    `- [FAQs](${SITE_URL}/faq): booking, cities, nanny care and consultations`,
+    `- [FAQs](${SITE_URL}/faq): booking, cities, care packages and consultations`,
     `- [Book or enquire](${SITE_URL}/contact): book a service or send an enquiry`,
     "",
     "## The Journal (blog for moms and dads)",

@@ -5,5 +5,5 @@ export const alt = "Questions, answered | Little Heaven";
 export const contentType = "image/png";
 
 export default function Image() {
-  return renderOg({ title: "Questions, answered", sub: "Booking, cities, nanny care, trials, consultations and more." });
+  return renderOg({ title: "Questions, answered", sub: "Booking, cities, care packages, add-ons, consultations and more." });
 }

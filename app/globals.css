@@ -802,3 +802,21 @@ body{padding-bottom:4.5rem}
   .nav-right .loc-pill svg{width:14px;height:14px}
   .loc-pill .st{display:none}
 }
+
+/* Care groups: package/add-on sections */
+.door-h{margin:.9rem 0 .35rem;font:800 .6875rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#62748A}
+.door .chips{margin:0 0 1rem}
+.door .chips a,.addon-cols .chips a{color:inherit}
+.addon-cols{display:grid;gap:1.75rem;grid-template-columns:1fr;margin-top:1.5rem}
+.addon-cols h3{font:500 1.25rem var(--serif);color:#142D52;margin-bottom:.6rem}
+@media(min-width:900px){.addon-cols{grid-template-columns:3fr 2fr}}
+
+/* Comparison table (service pages) */
+.cmp-wrap{overflow-x:auto;margin-top:1.25rem;border:1px solid #DCE4EF;border-radius:1rem;background:#fff}
+.cmp{width:100%;min-width:42rem;border-collapse:collapse;font-size:.9375rem}
+.cmp th,.cmp td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid #EAF0F8;color:#4A5D75}
+.cmp thead th{background:#142D52;color:#fff;font:700 .8125rem var(--sans);letter-spacing:.04em}
+.cmp thead th.lh{background:#315C91}
+.cmp tbody th{color:#142D52;font-weight:700;width:20%}
+.cmp td.lh{background:#F5F7FA;color:#142D52;font-weight:600}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}

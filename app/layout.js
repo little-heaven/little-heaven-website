@@ -19,7 +19,7 @@ export const metadata = {
   title: { default: HOME.title, template: "%s | Little Heaven" },
   description: HOME.description,
   applicationName: "Little Heaven",
-  keywords: ["parenthood company Bengaluru", "baby care at home Bangalore", "nanny services Bengaluru", "postnatal care Bangalore", "baby hydrotherapy Bangalore", "child development activities Bangalore", "parent community Bengaluru"],
+  keywords: ["parenthood company Bengaluru", "baby care at home Bangalore", "newborn care Bengaluru", "postnatal care Bangalore", "baby hydrotherapy Bangalore", "child development activities Bangalore", "parent community Bengaluru"],
   authors: [{ name: "Little Heaven" }],
   creator: "Little Heaven",
   publisher: "Little Heaven",
