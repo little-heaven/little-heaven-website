@@ -9,11 +9,13 @@ import Breadcrumbs from "./Breadcrumbs";
 import { AUDIENCES, NAV_LABEL, SERVICES, KIND_LABEL, servicesFor, getService } from "@/lib/audience";
 import ServiceArt from "./ServiceArt";
 import Carousel from "./Carousel";
+import CareExplorer from "./CareExplorer";
+import CarePanel from "./CarePanel";
 import {
   BRAND, feel, faqs,
   wa, CONTACT, COMPANY, AREAS, OPEN_CITY, CITY_LINE,
 } from "@/lib/data";
-import { generalSteps } from "@/lib/content";
+import { HOW_STEPS, HOW_PROMISES, HOW_CHOOSE } from "@/lib/content";
 import { publishedPosts, TOPICS, fmtDate } from "@/lib/blog";
 
 export function Head({ eyebrow, title, text }) {
@@ -99,34 +101,25 @@ export function Hero() {
   );
 }
 
-// Home: the three care groups. Each door lists its core packages, with its add-ons underneath.
+// Home: pick Baby, Mom or Both with tabs. Only that group shows: its packages (photo, length, key inclusions),
+// then a carousel of extras that are not already inside a package.
+const TAB_SUB = { baby: "Newborn to 5 years", mom: "After the birth", "baby-and-mom": "Care for both of you" };
+
 export function FamilyDoors() {
+  const tabs = AUDIENCES.map((a) => ({ slug: a.slug, title: a.title, sub: TAB_SUB[a.slug] }));
   return (
     <section className="section tint" id="for-families">
       <div className="container">
-        <Head eyebrow="Our care" title="Choose the care you need" text="Three care groups. Each has core care packages, plus individual services and expert consultations you can add to them." />
-        <div className="door-grid">
+        <Head eyebrow="Our care" title="Who is the care for?" />
+        <CareExplorer tabs={tabs}>
           {AUDIENCES.map((a) => {
             const all = servicesFor(a.slug);
             const pk = all.filter((s) => s.kind === "package");
-            const ad = all.filter((s) => s.kind === "service" || s.kind === "expert");
-            return (
-              <article key={a.slug} className="door">
-                <h3>{a.title}</h3>
-                <p className="muted">{a.intro}</p>
-                <p className="door-h">{KIND_LABEL.package}</p>
-                <ul className="door-list">
-                  {pk.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}
-                </ul>
-                <p className="door-h">Add-ons &amp; consultations</p>
-                <ul className="chips">
-                  {ad.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}
-                </ul>
-                <Link className="btn btn-ghost door-btn" href={`/for/${a.slug}`}>VIEW ALL {a.title.toUpperCase()}</Link>
-              </article>
-            );
+            const covered = new Set(pk.flatMap((p) => p.coversAddons || []));
+            const extras = all.filter((s) => (s.kind === "service" || s.kind === "expert") && !covered.has(s.slug));
+            return <CarePanel key={a.slug} audience={a} packages={pk} addons={extras} />;
           })}
-        </div>
+        </CareExplorer>
       </div>
     </section>
   );
@@ -285,16 +278,85 @@ export function More({ href, children }) {
 
 /* ---------------- Category extras (guide, milestones, FAQs) ---------------- */
 
+// Home: a compact five-step strip that links to the full page.
 export function HowItWorks() {
   return (
     <section className="section tint">
       <div className="container">
-        <Head eyebrow="How it works" title="Simple, from first message" />
-        <ol className="steps">
-          {generalSteps.map(([t, d], i) => (
-            <li key={t}><span className="num">0{i + 1}</span><h3>{t}</h3><p className="muted">{d}</p></li>
+        <Head eyebrow="How it works" title="Five easy steps, from first message to care at home" />
+        <ol className="how-strip">
+          {HOW_STEPS.map((st, i) => (
+            <li key={st.title}>
+              <span className="how-ico"><Icon name={st.icon} size={22} stroke={2} /><i>{i + 1}</i></span>
+              <h3>{st.title}</h3>
+              <p className="muted">{st.short}</p>
+            </li>
           ))}
         </ol>
+        <More href="/how-it-works">SEE HOW IT WORKS</More>
+      </div>
+    </section>
+  );
+}
+
+// Full page: a vertical timeline. Each step says who does it (you or us) and how long it takes.
+export function HowTimeline() {
+  return (
+    <section className="section">
+      <div className="container narrow">
+        <ol className="how-tl">
+          {HOW_STEPS.map((st, i) => (
+            <li key={st.title} className={"who-" + st.who.toLowerCase()}>
+              <span className="how-ico lg"><Icon name={st.icon} size={26} stroke={2} /><i>{i + 1}</i></span>
+              <div className="how-card">
+                <div className="how-meta"><span className="how-who">{st.who === "Together" ? "Together" : st.who === "You" ? "Your part" : "Our part"}</span><span className="how-time">{st.time}</span></div>
+                <h2>{st.title}</h2>
+                <p className="how-short">{st.short}</p>
+                <p className="muted">{st.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="cta-row center-row" style={{ marginTop: "2rem" }}>
+          <Link className="btn" href="/contact?mode=enquire#book">SEND AN ENQUIRY</Link>
+          <a className="btn btn-ghost" target="_blank" rel="noopener" href={wa("Hi Little Heaven, I would like to know more about your services.")}>CHAT ON WHATSAPP</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HowChoose() {
+  return (
+    <section className="section tint">
+      <div className="container">
+        <Head eyebrow="Not sure where to start?" title="Three ways to build your care" text="Mix and match. Most families start with a package and add what they need." />
+        <div className="how-choose">
+          {HOW_CHOOSE.map(([t, d, b], i) => (
+            <article key={t} className="card">
+              <span className="num">0{i + 1}</span>
+              <h3>{t}</h3>
+              <p className="muted">{d}</p>
+              <p className="how-best">{b}</p>
+            </article>
+          ))}
+        </div>
+        <More href="/#for-families">BROWSE ALL SERVICES</More>
+      </div>
+    </section>
+  );
+}
+
+export function HowPromises() {
+  return (
+    <section className="section">
+      <div className="container">
+        <Head eyebrow="Our promise" title="What you can count on, at every step" />
+        <div className="how-promises">
+          {HOW_PROMISES.map(([ic, t, d]) => (
+            <div key={t}><span className="how-ico"><Icon name={ic} size={22} stroke={2} /></span><h3>{t}</h3><p className="muted">{d}</p></div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -318,8 +380,8 @@ export function FAQ() {
 export function Book() {
   return (
     <section className="section tint" id="book">
-      <div className="container narrow">
-        <Head eyebrow="Book or enquire" title="Let's get you started" text="Book a fixed-price service, or send an enquiry and we'll come back with details. Either way, we continue on WhatsApp." />
+      <div className="container">
+        <Head eyebrow="Build your care" title="Choose your care, then add extras" text="Pick a care group and a package. Everything in the package is already included. Then add any extra services or consultations you would like." />
         <BookForm />
       </div>
     </section>
@@ -407,6 +469,7 @@ export function Footer() {
             <Link href="/">Home</Link>
             <Link href="/about">About us</Link>
             <Link href="/blog">Journal</Link>
+            <Link href="/how-it-works">How it works</Link>
             <Link href="/faq">FAQs</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/contact?mode=book#book">Book now</Link>

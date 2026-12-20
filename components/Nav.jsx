@@ -6,7 +6,7 @@ import Logo from "./Logo";
 import Icon from "./Icon";
 import { BRAND, OPEN_CITY } from "@/lib/data";
 import { AUDIENCES, NAV_LABEL, servicesFor } from "@/lib/audience";
-import ServiceArt from "./ServiceArt";
+import CarePanel from "./CarePanel";
 
 // Sub-header: one button per family group (Baby Care, Mom Care, Baby & Mom), each opening a
 // mega-menu of its services with a photo and a short description, then the Journal.
@@ -46,7 +46,10 @@ function MegaMenu({ audience }) {
   const [open, setOpen] = useState(false);
   const box = useRef(null);
   const items = servicesFor(audience.slug);
-  const active = path === `/for/${audience.slug}` || items.some((s) => path === `/guide/${s.slug}`);
+  const packages = items.filter((s) => s.kind === "package");
+  // Only real extras: anything already inside this group's packages is left out.
+  const covered = new Set(packages.flatMap((p) => p.coversAddons || []));
+  const addons = items.filter((s) => s.kind !== "package" && !covered.has(s.slug));
 
   // Close on route change, outside click and Escape.
   useEffect(() => { setOpen(false); }, [path]);
@@ -60,29 +63,12 @@ function MegaMenu({ audience }) {
 
   return (
     <div className="sub-services" ref={box}>
-      <button type="button" className={"sub-item" + (active ? " on" : "") + (open ? " open" : "")} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
+      <button type="button" className={"sub-item" + (open ? " open" : "")} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
         <span>{NAV_LABEL[audience.slug]}</span><Icon name="chev" size={16} stroke={2.4} />
       </button>
       {open && (
         <div className="sub-mega">
-          <div className="sm-head">
-            <div>
-              <b>{audience.title}</b>
-              <small>{audience.rule}</small>
-            </div>
-            <Link className="sm-all" href={`/for/${audience.slug}`}>View all {audience.title} →</Link>
-          </div>
-          <div className="sm-grid">
-            {items.map((s) => (
-              <Link key={s.slug} href={`/guide/${s.slug}`} className="sm-card">
-                <span className="sm-img"><ServiceArt slug={s.slug} size="sm" /></span>
-                <span className="sm-txt">
-                  <b>{s.title}{s.status === "soon" && <em>Soon</em>}</b>
-                  <small>{s.short}</small>
-                </span>
-              </Link>
-            ))}
-          </div>
+          <CarePanel audience={audience} packages={packages} addons={addons} />
         </div>
       )}
     </div>

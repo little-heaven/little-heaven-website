@@ -6,9 +6,13 @@ import { getService } from "@/lib/audience";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CTA } from "@/components/Sections";
+import CareLinks from "@/components/CareLinks";
 import Photo, { hasPhoto } from "@/components/Photo";
 import { photoAlt } from "@/lib/photos";
 import { publishedPosts, getPost, TOPICS, fmtDate } from "@/lib/blog";
+
+// Which care group an article topic leads to first.
+const TOPIC_GROUP = { moms: "mom", dads: "baby-and-mom", together: "baby-and-mom", "little-ones": "baby" };
 
 export function generateStaticParams() {
   return publishedPosts().map((p) => ({ slug: p.slug }));
@@ -71,6 +75,11 @@ export default async function Page({ params }) {
           <p className="disclaimer">This article is general information, not medical advice. Please speak to your doctor about your own or your child's health.</p>
         </div>
       </article>
+      <section className="section tint">
+        <div className="container">
+          <CareLinks highlight={TOPIC_GROUP[p.topic]} title="Care that goes with this article" />
+        </div>
+      </section>
       <CTA />
     </>
   );

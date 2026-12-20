@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY } from "@/lib/data";
-import { AUDIENCES, KIND_LABEL, getAudience, servicesFor, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
+import { AUDIENCES, KIND_LABEL, PACKAGE_COMPARISON, getService, getAudience, servicesFor, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { PageHero, Head, CTA } from "@/components/Sections";
 import { PlanButton } from "@/components/BookForm";
 import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
+import { PackageTable } from "@/components/CompareTable";
 
 export function generateStaticParams() {
   return AUDIENCES.map((a) => ({ audience: a.slug }));
@@ -50,6 +51,15 @@ export default async function Page({ params }) {
           </div>
         </section>
       ))}
+
+      {PACKAGE_COMPARISON[a.slug] && (
+        <section className="section" id="compare">
+          <div className="container narrow">
+            <Head eyebrow="Compare" title="Which package is right for you?" text="Side by side. A cross means it is not part of the standard package. Ask us if you would like it added." />
+            <PackageTable packages={PACKAGE_COMPARISON[a.slug].packages.map((sl) => ({ slug: sl, title: getService(sl).title }))} rows={PACKAGE_COMPARISON[a.slug].rows} />
+          </div>
+        </section>
+      )}
 
       <section className="section tint">
         <div className="container narrow">

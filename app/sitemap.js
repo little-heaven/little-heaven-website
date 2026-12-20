@@ -11,6 +11,7 @@ export default function sitemap() {
     ...SERVICES.map((s) => entry(`/guide/${s.slug}`, 0.75)),
     entry("/blog", 0.8, "weekly"),
     ...publishedPosts().map((p) => ({ ...entry(`/blog/${p.slug}`, 0.7), lastModified: new Date(p.updated || p.date) })),
+    entry("/how-it-works", 0.7),
     entry("/about", 0.7),
     entry("/faq", 0.7),
     entry("/contact", 0.8),

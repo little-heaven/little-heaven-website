@@ -1,35 +1,54 @@
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
-import { PageHero, CTA } from "@/components/Sections";
+import { CTA } from "@/components/Sections";
 import Photo, { hasPhoto } from "@/components/Photo";
+import JournalFilter from "@/components/JournalFilter";
+import CareLinks from "@/components/CareLinks";
 import { photoAlt } from "@/lib/photos";
-import { publishedPosts, TOPICS, fmtDate } from "@/lib/blog";
+import { publishedPosts, TOPICS } from "@/lib/blog";
 
 export const metadata = pageMeta("blog");
 
+const searchText = (p) => `${p.title} ${p.description} ${TOPICS[p.topic]?.title || ""}`.toLowerCase();
+
 export default function Page() {
   const posts = publishedPosts();
+  const topics = Object.entries(TOPICS); // every topic gets a filter, even before it has posts
+  const counts = Object.fromEntries(topics.map(([k]) => [k, posts.filter((p) => p.topic === k).length]));
+  const aside = (
+    <>
+      <h3>About the Journal</h3>
+      <p className="jm-about">Gentle, practical reading for moms, dads and little ones, written by the Little Heaven team in Bengaluru.</p>
+      <h3>Our care</h3>
+      <CareLinks compact />
+      <p className="jm-more"><Link href="/how-it-works">How it works →</Link></p>
+    </>
+  );
   return (
     <>
-      <PageHero eyebrow="THE JOURNAL" title="For moms, for dads," em="for the little one" text="Gentle, practical reading for the whole family. New posts are added regularly." crumbs={[["The Journal", "/blog"]]} />
-      <section className="section">
+      <section className="jr-strip">
         <div className="container">
-          <div className="topic-row" role="list">
-            {Object.entries(TOPICS).map(([k, t]) => <span key={k} className="chip" role="listitem" title={t.blurb}>{t.title}</span>)}
-          </div>
-          <div className="post-grid">
+          <h1>The Journal</h1>
+          <p>Gentle, practical reading for moms, dads and little ones.</p>
+        </div>
+      </section>
+
+      <section className="section jr-main">
+        <div className="container">
+          <JournalFilter topics={topics} counts={counts} total={posts.length} aside={aside}>
             {posts.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card">
-                {p.image && hasPhoto(p.image) && <div className="post-img"><Photo name={p.image} alt={photoAlt(p.image)} ratio="16 / 10" sizes="(min-width:768px) 33vw, 100vw" /></div>}
-                <div className="post-body">
-                  <span className="badge">{TOPICS[p.topic]?.title}</span>
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="jm-row" data-post data-topic={p.topic} data-search={searchText(p)}>
+                <div className="jm-text">
+                  <span className="jm-topic">{TOPICS[p.topic]?.title}</span>
                   <h2>{p.title}</h2>
                   <p>{p.description}</p>
-                  <small>{fmtDate(p.date)} · {p.readMins} min read</small>
                 </div>
+                {p.image && hasPhoto(p.image) && (
+                  <div className="jm-thumb"><Photo name={p.image} alt={photoAlt(p.image)} ratio="1 / 1" sizes="160px" /></div>
+                )}
               </Link>
             ))}
-          </div>
+          </JournalFilter>
         </div>
       </section>
       <CTA />

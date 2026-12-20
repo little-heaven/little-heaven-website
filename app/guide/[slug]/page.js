@@ -1,26 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY } from "@/lib/data";
-import { SERVICES, KIND_LABEL, servicesFor, getService, getAudience, serviceLd, serviceTitle, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
+import { SERVICES, KIND_LABEL, servicesFor, getService, getAudience, faqsFor, serviceLd, serviceTitle, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { PageHero, Head, CTA, AddonScroller } from "@/components/Sections";
 import { PlanButton } from "@/components/BookForm";
 import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
+import CompareTable from "@/components/CompareTable";
 
-const V = "Varies. Ask before booking.";
-function compareRows(s) {
-  const home = s.kind === "expert" ? "Online or at home, as you prefer" : "At home in Bengaluru";
-  return [
-    ["Where it happens", home, V, "Usually at the clinic or hospital"],
-    ["What is included", `${s.included.length} items listed on this page`, V, V],
-    ["What is not included", `${s.excluded.length} limits stated up front`, V, V],
-    ["Who delivers it", s.kind === "expert" ? "A matched expert" : "Verified, trained professionals", V, "Hospital staff"],
-    ["Booking and support", "One enquiry, then WhatsApp with a care coordinator", V, "Appointment-based"],
-    ["Pricing", "Shared on enquiry, matched to your need", V, V],
-  ];
-}
+const STEP_ICONS = ["chat", "check", "home", "heart"];
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -45,7 +35,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={serviceLd(s)} />
-      {s.faqs && <JsonLd data={faqLd(s.faqs)} />}
+      <JsonLd data={faqLd(faqsFor(s))} />
 
       <PageHero eyebrow={audiences.map((a) => a.title).join(" · ")} title={s.title} text={s.short} price={priceFrom(s.slug)} art={<ServiceArt slug={s.slug} size="hero" />} crumbs={[[first.title, `/for/${first.slug}`], [s.title, `/guide/${s.slug}`]]} />
 
@@ -61,29 +51,52 @@ export default async function Page({ params }) {
 
       <section className="section">
         <div className="container">
-          <div className="inc-grid">
-            <div className="inc-card yes">
-              <h2>What's included</h2>
-              <ul className="plain">{s.included.map((x) => <li key={x}>{x}</li>)}</ul>
-            </div>
-            <div className="inc-card no">
-              <h2>What's not included</h2>
-              <ul className="plain">{s.excluded.map((x) => <li key={x}>{x}</li>)}</ul>
-            </div>
+          <div className="inc2">
+            <section className="inc2-card yes" aria-labelledby="inc-yes">
+              <header>
+                <span className="inc2-ico"><Icon name="check" size={22} stroke={3} /></span>
+                <div><h2 id="inc-yes">What's included</h2><p>{s.included.length} {s.included.length === 1 ? "thing" : "things"} you get</p></div>
+              </header>
+              <ul>{s.included.map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={13} stroke={3} /></span><span>{x}</span></li>)}</ul>
+            </section>
+            <section className="inc2-card no" aria-labelledby="inc-no">
+              <header>
+                <span className="inc2-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
+                <div><h2 id="inc-no">What's not included</h2><p>So there are no surprises</p></div>
+              </header>
+              <ul>{s.excluded.map((x) => <li key={x}><span className="mk no"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></span><span>{x}</span></li>)}</ul>
+            </section>
           </div>
+          {s.canBeAdded?.length > 0 && (
+            <section className="inc2-add" aria-labelledby="inc-add">
+              <span className="inc2-ico"><Icon name="plus" size={22} stroke={3} /></span>
+              <div className="inc2-addt">
+                <h2 id="inc-add">Can be added</h2>
+                <ul>{s.canBeAdded.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+              <PlanButton plan={planOf(s)} mode="enquire" className="btn btn-ghost">ASK FOR A CUSTOM PLAN</PlanButton>
+            </section>
+          )}
           {s.care && <p className="care-note"><b>Safety note.</b> {s.care}</p>}
         </div>
       </section>
 
-      <section className="section">
-        <div className="container narrow">
-          <Head eyebrow="Process" title="How it works" />
-          <ol className="steps-list">
-            {s.how.map((x, i) => <li key={x}><span className="step-n">{i + 1}</span>{x}</li>)}
+      <section className="section how-band">
+        <div className="container">
+          <Head eyebrow="Process" title={`How ${s.title} works`} text={`${s.how.length} simple steps, from first message to care.`} />
+          <ol className="hs" style={{ "--n": s.how.length }}>
+            {s.how.map((x, i) => (
+              <li key={x}>
+                <span className="hs-num" aria-hidden="true">0{i + 1}</span>
+                <span className="hs-ico"><Icon name={STEP_ICONS[Math.min(i, STEP_ICONS.length - 1)]} size={24} stroke={2} /></span>
+                <p>{x}</p>
+                <span className="hs-tag">{i === 0 ? "Start here" : i === s.how.length - 1 ? "Done" : `Step ${i + 1}`}</span>
+              </li>
+            ))}
           </ol>
           <div className="guide-cta">
-            <PlanButton plan={planOf(s)} mode={isSoon ? "enquire" : actionOf(s)} className="btn">{ACTION_LABEL[actionOf(s)]}</PlanButton>
-            <Link className="btn btn-ghost" href="/faq">VIEW FAQS</Link>
+            <PlanButton plan={planOf(s)} mode={isSoon ? "enquire" : actionOf(s)} className="btn btn-light">{ACTION_LABEL[actionOf(s)]}</PlanButton>
+            <Link className="btn btn-ghost light" href="/faq">VIEW FAQS</Link>
           </div>
         </div>
       </section>
@@ -91,9 +104,9 @@ export default async function Page({ params }) {
       {s.kind === "package" && (
         <section className="section tint" id="addons">
           <div className="container">
-            <Head eyebrow="Add-ons" title="Add to this package" text="Add any of these to your package, or book them on their own." />
+            <Head eyebrow="Add-ons" title="Add to this package" text="Extras that are not already in this package. Add any of them, or book them on their own." />
             {["service", "expert"].map((k) => {
-              const list = audiences.flatMap((a) => servicesFor(a.slug)).filter((x, i, arr) => x.kind === k && x.status !== "soon" && arr.findIndex((y) => y.slug === x.slug) === i);
+              const list = audiences.flatMap((a) => servicesFor(a.slug)).filter((x, i, arr) => x.kind === k && x.status !== "soon" && !(s.coversAddons || []).includes(x.slug) && arr.findIndex((y) => y.slug === x.slug) === i);
               return list.length ? (
                 <div key={k} style={{ marginTop: "1.25rem" }}>
                   <h3>{KIND_LABEL[k]}</h3>
@@ -105,16 +118,33 @@ export default async function Page({ params }) {
         </section>
       )}
 
-      {s.faqs && (
+      {s.compare?.length > 0 && (
+        <section className="section tint" id="compare">
+          <div className="container narrow">
+            <Head eyebrow="Compare" title={`${s.title}: Little Heaven vs a typical clinic`} text="What you get with Little Heaven, next to a typical hospital or clinic programme. Programmes differ, so confirm details with whoever you book." />
+            <CompareTable rows={s.compare} plan={s.title} />
+          </div>
+        </section>
+      )}
+
+      {(
         <section className="section">
           <div className="container narrow">
             <Head eyebrow="FAQs" title="Common questions" />
-            {s.faqs.map(([q, a]) => (
+            {faqsFor(s).map(([q, a]) => (
               <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{a}</p></details>
             ))}
           </div>
         </section>
       )}
+
+      <section className="section">
+        <div className="container narrow">
+          <p className="muted">Also in: {audiences.map((a, i) => (
+            <span key={a.slug}>{i > 0 && " · "}<Link className="src" href={`/for/${a.slug}`}>{a.title}</Link></span>
+          ))}</p>
+        </div>
+      </section>
 
       {s.sources?.length > 0 && <section className="section">
         <div className="container narrow">
@@ -127,30 +157,6 @@ export default async function Page({ params }) {
           <p className="fine-print">Little Heaven is not a medical provider. Our services support everyday parenting and do not replace advice from your doctor. In an emergency, call 112.</p>
         </div>
       </section>}
-
-      <section className="section">
-        <div className="container narrow">
-          <p className="muted">Also in: {audiences.map((a, i) => (
-            <span key={a.slug}>{i > 0 && " · "}<Link className="src" href={`/for/${a.slug}`}>{a.title}</Link></span>
-          ))}</p>
-        </div>
-      </section>
-
-      <section className="section tint" id="compare">
-        <div className="container">
-          <Head eyebrow="Compare" title={`${s.title}: Little Heaven vs other options`} text="What to look for when you compare providers. Other options vary a lot, so confirm each point with whoever you book." />
-          <div className="cmp-wrap">
-            <table className="cmp">
-              <thead><tr><th scope="col">What to compare</th><th scope="col" className="lh">Little Heaven</th><th scope="col">Other brands and apps</th><th scope="col">Hospital or clinic programmes</th></tr></thead>
-              <tbody>
-                {compareRows(s).map(([k, lh, ob, hc]) => (
-                  <tr key={k}><th scope="row">{k}</th><td className="lh">{lh}</td><td>{ob}</td><td>{hc}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
 
       <CTA />
     </>
