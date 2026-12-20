@@ -133,8 +133,10 @@ export function AddonScroller({ items }) {
         <li key={s.slug}>
           <Link href={`/guide/${s.slug}`} className="addon-card">
             <ServiceArt slug={s.slug} size="card" />
-            <b>{s.title}</b>
-            <small>{s.booking || s.duration}</small>
+            <span className="ac-body">
+              <b>{s.title}</b>
+              <span className="ac-foot"><small>{s.booking || s.duration}</small><i aria-hidden="true">→</i></span>
+            </span>
           </Link>
         </li>
       ))}
@@ -209,11 +211,9 @@ export function QuickAnswers() {
     <section className="section">
       <div className="container narrow">
         <Head eyebrow="Quick answers" title="The short version" />
-        <dl className="qa">
-          {homeFaqs().map(([q, a]) => (
-            <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
-          ))}
-        </dl>
+        {homeFaqs().map(([q, a]) => (
+          <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{a}</p></details>
+        ))}
         <More href="/faq">VIEW ALL FAQS</More>
       </div>
     </section>
@@ -285,9 +285,9 @@ export function HowItWorks() {
       <div className="container">
         <Head eyebrow="How it works" title="Five easy steps, from first message to care at home" />
         <ol className="how-strip">
-          {HOW_STEPS.map((st, i) => (
+          {HOW_STEPS.map((st) => (
             <li key={st.title}>
-              <span className="how-ico"><Icon name={st.icon} size={22} stroke={2} /><i>{i + 1}</i></span>
+              <span className="how-ico"><Icon name={st.icon} size={22} stroke={2} /></span>
               <h3>{st.title}</h3>
               <p className="muted">{st.short}</p>
             </li>
@@ -439,7 +439,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p>{BRAND.tagline} {BRAND.motto}</p>
-          <p className="floc"><Icon name="pin" size={16} stroke={2} /> {CITY_LINE}</p>
+          <p className="floc">{CITY_LINE}</p>
           <p className="faddr"><b>{COMPANY.legal}</b><br />{COMPANY.address}<br />GSTIN: {COMPANY.gst}</p>
         </div>
         <div className="flinks f-fam">
@@ -473,10 +473,10 @@ export function Footer() {
         <div className="flinks f-contact">
           <h3>Contact</h3>
           <div className="f-tiles">
-            <a className="fc" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}><span className="fi"><Icon name="phone" size={18} stroke={2} /></span><span className="ft">{CONTACT.phone}</span><span className="fs">Call</span></a>
-            <a className="fc" href={`mailto:${CONTACT.email}`}><span className="fi"><Icon name="mail" size={18} stroke={2} /></span><span className="ft">{CONTACT.email}</span><span className="fs">Email</span></a>
-            <a className="fc" href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener"><span className="fi wa"><Icon name="whatsapp" size={18} /></span><span className="ft">WhatsApp us</span><span className="fs">WhatsApp</span></a>
-            <p className="fc plain"><span className="fi"><Icon name="pin" size={18} stroke={2} /></span><span className="ft">{OPEN_CITY}</span></p>
+            <a className="fc" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}><span className="fl">Call</span><span className="ft">{CONTACT.phone}</span></a>
+            <a className="fc" href={`mailto:${CONTACT.email}`}><span className="fl">Email</span><span className="ft">{CONTACT.email}</span></a>
+            <a className="fc" href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener"><span className="fl">WhatsApp</span><span className="ft">Message our team</span></a>
+            <p className="fc plain"><span className="fl">City</span><span className="ft">{OPEN_CITY}</span></p>
           </div>
         </div>
       </div>
@@ -484,7 +484,7 @@ export function Footer() {
         <h3>Serving families across</h3>
         <p>{AREAS.join(" · ")}</p>
       </div>
-      <p className="container fine">© 2026 {COMPANY.legal}. Our services do not replace emergency medical care.</p>
+      <p className="container fine">© 2026 {COMPANY.legal} Our services do not replace emergency medical care.</p>
     </footer>
   );
 }

@@ -1971,3 +1971,94 @@ form [aria-invalid="true"]:focus{box-shadow:0 0 0 4px rgba(179,64,47,.14) !impor
 form label{align-content:start}
 form .form-row{align-items:start}
 form .err{display:block;margin-top:.1rem}
+
+/* ===== Phone polish ===== */
+body{overflow-x:clip}
+
+/* Footer: no gold, no icons, plain labelled contact rows */
+.footer h3{color:#C5D6EA}
+.flinks a:hover{color:#fff}
+.floc{color:#fff;font-weight:700}
+.footer .fine,.footer .areas p{color:#C5D6EA}
+.f-tiles{display:flex;flex-direction:column;gap:0}
+.f-tiles .fc,.f-tiles .fc.plain{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.75rem;align-items:baseline;margin:0;padding:.65rem 0;border-radius:0;background:none;text-align:left;border-top:1px solid rgba(255,255,255,.18);color:#fff}
+.f-tiles .fc:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.fl{font:700 .6875rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#C5D6EA}
+.f-tiles .ft{display:block;font-size:.9375rem;color:#fff;overflow-wrap:anywhere}
+.f-tiles a.fc:hover .ft{text-decoration:underline}
+@media(max-width:767px){
+  .f-tiles{display:flex}
+  .f-tiles .fc,.f-tiles .fc.plain{flex-direction:initial}
+  .f-pills a{border-color:rgba(255,255,255,.35)}
+}
+
+/* Home FAQ: accordion, so the page stops scrolling forever */
+.section details+details{margin-top:0}
+
+/* Add-on and expert cards */
+.addon-card{padding:0;overflow:hidden;gap:0;border-color:#E1E8F1;border-radius:1rem;box-shadow:0 1px 2px rgba(20,45,82,.04)}
+.addon-card .svc-art{border-radius:0;margin:0;aspect-ratio:4/3}
+.addon-card .svc-art img{width:100%;height:100%;object-fit:cover}
+.ac-body{display:flex;flex-direction:column;justify-content:space-between;gap:.7rem;flex:1;padding:.9rem 1rem 1rem}
+.addon-card b{padding:0;font:700 .9375rem/1.3 var(--sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ac-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.addon-card small{padding:.2rem .6rem;border-radius:5rem;background:#F1F6FC;color:#315C91;font-weight:700;font-size:.6875rem}
+.ac-foot i{font-style:normal;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;background:#142D52;color:#fff;font-size:.8125rem;transition:transform .15s}
+.addon-card:hover .ac-foot i{transform:translateX(2px)}
+
+@media(max-width:767px){
+  /* Home hero: the three care groups always fit in one view */
+  .hv-care{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hv-care li{padding:0 .55rem;min-width:0}
+  .hv-care b{white-space:normal;font-size:.9375rem;line-height:1.2}
+  .hv-care span{font-size:.6875rem}
+  .hv-care small{font-size:.5625rem;letter-spacing:.04em}
+  .hv-sub{overflow-wrap:anywhere}
+
+  /* Care tabs on the home page: three equal tabs, no sideways scroll */
+  .cx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;overflow:visible}
+  .cx-tabs button{flex:none;padding:.7rem .15rem;font-size:.8125rem;line-height:1.2;white-space:normal;text-align:center;border-bottom-width:3px}
+
+  /* Where we operate: one clean left edge */
+  .city-band{padding:1.5rem 1.25rem;gap:1.5rem}
+  .city-band .head,.city-band h2{text-align:left}
+  .city-band .sub{text-align:left;margin:.6rem 0 0;font-size:.9375rem;line-height:1.6;max-width:none}
+  .city-tag{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem}
+  .chips{gap:.45rem}
+  .chips li{padding:.4rem .8rem;font-size:.8125rem}
+
+  /* How it works strip: no number badges */
+  .how-strip .how-ico i{display:none}
+
+  /* Closing call-to-action: same gutters as the page, centred, equal buttons */
+  .cta-band{width:calc(100% - 2.5rem);max-width:75rem;margin-inline:auto;padding:2rem 1.25rem;border-radius:1.25rem;text-align:center}
+  .cta-band h2{font-size:1.5rem}
+  .cta-band .cta-row{display:grid;grid-template-columns:1fr;gap:.6rem}
+  .cta-band .btn{width:100%;justify-content:center}
+
+  /* Journal teaser: two cards per row */
+  .post-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .post-card{border-radius:.85rem}
+  .post-img .photo,.post-img img{aspect-ratio:4/3;object-fit:cover}
+  .post-body{padding:.7rem .75rem .85rem;gap:.35rem}
+  .post-body .badge{font-size:.5625rem;padding:.2rem .5rem}
+  .post-body h3,.post-body h2{font-size:.9375rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .post-body p,.post-body small{display:none}
+}
+@media(max-width:767px){.hv-care b{font-size:.875rem}}
+@media(max-width:767px){
+  .addon-scroll{gap:.7rem;padding-bottom:.75rem;scrollbar-width:none}
+  .addon-scroll::-webkit-scrollbar{display:none}
+  .addon-scroll li{flex-basis:9.25rem}
+  .addon-card .svc-art{aspect-ratio:1/1}
+  .ac-body{padding:.7rem .75rem .8rem;gap:.5rem}
+  .addon-card b{font-size:.8125rem;min-height:2.6em}
+  .ac-foot i{display:none}
+  .addon-card small{font-size:.625rem;padding:.2rem .5rem}
+  .car-btn{display:none}
+}
+@media(max-width:767px){
+  .cta-band h2{text-align:center}
+  .post-grid .post-card:nth-child(n+3){display:none}
+  .floc{font-size:.9375rem}
+}
