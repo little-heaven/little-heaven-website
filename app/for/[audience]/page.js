@@ -40,7 +40,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={faqLd(a.faqs)} />
-      <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={a.heading} text={a.intro} crumbs={[[a.title, `/for/${a.slug}`]]} />
+      <PageHero eyebrow={`Little Heaven · ${OPEN_CITY}`} title={a.heading} text={a.intro} art={<ServiceArt slug={items[0].slug} size="hero" />} crumbs={[[a.title, `/for/${a.slug}`]]} />
 
       {KINDS.filter((k) => items.some((s) => s.kind === k)).map((k, i) => (
         <section key={k} className={"section" + (i % 2 ? " tint" : "")} id={k}>

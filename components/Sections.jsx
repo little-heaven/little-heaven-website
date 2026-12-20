@@ -8,6 +8,7 @@ import BookForm, { PlanButton } from "./BookForm";
 import Breadcrumbs from "./Breadcrumbs";
 import { AUDIENCES, NAV_LABEL, SERVICES, KIND_LABEL, servicesFor, getService } from "@/lib/audience";
 import ServiceArt from "./ServiceArt";
+import Carousel from "./Carousel";
 import {
   BRAND, feel, faqs,
   wa, CONTACT, COMPANY, AREAS, OPEN_CITY, CITY_LINE,
@@ -26,11 +27,12 @@ export function Head({ eyebrow, title, text }) {
 }
 
 // `crumbs` is the trail below Home, e.g. [["About", "/about"]]. It renders the visible breadcrumb and its JSON-LD.
-export function PageHero({ title, em, text, eyebrow, image, crumbs, price }) {
+export function PageHero({ title, em, text, eyebrow, image, art, crumbs, price }) {
   const photo = image && hasPhoto(image);
+  const split = photo || art;
   return (
     <section className="page-hero">
-      <div className={"container" + (photo ? " ph-grid" : "")}>
+      <div className={"container" + (split ? " ph-grid" : "")}>
         <div>
           {crumbs && <Breadcrumbs items={crumbs} />}
           {eyebrow && <p className="kicker">{eyebrow}</p>}
@@ -42,6 +44,7 @@ export function PageHero({ title, em, text, eyebrow, image, crumbs, price }) {
             </p>
           )}
         </div>
+        {art && <div className="ph-photo ph-art">{art}</div>}
         {photo && <div className="ph-photo"><Photo name={image} alt={photoAlt(image)} ratio="4 / 3" priority sizes="(min-width:768px) 40vw, 100vw" /></div>}
       </div>
     </section>
@@ -129,6 +132,23 @@ export function FamilyDoors() {
   );
 }
 
+// Side-scrolling row of photo cards for add-ons and consultations.
+export function AddonScroller({ items }) {
+  return (
+    <Carousel label="Add-ons">
+      {items.map((s) => (
+        <li key={s.slug}>
+          <Link href={`/guide/${s.slug}`} className="addon-card">
+            <ServiceArt slug={s.slug} size="card" />
+            <b>{s.title}</b>
+            <small>{s.booking || s.duration}</small>
+          </Link>
+        </li>
+      ))}
+    </Carousel>
+  );
+}
+
 // Home: add-ons that can be added to any package, and the expert consultations.
 export function AddOnsBand() {
   const seen = new Set();
@@ -142,11 +162,11 @@ export function AddOnsBand() {
         <div className="addon-cols">
           <div>
             <h3>{KIND_LABEL.service}</h3>
-            <ul className="chips">{services.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}</ul>
+            <AddonScroller items={services} />
           </div>
           <div>
             <h3>{KIND_LABEL.expert}</h3>
-            <ul className="chips">{experts.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}>{s.title}</Link></li>)}</ul>
+            <AddonScroller items={experts} />
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { OPEN_CITY } from "@/lib/data";
 import { SERVICES, KIND_LABEL, servicesFor, getService, getAudience, serviceLd, serviceTitle, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { PageHero, Head, CTA } from "@/components/Sections";
+import { PageHero, Head, CTA, AddonScroller } from "@/components/Sections";
 import { PlanButton } from "@/components/BookForm";
 import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
@@ -47,11 +47,7 @@ export default async function Page({ params }) {
       <JsonLd data={serviceLd(s)} />
       {s.faqs && <JsonLd data={faqLd(s.faqs)} />}
 
-      <PageHero eyebrow={audiences.map((a) => a.title).join(" · ")} title={s.title} text={s.short} price={priceFrom(s.slug)} crumbs={[[first.title, `/for/${first.slug}`], [s.title, `/guide/${s.slug}`]]} />
-
-      <section className="section guide-meta-band">
-        <div className="container"><ServiceArt slug={s.slug} size="banner" /></div>
-      </section>
+      <PageHero eyebrow={audiences.map((a) => a.title).join(" · ")} title={s.title} text={s.short} price={priceFrom(s.slug)} art={<ServiceArt slug={s.slug} size="hero" />} crumbs={[[first.title, `/for/${first.slug}`], [s.title, `/guide/${s.slug}`]]} />
 
       <section className="section guide-meta-band" style={{ paddingTop: 0 }}>
         <div className="container guide-meta">
@@ -101,7 +97,7 @@ export default async function Page({ params }) {
               return list.length ? (
                 <div key={k} style={{ marginTop: "1.25rem" }}>
                   <h3>{KIND_LABEL[k]}</h3>
-                  <ul className="chips">{list.map((x) => <li key={x.slug}><Link href={`/guide/${x.slug}`}>{x.title}</Link></li>)}</ul>
+                  <AddonScroller items={list} />
                 </div>
               ) : null;
             })}
