@@ -1675,3 +1675,61 @@ a.cx3-h:hover{color:#315C91}
 .cl.compact li a{font-size:.8125rem;font-weight:500;color:#4A5D75}
 .jm-more{margin:.75rem 0 0;font:600 .875rem var(--sans)}
 .jm-more a{color:#315C91}
+
+/* Care groups stand out (Journal sidebar and below articles) */
+.cl-g{background:#F1F6FC;border:1px solid #DCE4EF;border-left:4px solid #315C91;border-radius:.9rem;padding:1rem 1.15rem}
+.cl-g.on{background:#142D52;border-color:#142D52;border-left-color:#CFB58C}
+.cl-g.on .cl-h,.cl-g.on li a{color:#fff}
+.cl-g.on .cl-h span{color:#CFB58C}
+.cl-g.on .cl-sub,.cl-g.on ul.light li a{color:#C5D6EA}
+.cl-g.on li a:hover{color:#CFB58C}
+.cl-h{font-size:1.0625rem}
+.cl.compact .cl-grid{gap:.75rem}
+.cl.compact .cl-g{padding:.85rem 1rem}
+.cl.compact .cl-h{font-size:.9375rem;margin-bottom:.3rem}
+.cl.compact li a{font-size:.8125rem;font-weight:600;color:#2A3F5C}
+
+/* ===== Care links v2 ===== */
+/* Sidebar tiles */
+.cl.compact{display:grid;gap:.6rem}
+.clt{position:relative;display:flex;align-items:center;gap:.75rem;background:#fff;border:1px solid #DCE4EF;border-radius:1rem;padding:.85rem .9rem .85rem 1.1rem;transition:border-color .15s,box-shadow .15s}
+.clt:hover{border-color:#142D52;box-shadow:0 6px 16px rgba(20,45,82,.1)}
+.clt-text{flex:1;min-width:0}
+.clt-h{font:500 1.0625rem/1.25 var(--serif);color:#142D52}
+.clt-h::after{content:"";position:absolute;inset:0;border-radius:1rem}
+.clt-text p{margin:.25rem 0 0;font:500 .75rem/1.5 var(--sans);color:#62748A}
+.clt-text p a{position:relative;z-index:1;color:#62748A}
+.clt-text p a:hover{color:#315C91;text-decoration:underline}
+.clt-go{flex:0 0 auto;width:2rem;height:2rem;border-radius:50%;border:1.5px solid #142D52;color:#142D52;display:grid;place-items:center;font-size:1rem;transition:background .15s,color .15s}
+.clt:hover .clt-go{background:#142D52;color:#fff}
+/* Cards under articles */
+.clc-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:768px){.clc-grid{grid-template-columns:repeat(3,1fr);gap:1.25rem}}
+.clc{position:relative;background:#fff;border:1px solid #DCE4EF;border-radius:1.25rem;padding:1.4rem 1.4rem 1.3rem;display:flex;flex-direction:column;gap:.15rem;box-shadow:0 6px 18px rgba(20,45,82,.06)}
+.clc.on{background:#142D52;border-color:#142D52;color:#fff;box-shadow:0 14px 34px rgba(20,45,82,.3)}
+.clc-tag{align-self:flex-start;margin-bottom:.6rem;font:800 .625rem var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:5rem;background:#CFB58C;color:#142D52}
+.clc h3{font:500 1.375rem/1.25 var(--serif);color:#142D52}
+.clc.on h3 a{color:#fff}
+.clc h3 a:hover{text-decoration:underline}
+.clc-sub{margin:0 0 .9rem;font:500 .8125rem var(--sans);color:#62748A}
+.clc.on .clc-sub{color:#C5D6EA}
+.clc-l{margin:0 0 .3rem;font:800 .6875rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#62748A}
+.clc.on .clc-l{color:#CFB58C}
+.clc ul{display:grid}
+.clc li a{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem 0;border-bottom:1px solid #EEF2F8;font:700 .875rem/1.3 var(--sans);color:#142D52}
+.clc.on li a{border-bottom-color:rgba(255,255,255,.14);color:#fff}
+.clc li:last-child a{border-bottom:0}
+.clc li a:hover span{text-decoration:underline}
+.clc li em{flex:0 0 auto;font:700 .625rem var(--sans);font-style:normal;padding:.15rem .5rem;border-radius:5rem;background:#EAF0F8;color:#315C91;white-space:nowrap}
+.clc.on li em{background:rgba(255,255,255,.14);color:#fff}
+.clc-more{margin:.6rem 0 1rem;font:500 .8125rem var(--sans);color:#62748A}
+.clc.on .clc-more{color:#C5D6EA}
+.clc-btn{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-radius:5rem;border:1.5px solid #142D52;font:800 .8125rem var(--sans);color:#142D52;transition:background .15s,color .15s}
+.clc-btn:hover{background:#142D52;color:#fff}
+.clc.on .clc-btn{background:#CFB58C;border-color:#CFB58C;color:#142D52}
+.clc.on .clc-btn:hover{background:#fff;border-color:#fff}
+
+/* Lighter headings */
+h1,h2{font-weight:400}
+h3,h4{font-weight:600}
+.sec-title,.page-title,.jm-title,.jm-row h2,.jm-row h3,.clc-name,.clt-name,.cp-pk h3,.cp-pk h4{font-weight:400}
