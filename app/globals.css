@@ -2186,3 +2186,44 @@ body{overflow-x:clip}
   .subbar-in{padding-left:.75rem;padding-right:.75rem}
   .subbar .sub-item{font-size:.75rem;padding-left:.25rem;padding-right:.25rem}
 }
+
+/* ===== Phone header dropdown: compact, themed, 4 services + "more" ===== */
+.cp-short{display:none}
+@media(max-width:767px){
+  .sub-mega{padding:.5rem 1rem 1rem;max-height:calc(100vh - 11rem);border-top:3px solid #142D52}
+  .sub-mega .cp-grid{display:block}
+  .sub-mega .cp-pk{padding:0}
+  .sub-mega .cp-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .sub-mega .cp-col{display:grid;gap:.5rem;padding:.9rem 0;margin:0;border:0;border-top:1px solid #E7ECF3;border-radius:0;background:none}
+  .sub-mega .cp-col:first-child{border-top:0}
+  .sub-mega .cp-head{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem}
+  .sub-mega .cp-head b{font:700 .9375rem/1.25 var(--sans);color:#142D52}
+  .sub-mega .cp-head em{font:700 .625rem var(--sans);font-style:normal;padding:.2rem .55rem;border-radius:5rem;background:#EAF0F8;color:#315C91}
+  .sub-mega .cp-col ul{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;margin:0}
+  .sub-mega .cp-col ul li{display:flex;gap:.45rem;align-items:flex-start;font-size:.8125rem;line-height:1.35;color:#2A3F5C}
+  .sub-mega .cp-col ul li svg{flex:none;width:12px;height:12px;margin-top:.2rem;color:#142D52}
+  .sub-mega .cp-col ul li:nth-child(n+5){display:none}
+  .sub-mega .cp-more{display:block;font:700 .75rem var(--sans);color:#315C91;padding-left:1.3rem}
+  .sub-mega .cp-btn{display:flex;justify-content:center;align-items:center;padding:.55rem .9rem;border:1.5px solid #142D52;border-radius:5rem;font:800 .75rem var(--sans);color:#142D52}
+  .sub-mega .cp-go,.sub-mega .cp-count{display:none}
+  .sub-mega .cp-ad{padding:.9rem 0 0;margin-top:.25rem;border-top:1px solid #E7ECF3}
+  .sub-mega .cp-adcols{display:grid;gap:.8rem}
+  .sub-mega .cp-sub{margin:0 0 .4rem;font:800 .625rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#62748A}
+  .sub-mega .cp-ad ul{display:flex;flex-wrap:wrap;gap:.35rem;padding:0}
+  .sub-mega .cp-ad li a{display:flex;align-items:center;gap:.25rem;padding:.3rem .65rem;border:1px solid #DCE4EF;border-radius:5rem;font-size:.75rem;color:#142D52}
+  .sub-mega .cp-all{display:flex;justify-content:center;margin-top:1rem;padding:.65rem;border-radius:5rem;background:#142D52;color:#fff;font:800 .75rem var(--sans);letter-spacing:.04em}
+}
+
+/* Phone header: three care groups only (Journal lives in the footer) */
+@media(max-width:767px){
+  .subbar a.sub-item[href="/blog"]{display:none}
+  .subbar-in{justify-content:space-around}
+  .subbar .sub-item{font-size:.875rem;padding-left:.5rem;padding-right:.5rem}
+}
+
+/* Phone: while a header dropdown is open, the bottom bar drops behind it and the page dims */
+@media(max-width:767px){
+  body:has(.sub-mega) .tabbar,body:has(.sub-mega) .sticky-bar{z-index:1}
+  body:has(.sub-mega)::after{content:"";position:fixed;inset:0;z-index:45;background:rgba(20,45,82,.4)}
+  .sub-mega{max-height:calc(100dvh - 9rem)}
+}
