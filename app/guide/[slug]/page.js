@@ -10,7 +10,6 @@ import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
 import CompareTable from "@/components/CompareTable";
 
-const STEP_ICONS = ["chat", "check", "home", "heart"];
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -81,26 +80,6 @@ export default async function Page({ params }) {
         </div>
       </section>
 
-      <section className="section how-band">
-        <div className="container">
-          <Head eyebrow="Process" title={`How ${s.title} works`} text={`${s.how.length} simple steps, from first message to care.`} />
-          <ol className="hs" style={{ "--n": s.how.length }}>
-            {s.how.map((x, i) => (
-              <li key={x}>
-                <span className="hs-num" aria-hidden="true">0{i + 1}</span>
-                <span className="hs-ico"><Icon name={STEP_ICONS[Math.min(i, STEP_ICONS.length - 1)]} size={24} stroke={2} /></span>
-                <p>{x}</p>
-                <span className="hs-tag">{i === 0 ? "Start here" : i === s.how.length - 1 ? "Done" : `Step ${i + 1}`}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="guide-cta">
-            <PlanButton plan={planOf(s)} mode={isSoon ? "enquire" : actionOf(s)} className="btn btn-light">{ACTION_LABEL[actionOf(s)]}</PlanButton>
-            <Link className="btn btn-ghost light" href="/faq">VIEW FAQS</Link>
-          </div>
-        </div>
-      </section>
-
       {s.kind === "package" && (
         <section className="section tint" id="addons">
           <div className="container">
@@ -137,14 +116,6 @@ export default async function Page({ params }) {
           </div>
         </section>
       )}
-
-      <section className="section">
-        <div className="container narrow">
-          <p className="muted">Also in: {audiences.map((a, i) => (
-            <span key={a.slug}>{i > 0 && " · "}<Link className="src" href={`/for/${a.slug}`}>{a.title}</Link></span>
-          ))}</p>
-        </div>
-      </section>
 
       {s.sources?.length > 0 && <section className="section">
         <div className="container narrow">
