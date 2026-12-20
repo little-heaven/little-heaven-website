@@ -16,5 +16,6 @@ export default function sitemap() {
     entry("/faq", 0.7),
     entry("/contact", 0.7),
     entry("/book", 0.8),
+    entry("/packages", 0.9),
   ]; // privacy and terms are noindex until their real text is added
 }

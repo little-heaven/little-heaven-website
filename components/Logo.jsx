@@ -22,8 +22,8 @@ export function LogoMark({ size = 44, light = false }) {
         </defs>
       )}
       <path d={RING} fill={light ? "#fff" : "url(#lh-ring)"} />
-      <circle cx="75.5" cy="53.5" r="8" fill={light ? LOGO.gold : "url(#lh-gold)"} />
-      <path d={BODY} fill={light ? LOGO.gold : "url(#lh-gold)"} />
+      <circle cx="75.5" cy="53.5" r="8" fill={light ? "#C5D6EA" : "url(#lh-gold)"} />
+      <path d={BODY} fill={light ? "#C5D6EA" : "url(#lh-gold)"} />
     </svg>
   );
 }

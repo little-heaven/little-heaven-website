@@ -6,11 +6,11 @@ import { wa } from "@/lib/data";
 
 // Sticky bottom navigation on every page.
 // Desktop/tablet: icon-only WhatsApp and Enquire buttons stacked on the right edge.
-// Phones: an app-style tab bar (Home, Services, floating Book, WhatsApp, Enquire) so the main actions are always one tap away.
+// Phones: an app-style tab bar (Home, Packages, WhatsApp, Book) so the main actions are always one tap away.
 export default function WhatsAppFloat() {
   const path = usePathname() || "/";
   const onHome = path === "/";
-  const onServices = path.startsWith("/services");
+  const onPackages = path.startsWith("/packages");
   const onBook = path.startsWith("/book");
   return (
     <>
@@ -25,10 +25,9 @@ export default function WhatsAppFloat() {
       </div>
       <nav className="tabbar" aria-label="Main">
         <Link href="/" className={onHome ? "on" : ""} aria-current={onHome ? "page" : undefined}><span className="ti"><Icon name="home" size={22} stroke={1.9} /></span><span>Home</span></Link>
-        <Link href="/#for-families" className={onServices ? "on" : ""}><span className="ti"><Icon name="grid" size={22} stroke={1.9} /></span><span>Services</span></Link>
-        <Link href="/book" className={"tab-fab" + (onBook ? " on" : "")} aria-label="Book now"><span className="fab"><Icon name="calendar" size={26} stroke={2} /></span><span>Book</span></Link>
+        <Link href="/packages" className={onPackages ? "on" : ""} aria-current={onPackages ? "page" : undefined}><span className="ti"><Icon name="grid" size={22} stroke={1.9} /></span><span>Packages</span></Link>
         <a href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener" className="tab-wa"><span className="ti"><Icon name="whatsapp" size={22} /></span><span>WhatsApp</span></a>
-        <Link href="/book"><span className="ti"><Icon name="chat" size={22} stroke={1.9} /></span><span>Enquire</span></Link>
+        <Link href="/book" className={"tab-book" + (onBook ? " on" : "")} aria-current={onBook ? "page" : undefined}><span className="ti"><Icon name="calendar" size={22} stroke={2} /></span><span>Book</span></Link>
       </nav>
     </>
   );

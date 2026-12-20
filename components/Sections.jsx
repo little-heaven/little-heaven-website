@@ -103,7 +103,7 @@ export function Hero() {
 
 // Home: pick Baby, Mom or Both with tabs. Only that group shows: its packages (photo, length, key inclusions),
 // then a carousel of extras that are not already inside a package.
-const TAB_SUB = { baby: "Newborn to 5 years", mom: "After the birth", "baby-and-mom": "Care for both of you" };
+const TAB_SUB = { baby: "For your baby, birth to 5 years", mom: "For you, recovery and wellbeing", "baby-and-mom": "For both of you, together" };
 
 export function FamilyDoors() {
   const tabs = AUDIENCES.map((a) => ({ slug: a.slug, title: a.title, sub: TAB_SUB[a.slug] }));
@@ -456,6 +456,7 @@ export function Footer() {
           <h3>Company</h3>
           <div className="f-list">
             <Link href="/">Home</Link>
+            <Link href="/packages">All packages</Link>
             <Link href="/about">About us</Link>
             <Link href="/blog">Journal</Link>
             <Link href="/how-it-works">How it works</Link>

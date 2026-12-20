@@ -99,7 +99,7 @@ details p{margin-top:.75rem;color:var(--g700)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
 .foot p{color:#C5D6EA;margin-top:.5rem}
 .flinks{display:grid;gap:.5rem;font-weight:600}
-.flinks a:hover{color:#CFB58C}
+.flinks a:hover{color:#fff}
 
 @media(min-width:768px){
   h1{font-size:3.5rem;line-height:4rem}
@@ -134,7 +134,7 @@ a.card:hover{box-shadow:var(--shadow)}
 
 .foot-grid{display:grid;gap:2rem;grid-template-columns:1fr 1fr;padding-bottom:2rem}
 .foot-grid>div:first-child{grid-column:1/-1}
-.footer h3{font:700 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#CFB58C;margin:1rem 0 .25rem}
+.footer h3{font:700 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#C5D6EA;margin:1rem 0 .25rem}
 .flinks h3:first-child{margin-top:0}
 .flinks{display:flex;flex-direction:column;gap:.5rem;font-weight:500;font-size:.9375rem}
 .faddr{font-size:.875rem;line-height:1.6}
@@ -604,7 +604,8 @@ body{padding-bottom:4.5rem}
 
 /* Footer + phone dock use the primary button blue */
 .footer{background:var(--primary)}
-.footer h3,.flinks a:hover{color:#EBDBB8}
+.footer h3{color:#C5D6EA}
+.flinks a:hover{color:#fff}
 .footer .fi{background:rgba(255,255,255,.16);color:#EBDBB8}
 .footer .fi.wa{background:#25D366;color:#fff}
 .footer .fine,.footer .areas p,.footer .fc.plain{color:#E2ECF7}
@@ -617,7 +618,7 @@ body{padding-bottom:4.5rem}
   .foot-grid{grid-template-columns:1fr;gap:1.5rem}
   .f-fam{order:2}.f-contact{order:3}.f-co{order:4}
   .f-pills{flex-direction:row;flex-wrap:wrap}
-  .f-pills a{padding:.6rem 1rem;border-radius:5rem;background:rgba(255,255,255,.14);border:1px solid rgba(235,219,184,.5);font-weight:700;font-size:.875rem;color:#fff}
+  .f-pills a{padding:.6rem 1rem;border-radius:5rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:.875rem;color:#fff}
   .f-topics,.f-list{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1rem}
   .f-topics a,.f-list a{font-size:.875rem}
   .f-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
@@ -2061,4 +2062,127 @@ body{overflow-x:clip}
   .cta-band h2{text-align:center}
   .post-grid .post-card:nth-child(n+3){display:none}
   .floc{font-size:.9375rem}
+}
+
+/* ===== Phone tab bar: four buttons (Home, Packages, WhatsApp, Book) ===== */
+@media(max-width:767px){
+  .tabbar{grid-template-columns:repeat(4,1fr);align-items:center}
+  .tabbar .tab-book{margin-top:0}
+  .tabbar .tab-book .ti{background:#fff;color:#142D52;width:3rem}
+  .tabbar .tab-book.on .ti{background:#fff;color:#142D52}
+  .tabbar .tab-book{color:#fff}
+}
+
+/* ===== Packages page ===== */
+.pkgs-sec+.pkgs-sec{padding-top:0}
+.pkg-grid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-top:1.25rem}
+@media(min-width:700px){.pkg-grid{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.25rem}}
+.pkg-card{display:flex;flex-direction:column;gap:.75rem;padding:1.35rem;background:#fff;border:1px solid #DCE4EF;border-radius:1.1rem}
+.pkg-card header{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.pkg-card h3{margin:0;font:500 1.25rem/1.25 var(--serif)}
+.pkg-card h3 a{color:#142D52}
+.pkg-card em{font:700 .6875rem var(--sans);font-style:normal;padding:.25rem .65rem;border-radius:5rem;background:#EAF0F8;color:#315C91}
+.pkg-short{margin:0;font-size:.9375rem;line-height:1.55;color:#4A5D75}
+.pkg-card ul{list-style:none;margin:.25rem 0 0;padding:.9rem 0 0;border-top:1px solid #EEF2F8;display:grid;gap:.5rem}
+.pkg-card li{display:flex;gap:.6rem;align-items:flex-start;font-size:.875rem;line-height:1.45;color:#2A3F5C}
+.pkg-card li .mk{flex:none;width:1.25rem;height:1.25rem;margin-top:.05rem}
+.pkg-more{margin:0;font-size:.8125rem;font-weight:700;color:#315C91}
+.pkg-actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.5rem}
+.pkg-actions .btn{flex:1;justify-content:center;text-align:center;padding-left:.5rem;padding-right:.5rem}
+
+/* ===== Home "Who is the care for?" on phones: clear choice, then simple package rows ===== */
+.cx-hint{display:none}
+@media(max-width:767px){
+  .cx-hint{display:block;margin:0 0 .75rem;font-size:.9375rem;color:#4A5D75}
+  .cx .cx-tabs{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;overflow:visible;border:0;padding:0;background:none}
+  .cx .cx-tabs button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;width:100%;text-align:left;padding:.8rem 1rem .8rem 2.9rem;border:1.5px solid #DCE4EF;border-bottom-width:1.5px;border-radius:.85rem;background:#fff;box-shadow:none;color:#142D52;margin:0}
+  .cx .cx-tabs button::before{content:"";position:absolute;left:1rem;top:50%;width:1.1rem;height:1.1rem;margin-top:-.55rem;border-radius:50%;border:1.5px solid #9AA6B6;background:#fff}
+  .cx .cx-tabs button .cx-tt{font:800 1rem/1.25 var(--sans)}
+  .cx .cx-tabs button small{display:block;font:500 .8125rem/1.35 var(--sans);color:#62748A}
+  .cx .cx-tabs button.on{background:#142D52;border-color:#142D52;color:#fff;box-shadow:none}
+  .cx .cx-tabs button.on small{color:#C5D6EA}
+  .cx .cx-tabs button.on::before{border-color:#fff;background:radial-gradient(circle,#142D52 0 32%,#fff 36%)}
+  .cx .cx-panel{margin-top:1rem;padding:1.1rem 1rem 1.25rem;border-radius:1rem}
+
+  .cx .cp-grid{display:block}
+  .cx .cp-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .cx .cp-col{position:relative;display:grid;gap:.3rem;padding:.9rem 2.4rem .9rem 1rem;border:1px solid #E1E8F1;border-radius:.85rem;background:#fff}
+  .cx .cp-col::after{content:"→";position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-weight:800;color:#315C91}
+  .cx .cp-col ul,.cx .cp-go{display:none}
+  .cx .cp-short{display:block;font-size:.8125rem;line-height:1.45;color:#62748A}
+  .cx .cp-count{display:block;font:700 .75rem var(--sans);color:#315C91}
+  .cx .cp-ad{padding-left:0;margin-top:1.25rem}
+  .cx .cp-adcols{display:grid;gap:1rem}
+  .cx .cp-sub{margin:0 0 .5rem}
+  .cx .cp-ad ul{display:flex;flex-wrap:wrap;gap:.4rem}
+  .cx .cp-ad li a{display:flex;align-items:center;gap:.3rem;padding:.4rem .75rem;border:1px solid #DCE4EF;border-radius:5rem;font-size:.8125rem;color:#142D52}
+  .cx .cp-all{display:flex;justify-content:center;margin-top:1.25rem;padding:.8rem;border:1.5px solid #142D52;border-radius:5rem}
+}
+@media(min-width:768px){.cp-short,.cp-count{display:none}}
+
+/* ===== Phone: folder-style tabs joined to their panel ===== */
+.cx-intro{display:none}
+@media(max-width:767px){
+  .cx-hint{display:none}
+  .cx .cx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;align-items:end;margin:0;position:relative;z-index:2}
+  .cx .cx-tabs button{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.4rem;padding:.6rem .35rem;margin:0;text-align:center;border:1.5px solid #DCE4EF;border-bottom:0;border-radius:.8rem .8rem 0 0;background:#EAF0F8;color:#4A5D75;box-shadow:none;transition:background .15s,color .15s}
+  .cx .cx-tabs button::before{display:none}
+  .cx .cx-tabs button .cx-tt{font:800 .8125rem/1.2 var(--sans)}
+  .cx .cx-tabs button small{display:none}
+  .cx .cx-tabs button.on{background:#fff;color:#142D52;border-color:#142D52;min-height:3.9rem;margin-bottom:-1.5px;padding-bottom:calc(.6rem + 1.5px);z-index:3}
+  .cx .cx-panel{position:relative;z-index:1;margin-top:0;padding:1.1rem 1rem 1.25rem;background:#fff;border:1.5px solid #142D52;border-radius:1rem}
+  .cx[data-i="0"] .cx-panel{border-top-left-radius:0}
+  .cx[data-i="2"] .cx-panel{border-top-right-radius:0}
+  .cx .cx-intro{display:block;margin:0 0 .9rem;font:700 .9375rem/1.4 var(--sans);color:#142D52}
+}
+
+/* Book is a normal tab, like the others */
+@media(max-width:767px){
+  .tabbar .tab-book{color:#DCE8F6}
+  .tabbar .tab-book .ti{background:none;color:inherit;width:2.6rem}
+  .tabbar .tab-book.on{color:#fff}
+  .tabbar .tab-book.on .ti{background:rgba(255,255,255,.2);color:#fff}
+}
+@media(max-width:767px){.cx .cp-pk{padding-right:0}}
+
+/* Phone care panel: no cards, just package name and what it includes */
+@media(max-width:767px){
+  .cx .cp-cols{gap:0}
+  .cx .cp-col{display:grid;gap:.6rem;padding:1rem 0;border:0;border-top:1px solid #E1E8F1;border-radius:0;background:none}
+  .cx .cp-col:first-child{border-top:0;padding-top:.25rem}
+  .cx .cp-col::after,.cx .cp-short,.cx .cp-count,.cx .cp-go{display:none}
+  .cx .cp-col ul{display:grid;gap:.45rem}
+  .cx .cp-head b::after{content:" →";color:#315C91}
+}
+
+/* Phone: included services in two even columns (4 + 4) */
+@media(max-width:767px){
+  .cx .cp-col ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows,4),auto);grid-auto-flow:column;column-gap:.9rem;row-gap:.55rem}
+  .cx .cp-col li{font-size:.8125rem;line-height:1.35;align-items:flex-start;min-width:0}
+}
+@media(max-width:767px){.cx .cp-col ul li{font-size:.8125rem;line-height:1.35;gap:.4rem}.cx .cp-col ul li svg{width:12px;height:12px;margin-top:.2rem}}
+
+/* ===== Phone care panel: one column, first four services, "+ N more", details button ===== */
+.cp-more,.cp-btn{display:none}
+@media(max-width:767px){
+  .cx .cp-col ul{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;row-gap:.5rem}
+  .cx .cp-col ul li{font-size:.9375rem;line-height:1.4}
+  .cx .cp-col ul li:nth-child(n+5){display:none}
+  .cx .cp-more{display:block;font:700 .875rem var(--sans);color:#315C91;padding-left:1.45rem}
+  .cx .cp-btn{display:flex;justify-content:center;align-items:center;margin-top:.35rem;padding:.7rem 1rem;border:1.5px solid #142D52;border-radius:5rem;font:800 .8125rem var(--sans);letter-spacing:.02em;color:#142D52}
+  .cx .cp-head b::after{content:none}
+}
+
+/* ===== Phone header: even, one-line section links; logo name never disappears ===== */
+@media(max-width:767px){
+  .subbar-in{display:flex;justify-content:space-between;align-items:stretch;gap:0;padding-left:1rem;padding-right:1rem}
+  .subbar .sub-item,.subbar-in>.sub-item{flex:0 0 auto;width:auto;white-space:nowrap;padding:.8rem .35rem;font-size:.8125rem;line-height:1.2;letter-spacing:0}
+}
+@media(max-width:350px){
+  .nav-bar .logo-name{display:block;font-size:.75rem;letter-spacing:.1em}
+  .subbar .sub-item{font-size:.75rem;padding-left:.2rem;padding-right:.2rem}
+}
+@media(max-width:400px){
+  .subbar-in{padding-left:.75rem;padding-right:.75rem}
+  .subbar .sub-item{font-size:.75rem;padding-left:.25rem;padding-right:.25rem}
 }

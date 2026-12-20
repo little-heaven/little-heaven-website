@@ -28,6 +28,7 @@ export function GET() {
     "## Company",
     `- [About](${SITE_URL}/about): story, vision and philosophy`,
     `- [FAQs](${SITE_URL}/faq): booking, cities, care packages and consultations`,
+    `- [All care packages](${SITE_URL}/packages): every Little Heaven care package, with what is included`,
     `- [Book or enquire](${SITE_URL}/book): choose a care group and package, then send an enquiry`,
     `- [Contact](${SITE_URL}/contact): WhatsApp, phone and email`,
     "",

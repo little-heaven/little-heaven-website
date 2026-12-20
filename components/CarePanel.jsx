@@ -17,7 +17,10 @@ export default function CarePanel({ audience, packages, addons }) {
             {packages.map((p) => (
               <Link key={p.slug} href={`/guide/${p.slug}`} className="cp-col">
                 <span className="cp-head"><b>{p.title}</b>{p.duration && <em>{p.duration}</em>}</span>
-                <ul>{p.included.map((x) => <li key={x}><Icon name="check" size={13} stroke={3} />{x}</li>)}</ul>
+                <span className="cp-short">{p.short}</span>
+                <ul style={{ "--rows": Math.ceil(p.included.length / 2) }}>{p.included.map((x) => <li key={x}><Icon name="check" size={13} stroke={3} />{x}</li>)}</ul>
+                {p.included.length > 4 && <span className="cp-more">+ {p.included.length - 4} more included</span>}
+                <span className="cp-btn">View package details →</span>
                 <span className="cp-go">View package →</span>
               </Link>
             ))}

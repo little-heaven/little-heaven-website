@@ -15,11 +15,10 @@ export default {
       { source: "/services/products", destination: "/guide/essentials", permanent: true },
       { source: "/services/development", destination: "/for/baby", permanent: true },
       { source: "/services/experiences", destination: "/for/baby-and-mom", permanent: true },
-      { source: "/packages", destination: "/guide/nanny-care#trials-and-packages", permanent: true },
-      { source: "/addons", destination: "/guide/online-consult", permanent: true },
+      { source: "/addons", destination: "/packages", permanent: true },
       // Two overlapping services were merged into one page each.
-      { source: "/guide/learning", destination: "/guide/cognitive-play", permanent: true },
-      { source: "/guide/hobbies", destination: "/guide/skills", permanent: true },
+      { source: "/guide/learning", destination: "/for/baby", permanent: true },
+      { source: "/guide/hobbies", destination: "/for/baby", permanent: true },
       { source: "/guide/baby-massage-sleep", destination: "/guide/baby-massage", permanent: true },
     ];
   },

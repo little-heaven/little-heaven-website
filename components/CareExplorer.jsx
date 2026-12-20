@@ -12,15 +12,17 @@ export default function CareExplorer({ tabs, children }) {
     e.preventDefault();
   };
   return (
-    <div className="cx">
+    <div className="cx" data-i={i}>
+      <p className="cx-hint">Tap one to see its packages and add-ons.</p>
       <div className="cx-tabs" role="tablist" aria-label="Care groups" onKeyDown={onKey}>
         {tabs.map((t, n) => (
           <button key={t.slug} type="button" role="tab" id={`cx-t-${t.slug}`} aria-selected={i === n} aria-controls={`cx-p-${t.slug}`} tabIndex={i === n ? 0 : -1} className={i === n ? "on" : ""} onClick={() => setI(n)}>
-            {t.title}
+            <span className="cx-tt">{t.title}</span>
+            {t.sub && <small>{t.sub}</small>}
           </button>
         ))}
       </div>
-      <div className="cx-panel" role="tabpanel" id={`cx-p-${tabs[i].slug}`} aria-labelledby={`cx-t-${tabs[i].slug}`}>{panels[i]}</div>
+      <div className="cx-panel" role="tabpanel" id={`cx-p-${tabs[i].slug}`} aria-labelledby={`cx-t-${tabs[i].slug}`}><p className="cx-intro">{tabs[i].sub}</p>{panels[i]}</div>
     </div>
   );
 }
