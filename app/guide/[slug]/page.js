@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { OPEN_CITY } from "@/lib/data";
-import { SERVICES, KIND_LABEL, servicesFor, getService, getAudience, faqsFor, serviceLd, serviceTitle, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
+import { OPEN_CITY, wa } from "@/lib/data";
+import { SERVICES, KIND_LABEL, servicesFor, getService, getAudience, faqsFor, serviceLd, serviceTitle, servicePhoto, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { PageHero, Head, CTA, AddonScroller } from "@/components/Sections";
+import { Head, CTA, AddonScroller } from "@/components/Sections";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import NavOffset from "@/components/NavOffset";
 import { PlanButton } from "@/components/BookForm";
 import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
@@ -19,9 +21,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  const description = `${s.short} What's included, what's not, and how it works. ${OPEN_CITY}.`;
-  return buildMeta({ title: serviceTitle(s), description: description.slice(0, 158).replace(/\s+\S*$/, "") + "…", path: `/guide/${s.slug}` });
+  const facts = [s.duration, s.booking].filter(Boolean).join(", ");
+  const description = `${s.short} ${facts ? facts + ". " : ""}What's included and what's not, at home in ${OPEN_CITY}. Pricing on enquiry.`;
+  const photo = servicePhoto(s.slug);
+  return buildMeta({ title: serviceTitle(s), description: description.length > 158 ? description.slice(0, 157).replace(/\s+\S*$/, "") + "…" : description, path: `/guide/${s.slug}`, image: photo?.src });
 }
+
+const TICK = <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>;
 
 export default async function Page({ params }) {
   const { slug } = await params;
@@ -30,75 +36,191 @@ export default async function Page({ params }) {
   const audiences = s.audiences.map(getAudience);
   const first = audiences[0];
   const isSoon = s.status === "soon";
+  const isPkg = s.kind === "package";
+  const faqs = faqsFor(s);
+  const photo = servicePhoto(s.slug);
+  const showPrice = s.price && !/^(Pricing on enquiry|Free|Coming soon)/.test(s.price);
+
+  // Add-ons that are not already inside this package.
+  const addonGroups = isPkg
+    ? ["service", "expert"].map((k) => ({
+        k,
+        list: audiences.flatMap((a) => servicesFor(a.slug)).filter((x, i, arr) => x.kind === k && x.status !== "soon" && !(s.coversAddons || []).includes(x.slug) && arr.findIndex((y) => y.slug === x.slug) === i),
+      })).filter((g) => g.list.length)
+    : [];
+  // Packages that already include this service.
+  const inPackages = isPkg ? [] : SERVICES.filter((x) => x.kind === "package" && (x.coversAddons || []).includes(s.slug));
+  // More from the same care group.
+  const related = servicesFor(first.slug).filter((x) => x.slug !== s.slug && x.status !== "soon" && (isPkg ? x.kind === "package" : x.kind !== "package"));
+
+  const tabs = [
+    ["overview", "Overview"],
+    ["included", "What's included"],
+    ...(addonGroups.length ? [["addons", "Add-ons"]] : []),
+    ...(inPackages.length ? [["packages", "In packages"]] : []),
+    ...(s.compare?.length ? [["compare", "Compare"]] : []),
+    ["faqs", "FAQs"],
+  ];
+  const facts = [
+    ["Care group", audiences.map((a) => a.title).join(", ")],
+    ["Type", isPkg ? "Core care package" : s.kind === "expert" ? "Expert consultation" : s.kind === "soon" ? "Coming soon" : "Individual service or add-on"],
+    s.duration && ["Duration", s.duration],
+    s.booking && ["Booked", s.booking],
+    s.ages && ["Ages", s.ages],
+    ["Where", `At your home in ${OPEN_CITY}`],
+    ["Pricing", showPrice ? s.price : "On enquiry, shared on WhatsApp"],
+  ].filter(Boolean);
 
   return (
     <>
       <JsonLd data={serviceLd(s)} />
-      <JsonLd data={faqLd(faqsFor(s))} />
+      <JsonLd data={faqLd(faqs)} />
+      <NavOffset />
 
-      <PageHero eyebrow={audiences.map((a) => a.title).join(" · ")} title={s.title} text={s.short} price={priceFrom(s.slug)} art={<ServiceArt slug={s.slug} size="hero" />} crumbs={[[first.title, `/for/${first.slug}`], [s.title, `/guide/${s.slug}`]]} />
+      {/* ---------- Product-style top: photo left, buy box right ---------- */}
+      <section className="pdp-top">
+        <div className="container">
+          <Breadcrumbs items={[[first.title, `/for/${first.slug}`], [s.title, `/guide/${s.slug}`]]} />
+          <div className="pdp">
+            <div className="pdp-media">
+              {photo && <img src={photo.src} alt={photo.alt} width="900" height="675" fetchPriority="high" decoding="async" />}
+              <ul className="pdp-trust">
+                <li><Icon name="check" size={16} stroke={3} />Verified, trained professionals</li>
+                <li><Icon name="check" size={16} stroke={3} />Easy replacement if it is not the right fit</li>
+                <li><Icon name="check" size={16} stroke={3} />A WhatsApp care coordinator, 8 am to 8 pm</li>
+              </ul>
+            </div>
 
-      <section className="section guide-meta-band" style={{ paddingTop: 0 }}>
-        <div className="container guide-meta">
-          {isSoon ? <span className="badge soon">Coming soon</span> : <span className="badge">Available</span>}
-          {s.duration && <span className="chip-line"><Icon name="spark" size={16} stroke={2} />{s.duration}</span>}
-          {s.booking && <span className="chip-line"><Icon name="spark" size={16} stroke={2} />{s.booking}</span>}
-          {s.ages && <span className="chip-line"><Icon name="spark" size={16} stroke={2} />{s.ages}</span>}
-          {s.price && !/^(Pricing on enquiry|Free|Coming soon)/.test(s.price) && <span className="chip-line"><Icon name="gift" size={16} stroke={2} />{s.price}</span>}
+            <div className="pdp-buy">
+              <p className="kicker">{isPkg ? "Care package" : s.kind === "expert" ? "Expert consultation" : isSoon ? "Coming soon" : "Service"} · {audiences.map((a) => a.title).join(" · ")}</p>
+              <h1>{s.title}</h1>
+              <p className="pdp-short">{s.short}</p>
+
+              <ul className="pdp-pills">
+                {isSoon ? <li className="soon">Coming soon</li> : <li className="ok">Available in {OPEN_CITY}</li>}
+                {s.duration && <li>{s.duration}</li>}
+                {s.booking && <li>{s.booking}</li>}
+                {s.ages && <li>{s.ages}</li>}
+              </ul>
+
+              <div className="pdp-price">
+                <b>{showPrice ? s.price : "Pricing on enquiry"}</b>
+                <span>{isSoon ? "Tell us you are interested and we will message you at launch." : "Tell us what you need and we share the price on WhatsApp."}</span>
+              </div>
+
+              <div className="pdp-incl">
+                <p>{isPkg ? "What you get" : "Includes"}</p>
+                <ul>
+                  {s.included.slice(0, 4).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span><span>{x}</span></li>)}
+                </ul>
+                {s.included.length > 4 && <a className="pdp-more" href="#included">See all {s.included.length} included →</a>}
+              </div>
+
+              <div className="pdp-cta">
+                <PlanButton plan={planOf(s)} mode={isSoon ? "enquire" : actionOf(s)} className="btn btn-primary">{ACTION_LABEL[actionOf(s)]}</PlanButton>
+                <a className="pdp-wa" href={wa(`Hi Little Heaven, I would like to know more about ${s.title}.`)} target="_blank" rel="noopener" aria-label={`Ask about ${s.title} on WhatsApp`} title="Ask on WhatsApp"><Icon name="whatsapp" size={22} /></a>
+              </div>
+              {isPkg && <p className="pdp-note">Want extras? <a href="#addons">Add-ons are below</a>, or choose them while you enquire.</p>}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section">
+      {/* ---------- Sticky section tabs ---------- */}
+      <nav className="pdp-tabs" aria-label="On this page">
         <div className="container">
+          <ul>{tabs.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>
+        </div>
+      </nav>
+
+      {/* ---------- Overview: quick answer + key facts ---------- */}
+      <section className="section pdp-sec" id="overview">
+        <div className="container pdp-overview">
+          <div>
+            <h2>What is {s.title}?</h2>
+            <p className="pdp-answer">
+              <b>{s.title}</b> is {isPkg ? "a core care package" : s.kind === "expert" ? "an expert consultation" : s.kind === "soon" ? "an upcoming service" : "an individual service you can book on its own or add to a package"} from Little Heaven, delivered at home in {OPEN_CITY}. {s.short}
+              {s.duration ? ` Duration: ${s.duration}.` : ""}{s.booking ? ` Booked ${s.booking.toLowerCase()}.` : ""}
+            </p>
+            {s.care && <p className="care-note"><b>Safety note.</b> {s.care}</p>}
+          </div>
+          <dl className="pdp-facts">
+            {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      {/* ---------- Included / not included ---------- */}
+      <section className="section tint pdp-sec" id="included">
+        <div className="container">
+          <Head eyebrow="Details" title={`What does ${s.title} include?`} text="Exactly what you get, and what is not part of it, so there are no surprises." />
           <div className="inc2">
             <section className="inc2-card yes" aria-labelledby="inc-yes">
               <header>
                 <span className="inc2-ico"><Icon name="check" size={22} stroke={3} /></span>
-                <div><h2 id="inc-yes">What's included</h2><p>{s.included.length} {s.included.length === 1 ? "thing" : "things"} you get</p></div>
+                <div><h3 id="inc-yes">Included</h3><p>{s.included.length} {s.included.length === 1 ? "thing" : "things"} you get</p></div>
               </header>
               <ul>{s.included.map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={13} stroke={3} /></span><span>{x}</span></li>)}</ul>
             </section>
             <section className="inc2-card no" aria-labelledby="inc-no">
               <header>
-                <span className="inc2-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
-                <div><h2 id="inc-no">What's not included</h2><p>So there are no surprises</p></div>
+                <span className="inc2-ico">{TICK}</span>
+                <div><h3 id="inc-no">Not included</h3><p>So there are no surprises</p></div>
               </header>
-              <ul>{s.excluded.map((x) => <li key={x}><span className="mk no"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></span><span>{x}</span></li>)}</ul>
+              <ul>{s.excluded.map((x) => <li key={x}><span className="mk no">{TICK}</span><span>{x}</span></li>)}</ul>
             </section>
           </div>
           {s.canBeAdded?.length > 0 && (
             <section className="inc2-add" aria-labelledby="inc-add">
               <span className="inc2-ico"><Icon name="plus" size={22} stroke={3} /></span>
               <div className="inc2-addt">
-                <h2 id="inc-add">Can be added</h2>
+                <h3 id="inc-add">Can be added</h3>
                 <ul>{s.canBeAdded.map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
-              <PlanButton plan={planOf(s)} mode="enquire" className="btn btn-ghost">ASK FOR A CUSTOM PLAN</PlanButton>
+              <PlanButton plan={planOf(s)} mode="custom" className="btn btn-ghost">ASK FOR A CUSTOM PLAN</PlanButton>
             </section>
           )}
-          {s.care && <p className="care-note"><b>Safety note.</b> {s.care}</p>}
         </div>
       </section>
 
-      {s.kind === "package" && (
-        <section className="section tint" id="addons">
+      {/* ---------- Add-ons (packages) ---------- */}
+      {addonGroups.length > 0 && (
+        <section className="section pdp-sec" id="addons">
           <div className="container">
-            <Head eyebrow="Add-ons" title="Add to this package" text="Extras that are not already in this package. Add any of them, or book them on their own." />
-            {["service", "expert"].map((k) => {
-              const list = audiences.flatMap((a) => servicesFor(a.slug)).filter((x, i, arr) => x.kind === k && x.status !== "soon" && !(s.coversAddons || []).includes(x.slug) && arr.findIndex((y) => y.slug === x.slug) === i);
-              return list.length ? (
-                <div key={k} style={{ marginTop: "1.25rem" }}>
-                  <h3>{KIND_LABEL[k]}</h3>
-                  <AddonScroller items={list} />
-                </div>
-              ) : null;
-            })}
+            <Head eyebrow="Add-ons" title={`What can be added to ${s.title}?`} text="Extras that are not already in this package. Add any of them, or book them on their own." />
+            {addonGroups.map((g) => (
+              <div key={g.k} style={{ marginTop: "1.25rem" }}>
+                <h3>{KIND_LABEL[g.k]}</h3>
+                <AddonScroller items={g.list} />
+              </div>
+            ))}
           </div>
         </section>
       )}
 
+      {/* ---------- Which packages already include this service ---------- */}
+      {inPackages.length > 0 && (
+        <section className="section pdp-sec" id="packages">
+          <div className="container">
+            <Head eyebrow="Packages" title={`Which packages include ${s.title}?`} text="Already part of these packages, so you do not need to add it again." />
+            <ul className="pdp-pk">
+              {inPackages.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/guide/${x.slug}`}>
+                    <b>{x.title}</b>
+                    <span>{x.duration || x.booking}</span>
+                    <i aria-hidden="true">View package →</i>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Compare ---------- */}
       {s.compare?.length > 0 && (
-        <section className="section tint" id="compare">
+        <section className="section tint pdp-sec" id="compare">
           <div className="container narrow">
             <Head eyebrow="Compare" title={`${s.title}: Little Heaven vs a typical clinic`} text="What you get with Little Heaven, next to a typical hospital or clinic programme. Programmes differ, so confirm details with whoever you book." />
             <CompareTable rows={s.compare} plan={s.title} />
@@ -106,30 +228,47 @@ export default async function Page({ params }) {
         </section>
       )}
 
-      {(
-        <section className="section">
-          <div className="container narrow">
-            <Head eyebrow="FAQs" title="Common questions" />
-            {faqsFor(s).map(([q, a]) => (
-              <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{a}</p></details>
-            ))}
+      {/* ---------- FAQs ---------- */}
+      <section className="section pdp-sec" id="faqs">
+        <div className="container narrow">
+          <Head eyebrow="FAQs" title={`Questions about ${s.title}`} />
+          {faqs.map(([q, a]) => (
+            <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{a}</p></details>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- More like this ---------- */}
+      {related.length > 0 && (
+        <section className="section tint pdp-sec">
+          <div className="container">
+            <Head eyebrow={first.title} title={isPkg ? "Other care packages" : `More from ${first.title}`} />
+            <AddonScroller items={related} />
           </div>
         </section>
       )}
 
-      {s.sources?.length > 0 && <section className="section">
-        <div className="container narrow">
-          <Head eyebrow="Sources" title="Research behind this page" />
-          <ul className="plain">
-            {s.sources.map(([t, url]) => (
-              <li key={url}><a className="src" href={url} target="_blank" rel="noopener">{t} ↗</a></li>
-            ))}
-          </ul>
-          <p className="fine-print">Little Heaven is not a medical provider. Our services support everyday parenting and do not replace advice from your doctor. In an emergency, call 112.</p>
-        </div>
-      </section>}
+      {s.sources?.length > 0 && (
+        <section className="section pdp-sec" id="sources">
+          <div className="container narrow">
+            <Head eyebrow="Sources" title="Research behind this page" />
+            <ul className="plain">
+              {s.sources.map(([t, url]) => (
+                <li key={url}><a className="src" href={url} target="_blank" rel="noopener">{t} ↗</a></li>
+              ))}
+            </ul>
+            <p className="fine-print">Little Heaven is not a medical provider. Our services support everyday parenting and do not replace advice from your doctor. In an emergency, call 112. Last reviewed December 2026.</p>
+          </div>
+        </section>
+      )}
 
       <CTA />
+
+      {/* Phone: always-visible enquiry bar */}
+      <div className="pdp-bar">
+        <div><b>{s.title}</b><span>{showPrice ? s.price : "Pricing on enquiry"}</span></div>
+        <PlanButton plan={planOf(s)} mode={isSoon ? "enquire" : actionOf(s)} className="btn btn-primary">{ACTION_LABEL[actionOf(s)]}</PlanButton>
+      </div>
     </>
   );
 }

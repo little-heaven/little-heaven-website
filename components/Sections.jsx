@@ -4,7 +4,7 @@ import Icon from "./Icon";
 import Logo from "./Logo";
 import Photo, { hasPhoto } from "./Photo";
 import { photoAlt } from "@/lib/photos";
-import BookForm, { PlanButton } from "./BookForm";
+import { PlanButton } from "./BookForm";
 import Breadcrumbs from "./Breadcrumbs";
 import { AUDIENCES, NAV_LABEL, SERVICES, KIND_LABEL, servicesFor, getService } from "@/lib/audience";
 import ServiceArt from "./ServiceArt";
@@ -265,7 +265,7 @@ export function CTA() {
         <p>Baby Care, Mom Care, or both. Tell us what you need and we'll take it from there.</p>
         <div className="cta-row center-row">
           <Link className="btn btn-light" href="/#for-families">FIND A SERVICE</Link>
-          <Link className="btn btn-ghost light" href="/contact?mode=enquire#book">ENQUIRE NOW</Link>
+          <Link className="btn btn-ghost light" href="/book">ENQUIRE NOW</Link>
         </div>
       </div>
     </section>
@@ -318,7 +318,7 @@ export function HowTimeline() {
           ))}
         </ol>
         <div className="cta-row center-row" style={{ marginTop: "2rem" }}>
-          <Link className="btn" href="/contact?mode=enquire#book">SEND AN ENQUIRY</Link>
+          <Link className="btn" href="/book">SEND AN ENQUIRY</Link>
           <a className="btn btn-ghost" target="_blank" rel="noopener" href={wa("Hi Little Heaven, I would like to know more about your services.")}>CHAT ON WHATSAPP</a>
         </div>
       </div>
@@ -372,17 +372,6 @@ export function FAQ() {
         {faqs.map(([q, a]) => (
           <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{a}</p></details>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function Book() {
-  return (
-    <section className="section tint" id="book">
-      <div className="container">
-        <Head eyebrow="Build your care" title="Choose your care, then add extras" text="Pick a care group and a package. Everything in the package is already included. Then add any extra services or consultations you would like." />
-        <BookForm />
       </div>
     </section>
   );
@@ -472,8 +461,8 @@ export function Footer() {
             <Link href="/how-it-works">How it works</Link>
             <Link href="/faq">FAQs</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/contact?mode=book#book">Book now</Link>
-            <Link href="/contact?mode=enquire#book">Enquire</Link>
+            <Link href="/book">Book now</Link>
+            <Link href="/book">Enquire</Link>
           </div>
           <h3>Legal</h3>
           <div className="f-list">

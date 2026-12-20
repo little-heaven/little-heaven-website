@@ -28,7 +28,7 @@ export default function Nav() {
             <Icon name="pin" size={18} stroke={2} />
             <span><b>Bengaluru</b><b className="st">, Karnataka</b></span>
           </span>
-          <Link className="btn btn-sm nav-book" href="/contact?mode=book#book">BOOK NOW</Link>
+          <Link className="btn btn-sm nav-book" href="/book">BOOK NOW</Link>
         </div>
       </div>
       <nav className="subbar" aria-label="Main sections">
