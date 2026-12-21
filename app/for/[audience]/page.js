@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY } from "@/lib/data";
+import CardActions from "@/components/CardActions";
 import { AUDIENCES, KIND_LABEL, PACKAGE_COMPARISON, getService, getAudience, servicesFor, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -47,7 +48,7 @@ export default async function Page({ params }) {
         <section key={k} className={"section" + (i % 2 ? " tint" : "")} id={k}>
           <div className="container">
             <Head eyebrow={a.title} title={KIND_LABEL[k]} text={KIND_TEXT[k]} />
-            <ServiceCards items={items.filter((s) => s.kind === k)} />
+            {k === "package" ? <PackageCards items={items.filter((s) => s.kind === k)} /> : <ServiceCards items={items.filter((s) => s.kind === k)} />}
           </div>
         </section>
       ))}
@@ -85,9 +86,31 @@ export default async function Page({ params }) {
   );
 }
 
+// Care packages: name, duration, what is included (first four), and two clear buttons.
+function PackageCards({ items }) {
+  return (
+    <div className="pkg-grid">
+      {items.map((p) => (
+        <article key={p.slug} className="pkg-card">
+          <header>
+            <h3><Link href={`/guide/${p.slug}`}>{p.title}</Link></h3>
+            {p.duration && <em>{p.duration}</em>}
+          </header>
+          <p className="pkg-short">{p.short}</p>
+          <ul>
+            {p.included.slice(0, 4).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
+          </ul>
+          {p.included.length > 4 && <p className="pkg-more">+ {p.included.length - 4} more included</p>}
+          <CardActions href={`/guide/${p.slug}`} plan={planOf(p)} />
+        </article>
+      ))}
+    </div>
+  );
+}
+
 function ServiceCards({ items }) {
   return (
-    <div className="grid svc-grid">
+    <div className="grid svc-grid compact">
       {items.map((s) => (
         <article key={s.slug} className="card">
           <ServiceArt slug={s.slug} size="card" />
@@ -98,10 +121,7 @@ function ServiceCards({ items }) {
           <p className="muted">{s.short}</p>
           {(s.duration || s.booking) && <p className="card-price"><b>{s.duration || s.booking}</b></p>}
           {priceFrom(s.slug) && <p className="card-price">{priceFrom(s.slug).text ? priceFrom(s.slug).text : <>From <b>{priceFrom(s.slug).value}</b> <small>{priceFrom(s.slug).unit}</small></>}</p>}
-          <div className="guide-actions">
-            <Link className="btn btn-ghost" href={`/guide/${s.slug}`}>VIEW DETAILS</Link>
-            <PlanButton plan={planOf(s)} mode={actionOf(s) === "notify" ? "enquire" : actionOf(s)} className="btn">{ACTION_LABEL[actionOf(s)]}</PlanButton>
-          </div>
+          <CardActions href={`/guide/${s.slug}`} plan={planOf(s)} mode={actionOf(s) === "notify" ? "enquire" : actionOf(s)} label={ACTION_LABEL[actionOf(s)]} />
         </article>
       ))}
     </div>

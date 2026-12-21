@@ -20,8 +20,7 @@ export default function CarePanel({ audience, packages, addons }) {
                 <span className="cp-short">{p.short}</span>
                 <ul style={{ "--rows": Math.ceil(p.included.length / 2) }}>{p.included.map((x) => <li key={x}><Icon name="check" size={13} stroke={3} />{x}</li>)}</ul>
                 {p.included.length > 4 && <span className="cp-more">+ {p.included.length - 4} more included</span>}
-                <span className="cp-btn">View package details →</span>
-                <span className="cp-go">View package →</span>
+                <span className="link-btn">View details</span>
               </Link>
             ))}
           </div>

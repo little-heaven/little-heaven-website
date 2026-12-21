@@ -33,7 +33,7 @@ export default function CompareTable({ rows, plan }) {
         <tfoot>
           <tr>
             <td className="c-feat"></td>
-            <td className="c-lh">{plan && <PlanButton plan={plan} mode="enquire" className="btn btn-sm">ENQUIRE NOW</PlanButton>}</td>
+            <td className="c-lh">{plan && <PlanButton plan={plan} mode="enquire" className="btn btn-sm">ENQUIRE</PlanButton>}</td>
             <td className="c-other"></td>
           </tr>
         </tfoot>

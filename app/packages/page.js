@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/data";
 import { AUDIENCES, SERVICES } from "@/lib/audience";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
-import { PlanButton } from "@/components/BookForm";
+import CardActions from "@/components/CardActions";
 import { PageHero, Head, AddOnsBand, CTA } from "@/components/Sections";
 
 export const metadata = pageMeta("packages");
@@ -37,13 +37,10 @@ export default function Page() {
                   </header>
                   <p className="pkg-short">{p.short}</p>
                   <ul>
-                    {p.included.slice(0, 5).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
+                    {p.included.slice(0, 4).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
                   </ul>
-                  {p.included.length > 5 && <p className="pkg-more">+ {p.included.length - 5} more included</p>}
-                  <div className="pkg-actions">
-                    <Link className="btn btn-ghost" href={`/guide/${p.slug}`}>VIEW DETAILS</Link>
-                    <PlanButton plan={p.title} mode="enquire" className="btn btn-primary">ENQUIRE</PlanButton>
-                  </div>
+                  {p.included.length > 4 && <p className="pkg-more">+ {p.included.length - 4} more included</p>}
+                  <CardActions href={`/guide/${p.slug}`} plan={p.title} />
                 </article>
               ))}
             </div>

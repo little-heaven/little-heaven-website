@@ -269,7 +269,7 @@ body{padding-bottom:4.5rem}
 .logo-name{font:800 1.1875rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#142D52;white-space:nowrap}
 .logo-tag{font:600 .5625rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#62748A;white-space:nowrap}
 .logo.light .logo-name{color:#fff}
-.logo.light .logo-tag{color:#CFB58C}
+.logo.light .logo-tag{color:#C5D6EA}
 @media(max-width:640px){.logo-tag{display:none}.logo-name{font-size:1rem;letter-spacing:.2em}}
 
 /* Category page extras */
@@ -2227,3 +2227,62 @@ body{overflow-x:clip}
   body:has(.sub-mega)::after{content:"";position:fixed;inset:0;z-index:45;background:rgba(20,45,82,.4)}
   .sub-mega{max-height:calc(100dvh - 9rem)}
 }
+
+/* ===== Care group pages on phones: short hero, clear package cards, compact add-on grid ===== */
+@media(max-width:767px){
+  .page-hero{padding:.9rem 0 1.4rem}
+  .page-hero .ph-art{display:none}
+  .page-hero .kicker{display:none}
+  .page-hero h1{margin:.5rem 0 .4rem}
+  .page-hero .lead{font-size:.9375rem;line-height:1.55;margin:0}
+
+  .pkg-card{padding:1.1rem}
+  .pkg-card h3{font-size:1.125rem}
+  .pkg-short{font-size:.875rem}
+  .pkg-card li{font-size:.875rem}
+
+  .svc-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .svc-grid.compact .card{padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0}
+  .svc-grid.compact .svc-art{border-radius:0;margin:0;aspect-ratio:1/1;width:100%}
+  .svc-grid.compact .svc-art img{width:100%;height:100%;object-fit:cover}
+  .svc-grid.compact .guide-tags,.svc-grid.compact .muted{display:none}
+  .svc-grid.compact h3{font:700 .875rem/1.3 var(--sans);margin:.7rem .75rem .35rem;color:#142D52}
+  .svc-grid.compact .card-price{margin:0 .75rem .7rem}
+  .svc-grid.compact .card-price b{font:700 .6875rem var(--sans);display:inline-block;padding:.2rem .55rem;border-radius:5rem;background:#F1F6FC;color:#315C91}
+  .svc-grid.compact .guide-actions{margin:auto .75rem .85rem;display:block}
+  .svc-grid.compact .guide-actions .btn:not(.btn-ghost){display:none}
+  .svc-grid.compact .guide-actions .btn{width:100%;justify-content:center;padding:.55rem .5rem;font-size:.6875rem}
+}
+@media(max-width:767px){
+  #package.section,#service.section,#expert.section,#soon.section{padding:2rem 0}
+  #package .head,#service .head,#expert .head,#soon .head{margin-bottom:1rem}
+  #package .head .sub,#service .head .sub,#expert .head .sub,#soon .head .sub{font-size:.875rem;line-height:1.5}
+}
+
+/* Footer: every service, by care group */
+.f-svc{grid-column:1/-1}
+.f-svc>h3{margin-bottom:.75rem}
+.f-grp+.f-grp{margin-top:1.25rem}
+.f-grp h4{margin:0 0 .5rem;font:800 .875rem var(--sans);letter-spacing:.02em}
+.f-grp h4 a{color:#fff}
+.f-svc .f-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1rem}
+.f-svc .f-topics a{font-size:.875rem;color:#DCE8F6;line-height:1.35}
+.f-svc .f-topics a:hover{color:#fff;text-decoration:underline}
+@media(min-width:768px){
+  .f-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;border-top:1px solid rgba(255,255,255,.18);padding-top:1.5rem}
+  .f-svc>h3{grid-column:1/-1;margin:0}
+  .f-grp+.f-grp{margin-top:0}
+  .f-svc .f-topics{grid-template-columns:1fr}
+}
+@media(min-width:768px){.f-svc{order:10}}
+
+/* Shared card footer: underlined "View details" link + compact primary button on one line */
+.link-btn{background:none;border:0;padding:.25rem 0;font:700 .875rem var(--sans);color:#315C91;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;white-space:nowrap;cursor:pointer}
+.link-btn:hover{color:#142D52}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:auto;padding-top:.75rem}
+.card-actions .btn{flex:0 0 auto;white-space:nowrap;padding:.65rem 1.25rem;font-size:.8125rem}
+.cp-col .link-btn{margin-top:.35rem;align-self:flex-start}
+.cx .cp-col .link-btn,.sub-mega .cp-col .link-btn{display:inline-block;font-size:.8125rem}
+.svc-grid.compact .card-actions{margin:auto .75rem .85rem}
+.svc-grid.compact .card-actions .btn{display:none}
+.svc-grid.compact .card-actions .link-btn{font-size:.75rem}

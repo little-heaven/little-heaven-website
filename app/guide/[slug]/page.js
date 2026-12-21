@@ -209,7 +209,7 @@ export default async function Page({ params }) {
                   <Link href={`/guide/${x.slug}`}>
                     <b>{x.title}</b>
                     <span>{x.duration || x.booking}</span>
-                    <i aria-hidden="true">View package →</i>
+                    <i aria-hidden="true">View details</i>
                   </Link>
                 </li>
               ))}

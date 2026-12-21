@@ -265,7 +265,7 @@ export function CTA() {
         <p>Baby Care, Mom Care, or both. Tell us what you need and we'll take it from there.</p>
         <div className="cta-row center-row">
           <Link className="btn btn-light" href="/#for-families">FIND A SERVICE</Link>
-          <Link className="btn btn-ghost light" href="/book">ENQUIRE NOW</Link>
+          <Link className="btn btn-ghost light" href="/book">ENQUIRE</Link>
         </div>
       </div>
     </section>
@@ -429,9 +429,6 @@ export function ContactInfo() {
   );
 }
 
-// Services linked from the footer (every other service is reachable from its care group page).
-const FOOT_SERVICES = ["newborn-infant-care", "toddler-childcare", "postnatal-mother-care", "baby-and-mom-care", "personalised-mother-baby-care", "baby-massage", "postnatal-massage", "paediatrician"];
-
 export function Footer() {
   return (
     <footer className="footer">
@@ -447,10 +444,17 @@ export function Footer() {
           <div className="f-pills">
             {AUDIENCES.map((a) => <Link key={a.slug} href={`/for/${a.slug}`}>{NAV_LABEL[a.slug]}</Link>)}
           </div>
-          <h3>Popular services</h3>
-          <div className="f-topics">
-            {FOOT_SERVICES.map((slug) => <Link key={slug} href={`/guide/${slug}`}>{getService(slug).title}</Link>)}
-          </div>
+        </div>
+        <div className="flinks f-svc">
+          <h3>All services</h3>
+          {AUDIENCES.map((a) => (
+            <div key={a.slug} className="f-grp">
+              <h4><Link href={`/for/${a.slug}`}>{a.title}</Link></h4>
+              <div className="f-topics">
+                {servicesFor(a.slug).filter((s) => s.audiences[0] === a.slug).map((s) => <Link key={s.slug} href={`/guide/${s.slug}`}>{s.title}</Link>)}
+              </div>
+            </div>
+          ))}
         </div>
         <div className="flinks f-co">
           <h3>Company</h3>
