@@ -495,6 +495,12 @@ export function Footer() {
         <p>{AGE_STAGES.map((a, i) => <span key={a.slug}>{i > 0 && " · "}<Link href={`/ages/${a.slug}`}>{a.label}</Link></span>)}</p>
       </div>
       <div className="container areas">
+        <h3>Popular near you</h3>
+        <p>{[["baby-massage", "indiranagar"], ["postnatal-massage", "koramangala"], ["night-nanny-support", "hsr-layout"], ["newborn-infant-care", "whitefield"], ["breastfeeding", "jayanagar"], ["postnatal-mother-care", "jp-nagar"], ["hourly-babysitting", "marathahalli"], ["baby-and-mom-care", "bellandur"], ["postpartum-physiotherapy", "sarjapur-road"], ["paediatrician", "hebbal"], ["baby-bathing-hygiene", "yelahanka"], ["toddler-childcare", "electronic-city"]]
+          .map(([s, a]) => ({ s: getService(s), a: AREA_PAGES.find((x) => x.slug === a) })).filter((x) => x.s && x.a)
+          .map((x, i) => <span key={x.s.slug + x.a.slug}>{i > 0 && " · "}<Link href={`/areas/${x.a.slug}/${x.s.slug}`}>{x.s.title} in {x.a.name}</Link></span>)}</p>
+      </div>
+      <div className="container areas">
         <h3>Serving families across</h3>
         <p>{AREA_PAGES.map((a, i) => <span key={a.slug}>{i > 0 && " · "}<Link href={`/areas/${a.slug}`}>{a.name}</Link></span>)}</p>
       </div>

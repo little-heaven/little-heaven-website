@@ -9,6 +9,7 @@ import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
 import PriceTag from "@/components/PriceTag";
+import ServiceArt from "@/components/ServiceArt";
 import DurationBadges from "@/components/DurationBadges";
 import { PlanButton } from "@/components/BookForm";
 import { PageHero, Head, CTA } from "@/components/Sections";
@@ -61,6 +62,7 @@ export default async function Page({ params }) {
 
       <section className="section">
         <div className="container">
+          <div className="area-banner" style={{ marginBottom: "1.75rem" }}><ServiceArt slug={s.slug} size="banner" /></div>
           <p className="lede" style={{ maxWidth: "46rem", marginBottom: "1.5rem" }}>{c.lede}</p>
           <Head eyebrow={isPkg ? "Care package" : "Service"} title={c.what} />
           <div className="area-split">

@@ -2390,3 +2390,18 @@ details:not(.co-more)[open]>summary{color:#142D52}
 /* Footer email stays on one line */
 .f-tiles a[href^="mailto"] .ft{white-space:nowrap;overflow-wrap:normal;font-size:.875rem}
 .f-tiles .fc,.f-tiles .fc.plain{grid-template-columns:4.5rem minmax(0,1fr)}
+
+/* Area page: everything available, grouped by type */
+.area-all{margin-top:2rem}
+.area-all h3{font:600 1.25rem var(--serif);color:#142D52;margin:0 0 .75rem}
+.area-all h3 small{font:600 .8125rem var(--sans);color:#62748A;margin-left:.5rem}
+.area-all ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem}
+.area-all li a{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1rem 1.1rem;background:#F5F7FA;border:1px solid #E3EAF4;border-radius:14px;color:#142D52;text-decoration:none;transition:border-color .15s,background .15s}
+.area-all li a:hover{border-color:#315C91;background:#fff}
+.area-all li b{font-weight:700}
+.area-all li .muted{font-size:.8125rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.area-all li .ptag{margin-top:auto;padding-top:.25rem}
+.area-all ul.chips{display:flex;flex-wrap:wrap;gap:.625rem}
+.area-all li a .svc-art{aspect-ratio:16/9;border-radius:.75rem;margin-bottom:.35rem}
+.area-banner .svc-art-banner{aspect-ratio:auto;height:16rem;min-height:0}
+@media(max-width:700px){.area-banner .svc-art-banner{height:11rem}}

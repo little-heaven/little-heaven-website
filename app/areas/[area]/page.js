@@ -10,6 +10,9 @@ import Icon from "@/components/Icon";
 import { PageHero, Head, CTA } from "@/components/Sections";
 import { PackageCards, ServiceCards } from "@/components/AreaCards";
 import { bookable } from "@/lib/areaServices";
+import { addonServices } from "@/lib/addonPages";
+import PriceTag from "@/components/PriceTag";
+import ServiceArt from "@/components/ServiceArt";
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -30,6 +33,15 @@ export default async function Page({ params }) {
   const featured = a.featured.map(getService).filter((s) => s && s.status !== "soon");
   const others = AREA_PAGES.filter((x) => x.slug !== a.slug);
   const msg = wa(`Hi Little Heaven, I'm in ${a.name}, Bengaluru. I'd like to know about care at home.`);
+
+  const live = bookable();
+  const groups = [
+    ["Care packages", "Complete care for a set time", live.filter((s) => s.kind === "package"), (s) => `/areas/${a.slug}/${s.slug}`],
+    ["Individual services", "Book one on its own", live.filter((s) => s.kind === "service"), (s) => `/areas/${a.slug}/${s.slug}`],
+    ["Add-ons", "Add any of these to a care package", addonServices(), (s) => `/areas/${a.slug}/add-ons/${s.slug}`],
+    ["Expert consultations", "Doctors and specialists", live.filter((s) => s.kind === "expert"), (s) => `/areas/${a.slug}/${s.slug}`],
+  ].filter(([, , items]) => items.length > 0);
+  const soon = SERVICES.filter((s) => s.status === "soon");
 
   const faqs = [
     ...a.faqs,
@@ -97,19 +109,33 @@ export default async function Page({ params }) {
         <Link className="link-btn" href="/packages">Compare packages</Link>
       </div>
 
+      <section className="section" id="everything">
+        <div className="container">
+          <Head eyebrow={`Everything available in ${a.name}`} title="All our care, by type" text={`${live.length + addonServices().length} pages for ${a.name}. Prices are the same across Bengaluru.`} />
+          {groups.map(([title, sub, items, href]) => (
+            <div key={title} className="area-all">
+              <h3>{title} <small>{items.length} · {sub}</small></h3>
+              {title === "Add-ons" ? (
+                <ul className="chips">{items.map((s) => <li key={s.slug}><Link href={href(s)}>{s.title}</Link></li>)}</ul>
+              ) : (
+                <ul>
+                  {items.map((s) => (
+                    <li key={s.slug}><Link href={href(s)}><ServiceArt slug={s.slug} size="card" /><b>{s.title}</b><span className="muted">{s.short}</span><PriceTag slug={s.slug} /></Link></li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+          {soon.length > 0 && <p className="muted" style={{ marginTop: "1rem" }}>Coming soon: {soon.map((s) => s.title).join(", ")}.</p>}
+        </div>
+      </section>
+
       {a.order.map((k) => blocks[k])}
 
       <section className="section tint">
         <div className="container narrow">
           <Head eyebrow="Nearby" title={`Also covering around ${a.name}`} text="Tell us your exact locality when you message, and we confirm availability and timing." />
           <ul className="chips">{a.nearby.map((n) => <li key={n}>{n}</li>)}</ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container narrow">
-          <Head eyebrow={`Every service in ${a.name}`} title="Pick a service" />
-          <ul className="chips">{bookable().map((x) => <li key={x.slug}><Link href={`/areas/${a.slug}/${x.slug}`}>{x.title}</Link></li>)}</ul>
         </div>
       </section>
 
