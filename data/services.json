@@ -78,7 +78,9 @@
       ],
       "duration": "30 min",
       "priceAmount": 399,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "metaTitle": "Baby Massage at Home in Bengaluru | ₹399 a Session",
+      "metaDescription": "Gentle baby massage at home in Bengaluru, ₹399 per session, with simple techniques you can keep up yourself. See what is included, then book on WhatsApp."
     },
     {
       "slug": "baby-hydrotherapy",
@@ -162,7 +164,9 @@
       ],
       "duration": "30 min slot",
       "priceAmount": 1499,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "metaTitle": "Baby Hydrotherapy in Bengaluru | ₹1,499 a Session",
+      "metaDescription": "Gentle, guided warm-water baby hydrotherapy in Bengaluru, ₹1,499 per session, after safety checks. See who it suits, what is included and how to book."
     },
     {
       "slug": "postnatal-massage",
@@ -239,7 +243,9 @@
       ],
       "duration": "60 min",
       "priceAmount": 849,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "metaTitle": "Postnatal Massage at Home in Bengaluru | ₹849",
+      "metaDescription": "Hands-on postnatal massage at home in Bengaluru, ₹849 per session, to ease tension and support recovery after delivery. See what is included and book."
     },
     {
       "slug": "breastfeeding",
@@ -316,7 +322,9 @@
       ],
       "duration": "45 min",
       "priceAmount": 1299,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "metaTitle": "Lactation Support in Bengaluru, Home or Online | ₹1,299",
+      "metaDescription": "One-to-one help with latch, positioning, milk supply and painful feeding, at home or online in Bengaluru. ₹1,299 per consultation. See what is included."
     },
     {
       "slug": "postnatal-emotional",
@@ -391,7 +399,9 @@
       ],
       "duration": "45-60 min",
       "priceAmount": 1099,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "metaTitle": "Emotional Wellbeing After Birth in Bengaluru | ₹1,099",
+      "metaDescription": "Confidential check-ins for the emotional side of new parenthood, in Bengaluru. ₹1,099 per consultation. A support service, not clinical treatment."
     },
     {
       "slug": "parent-baby-workshops",
@@ -466,7 +476,9 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "metaTitle": "Parent & Baby Workshops in Bengaluru | Coming Soon",
+      "metaDescription": "Expert-led parent and baby workshops on newborn care, first aid, feeding and play, coming soon in Bengaluru. Ask to be notified when dates open."
     },
     {
       "slug": "milestones",
@@ -541,7 +553,9 @@
       "duration": "Custom duration",
       "priceAmount": 3299,
       "priceUnit": "per event",
-      "priceNote": "Basic setup price"
+      "priceNote": "Basic setup price",
+      "metaTitle": "Milestone Celebration Planning in Bengaluru | ₹3,299",
+      "metaDescription": "Help planning and hosting your baby's milestones simply and without stress, in Bengaluru. ₹3,299 per event. See what is included and book on WhatsApp."
     },
     {
       "slug": "essentials",
@@ -718,7 +732,9 @@
       ],
       "priceAmount": 549,
       "priceUnit": "per visit",
-      "priceFrom": true
+      "priceFrom": true,
+      "metaTitle": "Newborn Nanny Care at Home in Bengaluru | From ₹549",
+      "metaDescription": "Trained newborn and infant caregivers at home in Bengaluru, booked in 2, 4 or 8-hour blocks. From ₹549 per visit. See what is included and book."
     },
     {
       "slug": "toddler-childcare",
@@ -1331,7 +1347,9 @@
       ],
       "duration": "60 min",
       "priceAmount": 279,
-      "priceUnit": "per hour"
+      "priceUnit": "per hour",
+      "metaTitle": "Hourly Babysitter in Bengaluru | ₹279 an Hour",
+      "metaDescription": "Trained, verified caregivers at home in Bengaluru for the hours you need, ₹279 per hour. Whether you are working, resting or out. Book on WhatsApp."
     },
     {
       "slug": "sensory-development-activities",
@@ -1399,7 +1417,9 @@
       ],
       "duration": "45 min",
       "priceAmount": 599,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "metaTitle": "Baby Sensory Play Sessions in Bengaluru | ₹599",
+      "metaDescription": "Baby sensory play at home in Bengaluru with textures, sounds, colours and movement chosen for your baby's age. ₹599 per session. See what is included."
     },
     {
       "slug": "night-nanny-support",
@@ -1466,7 +1486,9 @@
       ],
       "duration": "8-10 hr, as agreed",
       "priceAmount": 1599,
-      "priceUnit": "per night"
+      "priceUnit": "per night",
+      "metaTitle": "Night Nanny in Bengaluru | ₹1,599 a Night",
+      "metaDescription": "A trained night nanny at home in Bengaluru handles feeds, nappies and settling so you can sleep. ₹1,599 per night. See what is included and book."
     },
     {
       "slug": "postnatal-yoga-fitness",
@@ -1537,7 +1559,9 @@
       ],
       "duration": "60 min",
       "priceAmount": 999,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "metaTitle": "Postnatal Yoga & Fitness in Bengaluru | ₹999",
+      "metaDescription": "Gentle postnatal yoga, breathing and strength work at home in Bengaluru, ₹999 per session, to rebuild your body after birth. See what is included."
     },
     {
       "slug": "postpartum-physiotherapy",
@@ -1604,7 +1628,9 @@
       ],
       "duration": "45 min",
       "priceAmount": 999,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "metaTitle": "Postpartum Physiotherapy in Bengaluru | ₹999",
+      "metaDescription": "A physiotherapist assesses your recovery at home in Bengaluru and guides you on pelvic floor, back and core strength. ₹999 per consultation. Book now."
     },
     {
       "slug": "mother-baby-massage-combo",
@@ -1814,7 +1840,9 @@
       ],
       "duration": "30 min",
       "priceAmount": 899,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "metaTitle": "Postnatal Nutrition Consultation in Bengaluru | ₹899",
+      "metaDescription": "One-to-one diet guidance for your recovery and breastfeeding, in Bengaluru. ₹899 per consultation. Works alongside your doctor. See what is included."
     },
     {
       "slug": "paediatrician",
@@ -1880,7 +1908,9 @@
       ],
       "duration": "30 min",
       "priceAmount": 899,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "metaTitle": "Paediatrician Consultation in Bengaluru | ₹899",
+      "metaDescription": "Talk to a paediatrician about your baby's health, growth, feeding and development in Bengaluru. ₹899 per consultation. See what is included and book."
     },
     {
       "slug": "gynaecologist",

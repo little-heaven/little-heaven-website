@@ -46,7 +46,7 @@ const organization = {
   telephone: CONTACT.phone,
   email: CONTACT.email,
   vatID: COMPANY.gst,
-  address: { "@type": "PostalAddress", streetAddress: "No. 42, 2nd Floor, 100 Feet Road, Indiranagar", addressLocality: "Bengaluru", addressRegion: "Karnataka", postalCode: "560038", addressCountry: "IN" },
+  address: { "@type": "PostalAddress", streetAddress: "Tejas Arcade, 527/B, Dr Rajkumar Rd, Rajajinagar", addressLocality: "Bengaluru", addressRegion: "Karnataka", postalCode: "560010", addressCountry: "IN" },
   description: "Little Heaven operates city by city. All services are open in Bengaluru, Karnataka.",
   areaServed: [{ "@type": "City", name: "Bengaluru" }, ...AREAS.map((n) => ({ "@type": "Place", name: `${n}, Bengaluru` }))],
 };
