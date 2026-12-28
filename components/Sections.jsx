@@ -10,6 +10,7 @@ import Breadcrumbs from "./Breadcrumbs";
 import { AUDIENCES, NAV_LABEL, SERVICES, KIND_LABEL, servicesFor, getService } from "@/lib/audience";
 import ServiceArt from "./ServiceArt";
 import Carousel from "./Carousel";
+import { AREA_PAGES } from "@/lib/areas";
 import CareExplorer from "./CareExplorer";
 import CarePanel from "./CarePanel";
 import {
@@ -183,7 +184,7 @@ export function CityBand() {
         </div>
         <div>
           <p className="city-tag"><span className="dot" />Open now · {OPEN_CITY}</p>
-          <ul className="chips">{AREAS.map((a) => <li key={a}>{a}</li>)}</ul>
+          <ul className="chips">{AREA_PAGES.map((a) => <li key={a.slug}><Link href={`/areas/${a.slug}`}>{a.name}</Link></li>)}</ul>
           <p className="muted" style={{ marginTop: "1rem" }}>Not in Bengaluru? <a className="src" target="_blank" rel="noopener" href={wa("Hi Little Heaven, please let me know when you open in my city.")}>Tell us your city ↗</a></p>
         </div>
       </div>
@@ -488,7 +489,7 @@ export function Footer() {
       </div>
       <div className="container areas">
         <h3>Serving families across</h3>
-        <p>{AREAS.join(" · ")}</p>
+        <p>{AREA_PAGES.map((a, i) => <span key={a.slug}>{i > 0 && " · "}<Link href={`/areas/${a.slug}`}>{a.name}</Link></span>)}</p>
       </div>
       <p className="container fine">© 2026 {COMPANY.legal} Our services do not replace emergency medical care.</p>
     </footer>

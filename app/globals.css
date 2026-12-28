@@ -2373,3 +2373,15 @@ details:not(.co-more)[open]>summary{color:#142D52}
 .sk-pdp{display:grid;gap:1.25rem;grid-template-columns:1fr}
 @media (min-width:900px){.sk-pdp{grid-template-columns:1.1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+
+/* Area pages */
+.area-cta-row{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;padding-top:1.25rem}
+.area-split{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:start}
+.area-points{list-style:none;margin:0;padding:1.25rem 1.5rem;background:#F5F7FA;border-radius:14px;display:grid;gap:.8rem}
+.area-points li{display:flex;gap:.6rem;align-items:flex-start;color:#142D52;font-size:.95rem}
+.area-steps{list-style:none;counter-reset:s;margin:1.25rem 0 0;padding:0;display:grid;gap:.9rem}
+.area-steps li{counter-increment:s;display:flex;gap:.9rem;align-items:flex-start;color:#142D52;font-size:1rem}
+.area-steps li::before{content:counter(s);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:#EAF0F8;color:#315C91;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.area-near{font-size:.8rem;color:#315C91;margin:.25rem 0 .5rem}
+.chips li a{color:inherit;text-decoration:none}
+@media(max-width:800px){.area-split{grid-template-columns:1fr;gap:1.25rem}}
