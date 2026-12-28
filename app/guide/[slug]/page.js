@@ -12,6 +12,10 @@ import NavOffset from "@/components/NavOffset";
 import { PlanButton } from "@/components/BookForm";
 import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
+import RelatedLinks from "@/components/RelatedLinks";
+import { AREA_PAGES } from "@/lib/areas";
+import { agesFor } from "@/lib/links";
+import { publishedPosts } from "@/lib/blog";
 import CompareTable from "@/components/CompareTable";
 
 
@@ -274,6 +278,15 @@ export default async function Page({ params }) {
             <p className="fine-print">Little Heaven is not a medical provider. Our services support everyday parenting and do not replace advice from your doctor. In an emergency, call 112. Last reviewed December 2026.</p>
           </div>
         </section>
+      )}
+
+      {s.status !== "soon" && (
+        <RelatedLinks groups={[
+          { eyebrow: "At your door", title: `${s.title} in your area`, links: AREA_PAGES.map((x) => [`${s.title} in ${x.name}`, `/areas/${x.slug}/${s.slug}`]) },
+          ...(s.kind === "service" ? [{ eyebrow: "Add it to a package", title: `${s.title} as an add-on`, links: AREA_PAGES.slice(0, 6).map((x) => [`${x.name}`, `/areas/${x.slug}/add-ons/${s.slug}`]) }] : []),
+          { eyebrow: "From the Journal", title: `Reading about ${s.title.toLowerCase()}`, links: [...publishedPosts().filter((x) => (x.related || []).includes(s.slug) && !x.generated).slice(0, 4).map((x) => [x.title, `/blog/${x.slug}`]), [`Guides for ${s.title} by area`, `/blog/areas`]] },
+          { eyebrow: "By age", title: "Care by your child's age", links: agesFor(s.slug).map((x) => [`${x.name}: ${x.label}`, `/ages/${x.slug}`]) },
+        ]} />
       )}
 
       <CTA />

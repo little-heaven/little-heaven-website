@@ -13,6 +13,9 @@ import { bookable } from "@/lib/areaServices";
 import { addonServices } from "@/lib/addonPages";
 import PriceTag from "@/components/PriceTag";
 import ServiceArt from "@/components/ServiceArt";
+import { collectionLd, placeLd } from "@/lib/schema";
+import RelatedLinks from "@/components/RelatedLinks";
+import { AGE_STAGES } from "@/lib/ages";
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -98,6 +101,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={faqLd(faqs)} />
+      <JsonLd data={collectionLd({ path: `/areas/${a.slug}`, name: a.metaTitle, description: a.metaDescription, items: [...live, ...addonServices()].map((s) => [s.title, `/areas/${a.slug}/${s.slug}`]), extra: { about: placeLd(a), spatialCoverage: placeLd(a) } })} />
       <PageHero
         eyebrow={`Little Heaven · ${a.name}, ${OPEN_CITY}`}
         title={`Baby and mom care at home in ${a.name}`}
@@ -147,6 +151,11 @@ export default async function Page({ params }) {
           ))}
         </div>
       </section>
+
+      <RelatedLinks groups={[
+        { eyebrow: a.name, title: `Journal guides for ${a.name}`, links: [[`All care guides for ${a.name}`, `/blog/areas/${a.slug}`], ...live.slice(0, 5).map((s) => [`${s.title}: guide for ${a.name}`, `/blog/${s.slug}-in-${a.slug}-guide`])] },
+        { eyebrow: "By age", title: "Care by your child's age", links: AGE_STAGES.map((s) => [`${s.name}: ${s.label}`, `/ages/${s.slug}`]) },
+      ]} />
 
       <CTA />
 

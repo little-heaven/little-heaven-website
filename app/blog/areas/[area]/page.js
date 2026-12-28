@@ -5,6 +5,8 @@ import { buildMeta } from "@/lib/seo";
 import { AREA_PAGES, getArea } from "@/lib/areas";
 import { areaPostsFor } from "@/lib/blogAreaPosts";
 import { CTA, PageHero, Head } from "@/components/Sections";
+import JsonLd from "@/components/JsonLd";
+import { collectionLd, placeLd } from "@/lib/schema";
 
 export const revalidate = 60;
 export const generateStaticParams = () => AREA_PAGES.map((a) => ({ area: a.slug }));
@@ -29,6 +31,7 @@ export default async function Page({ params }) {
   groups.splice(1, 0, ["Individual services", posts.filter((p) => !used.has(p.slug))]);
   return (
     <>
+      <JsonLd data={collectionLd({ path: `/blog/areas/${a.slug}`, name: `Care guides for ${a.name}, Bengaluru`, description: `Guides to every service, care package and add-on for families in ${a.name}.`, items: posts.map((p) => [p.title, `/blog/${p.slug}`]), extra: { about: placeLd(a), spatialCoverage: placeLd(a) } })} />
       <PageHero eyebrow="The Journal" title={`Care guides for ${a.name}`} text={`Every service, package and add-on, written for families in ${a.name}.`} crumbs={[["The Journal", "/blog"], ["By area", "/blog/areas"], [a.name, `/blog/areas/${a.slug}`]]} />
       <section className="section">
         <div className="container narrow">

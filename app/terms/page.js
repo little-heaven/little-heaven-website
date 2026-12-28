@@ -1,12 +1,16 @@
+import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/Sections";
 import { COMPANY, CONTACT } from "@/lib/data";
+
+import { pageLd } from "@/lib/schema";
 
 export const metadata = pageMeta("terms");
 
 export default function Page() {
   return (
     <>
+      <JsonLd data={pageLd({ path: "/terms", name: "Terms of Service", description: "Terms for using the Little Heaven website and booking our services." })} />
       <PageHero title="Terms" em="of service" crumbs={[["Terms of service", "/terms"]]} />
       <section className="section"><div className="container narrow prose legal">
         <p className="muted">Last updated: December 2026</p>

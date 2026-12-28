@@ -7,6 +7,7 @@ import { AGE_STAGES, getStage } from "@/lib/ages";
 import { AREA_PAGES } from "@/lib/areas";
 import { getPost, fmtDate } from "@/lib/blog";
 import { buildMeta, faqLd } from "@/lib/seo";
+import { ageLd } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
 import { PageHero, Head, CTA, AddonScroller } from "@/components/Sections";
@@ -33,6 +34,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={faqLd(s.faqs)} />
+      <JsonLd data={ageLd(s, services)} />
       <PageHero eyebrow={`${s.label} · ${OPEN_CITY}`} title={`${s.name}: ${s.label}`} text={s.hero} crumbs={[["By age", "/ages"], [s.label, `/ages/${s.slug}`]]} />
       <div className="container area-cta-row">
         <a className="btn btn-primary" href={msg} target="_blank" rel="noopener noreferrer">ASK US ON WHATSAPP</a>

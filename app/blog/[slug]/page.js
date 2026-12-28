@@ -13,6 +13,9 @@ import Photo, { hasPhoto } from "@/components/Photo";
 import { photoAlt } from "@/lib/photos";
 import { publishedPosts, TOPICS, fmtDate } from "@/lib/blog";
 import { areaPosts, getAnyPost as getPost, INDEX_AREA_POSTS } from "@/lib/blogAreaPosts";
+import { articleLd } from "@/lib/schema";
+import { agesFor, agesForPost, guideSlug, siblingAreas } from "@/lib/links";
+import RelatedLinks from "@/components/RelatedLinks";
 
 // Which care group an article topic leads to first.
 const TOPIC_GROUP = { moms: "mom", dads: "baby-and-mom", together: "baby-and-mom", "little-ones": "baby" };
@@ -34,19 +37,27 @@ export default async function Page({ params }) {
   const p = getPost(slug);
   if (!p) notFound();
   const related = (p.related || []).map(getService).filter(Boolean);
-  const article = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: p.title,
-    description: p.description,
-    datePublished: p.date,
-    dateModified: p.updated || p.date,
-    author: { "@type": "Organization", name: p.author },
-    publisher: { "@type": "Organization", name: "Little Heaven", url: SITE_URL },
-    mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
-    image: `${SITE_URL}/blog/${p.slug}/opengraph-image/card`,
-    inLanguage: "en-IN",
-  };
+  const area = p.area ? AREA_PAGES.find((a) => a.slug === p.area) : null;
+  const words = [p.answer, ...p.body.map((b) => b.p || b.h || b.quote || (b.list || []).join(" ")), ...(p.faqs || []).flat()].filter(Boolean).join(" ").split(/\s+/).length;
+  const article = articleLd(
+    { ...p, section: TOPICS[p.topic]?.title, keywords: [...related.map((r) => r.title), ...(area ? [area.name, "Bengaluru"] : ["Bengaluru"]), "baby care", "mom care"].join(", ") },
+    { url: `${SITE_URL}/blog/${p.slug}`, wordCount: words, service: related[0], area, image: `${SITE_URL}/blog/${p.slug}/opengraph-image/card` },
+  );
+  const ages = p.generated ? agesFor(p.related[0]) : agesForPost(p.slug);
+  const isAddon = p.slug.includes("-add-on-in-");
+  const popular = ["indiranagar", "koramangala", "hsr-layout", "whitefield"].map((s) => AREA_PAGES.find((a) => a.slug === s)).filter(Boolean);
+  const guides = p.generated ? areaPosts() : [];
+  const svc = related[0];
+  const ageLinks = ages.map((s) => [`${s.name}: ${s.label}`, `/ages/${s.slug}`]);
+  const linkGroups = p.generated && svc && area ? [
+    { eyebrow: svc.title, title: "The same guide for nearby areas", links: siblingAreas(area.slug, 5).map((x) => [`${svc.title} in ${x.name}`, `/blog/${guideSlug(svc.slug, x.slug, isAddon)}`]) },
+    { eyebrow: area.name, title: `More guides for ${area.name}`, links: guides.filter((g) => g.area === area.slug && g.slug !== p.slug).filter((g, k) => (k + svc.slug.length) % 4 === 0).slice(0, 8).map((g) => [g.svcTitle + (g.slug.includes("-add-on-") ? " (add-on)" : ""), `/blog/${g.slug}`]) },
+    { eyebrow: "By age", title: "Care by your child's age", links: ageLinks },
+  ] : [
+    { eyebrow: "Near you", title: "Get this care at home in Bengaluru", links: related.slice(0, 2).flatMap((r) => popular.map((a) => [`${r.title} in ${a.name}`, `/areas/${a.slug}/${r.slug}`])) },
+    { eyebrow: "By age", title: "Guides by your child's age", links: ageLinks },
+    { eyebrow: "The Journal", title: "Journal guides by area", links: [["All guides by area", "/blog/areas"]] },
+  ];
   return (
     <>
       <JsonLd data={article} />
@@ -88,7 +99,8 @@ export default async function Page({ params }) {
           <p className="disclaimer">This article is general information, not medical advice. Please speak to your doctor about your own or your child's health.</p>
         </div>
       </article>
-      <section className="section tint">
+      <RelatedLinks groups={linkGroups} />
+      <section className="section">
         <div className="container">
           <CareLinks highlight={TOPIC_GROUP[p.topic]} title="Care that goes with this article" />
         </div>

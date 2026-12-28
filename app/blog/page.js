@@ -6,6 +6,8 @@ import JournalFilter from "@/components/JournalFilter";
 import CareLinks from "@/components/CareLinks";
 import { photoAlt } from "@/lib/photos";
 import { publishedPosts, TOPICS } from "@/lib/blog";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/data";
 
 export const metadata = pageMeta("blog");
 
@@ -19,8 +21,14 @@ export default function Page() {
       <CareLinks compact />
     </>
   );
+  const blogLd = {
+    "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE_URL}/blog#blog`, url: `${SITE_URL}/blog`, name: "The Little Heaven Journal",
+    description: "Gentle, practical reading for moms, dads and little ones in Bengaluru.", inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` },
+    blogPost: posts.slice(0, 30).map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE_URL}/blog/${p.slug}`, datePublished: p.date, description: p.description })),
+  };
   return (
     <>
+      <JsonLd data={blogLd} />
       <section className="jr-strip">
         <div className="container">
           <h1>The Journal</h1>

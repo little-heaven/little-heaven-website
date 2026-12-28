@@ -11,6 +11,8 @@ import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
 import PriceTag from "@/components/PriceTag";
 import ServiceArt from "@/components/ServiceArt";
+import RelatedLinks from "@/components/RelatedLinks";
+import { agesFor, guideSlug, siblingAreas } from "@/lib/links";
 import DurationBadges from "@/components/DurationBadges";
 import { PlanButton } from "@/components/BookForm";
 import { PageHero, Head, CTA } from "@/components/Sections";
@@ -115,6 +117,12 @@ export default async function Page({ params }) {
           {faqs.map(([q, ans]) => <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{ans}</p></details>)}
         </div>
       </section>
+
+      <RelatedLinks groups={[
+        { eyebrow: "Read more", title: `${s.title} in ${a.name}: the guide`, links: [[`Read the ${a.name} guide to ${s.title}`, `/blog/${guideSlug(s.slug, a.slug, true)}`], [`${s.title} on its own in ${a.name}`, `/areas/${a.slug}/${s.slug}`], [`${s.title}, full details`, `/guide/${s.slug}`], [`All care in ${a.name}`, `/areas/${a.slug}`]] },
+        { eyebrow: s.title, title: "Nearby areas", links: siblingAreas(a.slug, 5).map((x) => [`${s.title} in ${x.name}`, `/areas/${x.slug}/add-ons/${s.slug}`]) },
+        { eyebrow: "By age", title: "Care by your child's age", links: agesFor(s.slug).map((x) => [`${x.name}: ${x.label}`, `/ages/${x.slug}`]) },
+      ]} />
 
       <CTA />
 

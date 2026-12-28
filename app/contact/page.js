@@ -1,12 +1,16 @@
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { PageHero, ContactInfo } from "@/components/Sections";
 
+import { pageLd } from "@/lib/schema";
+import { SITE_URL } from "@/lib/data";
 export const metadata = pageMeta("contact");
 
 export default function Page() {
   return (
     <>
+      <JsonLd data={pageLd({ type: "ContactPage", path: "/contact", name: "Contact Little Heaven", description: "Talk to the Little Heaven team on WhatsApp, phone or email.", extra: { mainEntity: { "@id": `${SITE_URL}/#organization` } } })} />
       <PageHero title="Get in" em="touch" text="All services are open in Bengaluru, Karnataka. Talk to our team on WhatsApp, phone or email." crumbs={[["Contact", "/contact"]]} />
       <ContactInfo />
       <section className="section tint">

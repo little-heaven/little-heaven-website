@@ -1,12 +1,16 @@
+import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/Sections";
 import { COMPANY, CONTACT } from "@/lib/data";
+
+import { pageLd } from "@/lib/schema";
 
 export const metadata = pageMeta("privacy");
 
 export default function Page() {
   return (
     <>
+      <JsonLd data={pageLd({ path: "/privacy", name: "Privacy Policy", description: "How Little Heaven collects, uses and protects your information." })} />
       <PageHero title="Privacy" em="policy" crumbs={[["Privacy policy", "/privacy"]]} />
       <section className="section"><div className="container narrow prose legal">
         <p className="muted">Last updated: December 2026</p>
