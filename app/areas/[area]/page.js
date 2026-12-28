@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
 import { PageHero, Head, CTA } from "@/components/Sections";
 import { PackageCards, ServiceCards } from "@/components/AreaCards";
+import { bookable } from "@/lib/areaServices";
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -106,6 +107,13 @@ export default async function Page({ params }) {
       </section>
 
       <section className="section">
+        <div className="container narrow">
+          <Head eyebrow={`Every service in ${a.name}`} title="Pick a service" />
+          <ul className="chips">{bookable().map((x) => <li key={x.slug}><Link href={`/areas/${a.slug}/${x.slug}`}>{x.title}</Link></li>)}</ul>
+        </div>
+      </section>
+
+      <section className="section tint">
         <div className="container narrow">
           <Head eyebrow="FAQs" title={`Care in ${a.name}: questions`} />
           {faqs.map(([q, ans]) => (

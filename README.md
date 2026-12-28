@@ -86,7 +86,7 @@ app/
   page.js              Home
   services/[slug]/     One dynamic page for every service category
   about/ faq/ contact/ privacy/ terms/
-  sitemap.js robots.js icon.svg
+  robots.js icon.svg
   llms.txt/route.js    /llms.txt summary for AI assistants (built from lib/data.js)
   opengraph-image.js   Link-preview card for the home page (and per-page ones in about/, contact/, faq/, services/[slug]/)
   globals.css          All styles and design tokens

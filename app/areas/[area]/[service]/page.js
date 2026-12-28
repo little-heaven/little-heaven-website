@@ -1,0 +1,112 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { refreshCatalogue } from "@/lib/catalogue";
+import { wa, OPEN_CITY } from "@/lib/data";
+import { SERVICES, getService, planOf, actionOf, ACTION_LABEL, hasPrice } from "@/lib/audience";
+import { AREA_PAGES, getArea } from "@/lib/areas";
+import { comboMeta, comboFaqs, comboParams, isIndexed, bookable } from "@/lib/areaServices";
+import { buildMeta, faqLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import Icon from "@/components/Icon";
+import PriceTag from "@/components/PriceTag";
+import DurationBadges from "@/components/DurationBadges";
+import { PlanButton } from "@/components/BookForm";
+import { PageHero, Head, CTA } from "@/components/Sections";
+
+export const revalidate = 60;
+export const dynamicParams = true;
+export const generateStaticParams = async () => { await refreshCatalogue(); return comboParams(); };
+
+async function load(params) {
+  await refreshCatalogue();
+  const p = await params;
+  const a = getArea(p.area), s = getService(p.service);
+  if (!a || !s || s.status === "soon") return {};
+  return { a, s };
+}
+
+export async function generateMetadata({ params }) {
+  const { a, s } = await load(params);
+  if (!a) return {};
+  const m = comboMeta(a, s);
+  return buildMeta({ ...m, path: `/areas/${a.slug}/${s.slug}`, noindex: !isIndexed(a.slug, s.slug) });
+}
+
+export default async function Page({ params }) {
+  const { a, s } = await load(params);
+  if (!a) notFound();
+  const faqs = comboFaqs(a, s);
+  const msg = wa(`Hi Little Heaven, I'm in ${a.name}, Bengaluru. I'd like to know about ${s.title}.`);
+  const otherServices = bookable().filter((x) => x.slug !== s.slug && x.kind === s.kind).slice(0, 6);
+  const otherAreas = AREA_PAGES.filter((x) => x.slug !== a.slug);
+  const isPkg = s.kind === "package";
+
+  return (
+    <>
+      <JsonLd data={faqLd(faqs)} />
+      <PageHero
+        eyebrow={`Little Heaven · ${a.name}, ${OPEN_CITY}`}
+        title={`${s.title} at home in ${a.name}`}
+        text={s.short}
+        crumbs={[["Areas we serve", "/areas"], [a.name, `/areas/${a.slug}`], [s.title, `/areas/${a.slug}/${s.slug}`]]}
+      />
+      <div className="container area-cta-row">
+        <PlanButton plan={planOf(s)} mode={actionOf(s)} className="btn btn-primary">{ACTION_LABEL[actionOf(s)]}</PlanButton>
+        <a className="btn btn-ghost" href={msg} target="_blank" rel="noopener noreferrer">MESSAGE US FROM {a.name.toUpperCase()}</a>
+        <Link className="link-btn" href={`/guide/${s.slug}`}>Full details</Link>
+      </div>
+
+      <section className="section">
+        <div className="container">
+          <div className="area-split">
+            <div>
+              <Head eyebrow={isPkg ? "Care package" : "Service"} title={`What you get in ${a.name}`} />
+              <ul className="area-points">
+                {s.included.slice(0, 6).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
+              </ul>
+              {s.excluded.length > 0 && (
+                <p className="muted" style={{ marginTop: "1rem" }}><b>Not included:</b> {s.excluded.slice(0, 2).join(" · ")}</p>
+              )}
+            </div>
+            <aside className="area-points">
+              <p className="kicker">Price</p>
+              <p className="card-price">{hasPrice(s) ? <PriceTag slug={s.slug} /> : <small>Pricing on enquiry</small>}</p>
+              <DurationBadges s={s} />
+              {s.booking && <p className="muted">Booked {s.booking.toLowerCase()}</p>}
+              <p className="muted">Same price across Bengaluru. We serve {a.name} and nearby {a.nearby.slice(0, 3).join(", ")}.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {s.how?.length > 0 && (
+        <section className="section tint">
+          <div className="container narrow">
+            <Head eyebrow="How it works" title={`Getting ${s.title.toLowerCase()} in ${a.name}`} />
+            <ol className="area-steps">{s.how.map((h) => <li key={h}>{h}</li>)}</ol>
+          </div>
+        </section>
+      )}
+
+      <section className="section">
+        <div className="container narrow">
+          <Head eyebrow="FAQs" title={`${s.title} in ${a.name}: questions`} />
+          {faqs.map(([q, ans]) => (
+            <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{ans}</p></details>
+          ))}
+        </div>
+      </section>
+
+      <CTA />
+
+      <section className="section tint">
+        <div className="container narrow">
+          <Head eyebrow={`More in ${a.name}`} title={isPkg ? "Other care packages here" : "Other services here"} />
+          <ul className="chips">{otherServices.map((x) => <li key={x.slug}><Link href={`/areas/${a.slug}/${x.slug}`}>{x.title}</Link></li>)}</ul>
+          <Head eyebrow={s.title} title="Also in these areas" />
+          <ul className="chips">{otherAreas.map((o) => <li key={o.slug}><Link href={`/areas/${o.slug}/${s.slug}`}>{o.name}</Link></li>)}</ul>
+        </div>
+      </section>
+    </>
+  );
+}
