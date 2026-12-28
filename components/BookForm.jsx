@@ -153,7 +153,7 @@ export default function BookForm({ catalogue }) {
           signal: ctrl.signal,
           body: JSON.stringify({
             name: f.get("name"), phone: f.get("phone"), city: f.get("city"), area: areaText, website: f.get("website") || "",
-            plan: pkgLabel || (group ? groupTitle : GENERAL), mode: custom ? "Custom plan" : group ? groupTitle : "",
+            plan: pkgLabel || (group ? groupTitle : GENERAL), mode: group ? groupTitle : "",
             need: [custom && need.trim() ? need.trim() : "", chosenAddons.length ? `Add-ons: ${chosenAddons.map((s) => s.title).join(", ")}` : "", f.get("notes") || ""].filter(Boolean).join(" | "),
             startDate: f.get("start") || "", source: "Website /book", visit: firstTouch(),
           }),

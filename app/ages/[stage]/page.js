@@ -4,6 +4,7 @@ import { refreshCatalogue } from "@/lib/catalogue";
 import { OPEN_CITY, wa } from "@/lib/data";
 import { getService } from "@/lib/audience";
 import { AGE_STAGES, getStage } from "@/lib/ages";
+import { AREA_PAGES } from "@/lib/areas";
 import { getPost, fmtDate } from "@/lib/blog";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -41,9 +42,9 @@ export default async function Page({ params }) {
       <section className="section">
         <div className="container">
           <p className="lede" style={{ maxWidth: "46rem", marginBottom: "1.5rem" }}>{s.intro}</p>
+          <Head eyebrow="At this age" title="What is happening" />
           <div className="area-split">
             <div>
-              <Head eyebrow="At this age" title="What is happening" />
               <ul className="area-points">
                 {s.happening.map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
               </ul>
@@ -56,6 +57,50 @@ export default async function Page({ params }) {
           </div>
         </div>
       </section>
+
+      {s.play && (
+        <section className="section tint">
+          <div className="container">
+            <Head eyebrow="Play and learn" title={`Simple ways to play at ${s.label}`} />
+            <ul className="area-points" style={{ background: "#fff" }}>
+              {s.play.map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {s.rhythm && (
+        <section className="section">
+          <div className="container narrow">
+            <Head eyebrow="Daily rhythm" title="What a good day can look like" />
+            <ol className="area-steps">{s.rhythm.map((x) => <li key={x}>{x}</li>)}</ol>
+            {s.mom && <p className="muted" style={{ marginTop: "1.25rem" }}>{s.mom}</p>}
+          </div>
+        </section>
+      )}
+
+      {s.safety && (
+        <section className="section tint">
+          <div className="container">
+            <Head eyebrow="Safety" title={`Keeping your child safe at ${s.label}`} />
+            <ul className="area-points" style={{ background: "#fff" }}>
+              {s.safety.map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {s.doctor && (
+        <section className="section">
+          <div className="container narrow">
+            <Head eyebrow="When to talk to a doctor" title="Things worth checking with your paediatrician" />
+            <ul className="area-points">
+              {s.doctor.map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
+            </ul>
+            <p className="muted" style={{ marginTop: "1rem" }}>This is general guidance, not a diagnosis. If you are worried about your child, speak to your doctor. In an emergency, call 112. You can also book a Paediatrician consultation with us.</p>
+          </div>
+        </section>
+      )}
 
       {services.length > 0 && (
         <section className="section tint">
@@ -76,6 +121,13 @@ export default async function Page({ params }) {
           </div>
         </section>
       )}
+
+      <section className="section">
+        <div className="container narrow">
+          <Head eyebrow="Near you" title={`Care for ${s.label} in your area`} />
+          <ul className="chips">{AREA_PAGES.map((a) => <li key={a.slug}><Link href={`/areas/${a.slug}`}>{a.name}</Link></li>)}</ul>
+        </div>
+      </section>
 
       <section className="section tint">
         <div className="container narrow">

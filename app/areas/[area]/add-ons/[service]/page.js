@@ -61,9 +61,9 @@ export default async function Page({ params }) {
       <section className="section">
         <div className="container">
           <p className="lede" style={{ maxWidth: "46rem", marginBottom: "1.5rem" }}>{c.lede}</p>
+          <Head eyebrow="Add-on" title={c.what} />
           <div className="area-split">
             <div>
-              <Head eyebrow="Add-on" title={c.what} />
               <ul className="area-points">
                 {s.included.slice(0, 6).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
               </ul>
@@ -120,6 +120,7 @@ export default async function Page({ params }) {
         <div className="container narrow">
           <Head eyebrow={`More add-ons in ${a.name}`} title="Other add-ons here" />
           <ul className="chips">{others.map((x) => <li key={x.slug}><Link href={`/areas/${a.slug}/add-ons/${x.slug}`}>{x.title}</Link></li>)}</ul>
+          <div style={{ height: "2.25rem" }} />
           <Head eyebrow={`${s.title} add-on`} title="Also in these areas" />
           <ul className="chips">{otherAreas.map((o) => <li key={o.slug}><Link href={`/areas/${o.slug}/add-ons/${s.slug}`}>{o.name}</Link></li>)}</ul>
         </div>

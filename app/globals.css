@@ -2005,8 +2005,8 @@ body{overflow-x:clip}
 .addon-card b{padding:0;font:700 .9375rem/1.3 var(--sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ac-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 .addon-card small{padding:.2rem .6rem;border-radius:5rem;background:#F1F6FC;color:#315C91;font-weight:700;font-size:.6875rem}
-.ac-foot i{font-style:normal;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;background:#142D52;color:#fff;font-size:.8125rem;transition:transform .15s}
-.addon-card:hover .ac-foot i{transform:translateX(2px)}
+.ac-foot>i{font-style:normal;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;background:#142D52;color:#fff;font-size:.8125rem;transition:transform .15s}
+.addon-card:hover .ac-foot>i{transform:translateX(2px)}
 
 @media(max-width:767px){
   /* Home hero: the three care groups always fit in one view */
@@ -2055,7 +2055,7 @@ body{overflow-x:clip}
   .addon-card .svc-art{aspect-ratio:1/1}
   .ac-body{padding:.7rem .75rem .8rem;gap:.5rem}
   .addon-card b{font-size:.8125rem;min-height:2.6em}
-  .ac-foot i{display:none}
+  .ac-foot>i{display:none}
   .addon-card small{font-size:.625rem;padding:.2rem .5rem}
   .car-btn{display:none}
 }
@@ -2386,3 +2386,7 @@ details:not(.co-more)[open]>summary{color:#142D52}
 .area-near{font-size:.8rem;color:#315C91;margin:.25rem 0 .5rem}
 .chips li a{color:inherit;text-decoration:none}
 @media(max-width:800px){.area-split{grid-template-columns:1fr;gap:1.25rem}}
+
+/* Footer email stays on one line */
+.f-tiles a[href^="mailto"] .ft{white-space:nowrap;overflow-wrap:normal;font-size:.875rem}
+.f-tiles .fc,.f-tiles .fc.plain{grid-template-columns:4.5rem minmax(0,1fr)}

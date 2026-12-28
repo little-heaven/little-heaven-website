@@ -155,6 +155,7 @@ export default async function Page({ params }) {
               <b>{s.title}</b> is {isPkg ? "a core care package" : s.kind === "expert" ? "an expert consultation" : s.kind === "soon" ? "an upcoming service" : "an individual service you can book on its own or add to a package"} from Little Heaven, delivered at home in {OPEN_CITY}. {s.short}
               {s.duration ? ` Duration: ${s.duration}.` : ""}{s.booking ? ` Booked ${s.booking.toLowerCase()}.` : ""}
             </p>
+            {s.about && <p>{s.about}</p>}
             {s.care && <p className="care-note"><b>Safety note.</b> {s.care}</p>}
           </div>
           <dl className="pdp-facts">
