@@ -41,6 +41,14 @@
       ],
       "faqs": [
         {
+          "q": "When can I start baby massage?",
+          "a": "Many providers start once the umbilical cord stump has fallen off and the area has healed, but every baby is different. Check with your paediatrician first, especially if your baby was born early or has a health condition. We also confirm with you before the first session."
+        },
+        {
+          "q": "When should baby massage be skipped?",
+          "a": "Postpone it if your baby has a fever, a skin rash or infection, or seems unwell. Ask your paediatrician about the right timing after a recent vaccination or surgery. Tell us on the day and we will reschedule."
+        },
+        {
           "q": "What age can my baby start massage?",
           "a": "Most providers start from birth, but check with your paediatrician first, especially for a premature baby or after a procedure."
         },
@@ -127,6 +135,10 @@
       ],
       "faqs": [
         {
+          "q": "Is baby hydrotherapy safe for my baby?",
+          "a": "Check with your paediatrician first. We confirm your baby's age and health with you before booking, and sessions go ahead only after safety checks. Tell us if your baby has a cold, skin condition, or any health concern."
+        },
+        {
           "q": "Is baby hydrotherapy safe?",
           "a": "Sessions are guided by trained practitioners and paced to your baby. Check with your paediatrician before booking, especially for a young or unwell baby."
         },
@@ -206,6 +218,10 @@
       ],
       "faqs": [
         {
+          "q": "Can I have postnatal massage after a C-section?",
+          "a": "Only with your doctor's approval. Share your delivery details when you book so the session can be planned around your recovery. If anything feels painful during a session, say so and we stop."
+        },
+        {
           "q": "When can I start postnatal massage?",
           "a": "Ask your doctor first. Timing depends on how you delivered and how you're recovering."
         },
@@ -284,6 +300,14 @@
         }
       ],
       "faqs": [
+        {
+          "q": "Can I get lactation support at home or online?",
+          "a": "Yes. One-to-one sessions are available at home in Bengaluru or online, whichever suits you and your baby."
+        },
+        {
+          "q": "When should I see a doctor first?",
+          "a": "See your doctor or paediatrician promptly if you have a fever, a hard, red or very painful breast, or if your baby is not feeding well, seems unusually sleepy, or has fewer wet nappies than usual. Feeding support works alongside medical care and does not replace it."
+        },
         {
           "q": "Do you give medical advice?",
           "a": "Our support is practical feeding guidance. For infection, pain or medical concerns, see your doctor."
@@ -677,6 +701,10 @@
         }
       ],
       "faqs": [
+        {
+          "q": "Nanny or nurse: which do I need?",
+          "a": "A caregiver helps with everyday baby care such as feeding support, nappy changes, bathing and settling. A nurse is trained for medical care such as wound care or injections. Our caregivers are not medical staff, so for clinical needs please speak to your doctor and we can point you to a nurse."
+        },
         {
           "q": "How long is a booking?",
           "a": "You choose a 2, 4 or 8 hour block."
@@ -1456,7 +1484,12 @@
           "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
         }
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "q": "Nanny or nurse: which do I need?",
+          "a": "A night nanny handles everyday baby care: feeds, nappies and settling. A nurse is trained for medical care such as wound care or injections. Our caregivers are not medical staff, so for clinical needs please speak to your doctor and we can point you to a nurse."
+        }
+      ],
       "compare": [
         {
           "feature": "Delivered at home",
@@ -1529,7 +1562,16 @@
           "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
         }
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "q": "When can I start postnatal yoga and fitness?",
+          "a": "Usually after your postnatal check and with your doctor's go-ahead, and later after a C-section. Start gently and build up. Tell us about your delivery and any pain, so sessions suit your recovery."
+        },
+        {
+          "q": "When should I stop and call my doctor?",
+          "a": "Stop and speak to your doctor if you notice increased bleeding, sharp or worsening pain, dizziness, or a heavy or bulging feeling in the pelvis."
+        }
+      ],
       "compare": [
         {
           "feature": "Delivered at home",
@@ -1598,7 +1640,16 @@
           "url": "https://betterhealth.vic.gov.au/health/healthyliving/postnatal-exercise"
         }
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "q": "When can I start postpartum physiotherapy?",
+          "a": "Usually after your postnatal check and with your doctor's go-ahead. The physiotherapist begins with an assessment of your recovery, then guides you on pelvic floor, back and core strength."
+        },
+        {
+          "q": "When should I stop and call my doctor?",
+          "a": "Stop and speak to your doctor if you notice increased bleeding, sharp or worsening pain, dizziness, or a heavy or bulging feeling in the pelvis. Tell your physiotherapist about any symptom, even if it seems minor."
+        }
+      ],
       "compare": [
         {
           "feature": "Delivered at home",
@@ -1806,6 +1857,10 @@
         }
       ],
       "faqs": [
+        {
+          "q": "Does diet guidance replace my doctor's advice?",
+          "a": "No. It works alongside your doctor's advice, especially if you have a medical condition, a C-section recovery, or are breastfeeding. Share your medical history and any medicines when you book."
+        },
         {
           "q": "Is this a dietitian?",
           "a": "The consultation gives nutrition guidance. For medical diet needs, your doctor or a registered dietitian should lead."
