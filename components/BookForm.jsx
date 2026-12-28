@@ -1,4 +1,5 @@
 "use client";
+import { firstTouch } from "@/components/VisitTracker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { wa, GENERAL, OPEN_CITY } from "@/lib/data";
@@ -147,7 +148,7 @@ export default function BookForm({ catalogue }) {
             name: f.get("name"), phone: f.get("phone"), city: f.get("city"), website: f.get("website") || "",
             plan: pkgLabel || (group ? groupTitle : GENERAL), mode: custom ? "Custom plan" : group ? groupTitle : "",
             need: [custom && need.trim() ? need.trim() : "", chosenAddons.length ? `Add-ons: ${chosenAddons.map((s) => s.title).join(", ")}` : "", f.get("notes") || ""].filter(Boolean).join(" | "),
-            startDate: f.get("start") || "", source: "Website /book",
+            startDate: f.get("start") || "", source: "Website /book", visit: firstTouch(),
           }),
         });
       } catch { /* continue to WhatsApp */ }

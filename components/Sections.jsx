@@ -11,6 +11,7 @@ import { AUDIENCES, NAV_LABEL, SERVICES, KIND_LABEL, servicesFor, getService } f
 import ServiceArt from "./ServiceArt";
 import Carousel from "./Carousel";
 import { AREA_PAGES } from "@/lib/areas";
+import { AGE_STAGES } from "@/lib/ages";
 import CareExplorer from "./CareExplorer";
 import CarePanel from "./CarePanel";
 import {
@@ -465,6 +466,8 @@ export function Footer() {
             <Link href="/packages">All packages</Link>
             <Link href="/about">About us</Link>
             <Link href="/blog">Journal</Link>
+            <Link href="/ages">Care by age</Link>
+            <Link href="/areas">Areas we serve</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/faq">FAQs</Link>
             <Link href="/contact">Contact</Link>
@@ -486,6 +489,10 @@ export function Footer() {
             <p className="fc plain"><span className="fl">City</span><span className="ft">{OPEN_CITY}</span></p>
           </div>
         </div>
+      </div>
+      <div className="container areas">
+        <h3>Care by your child's age</h3>
+        <p>{AGE_STAGES.map((a, i) => <span key={a.slug}>{i > 0 && " · "}<Link href={`/ages/${a.slug}`}>{a.label}</Link></span>)}</p>
       </div>
       <div className="container areas">
         <h3>Serving families across</h3>

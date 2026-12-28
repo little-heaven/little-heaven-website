@@ -4,7 +4,7 @@ import { refreshCatalogue } from "@/lib/catalogue";
 import { wa, OPEN_CITY } from "@/lib/data";
 import { SERVICES, getService, planOf, actionOf, ACTION_LABEL, hasPrice } from "@/lib/audience";
 import { AREA_PAGES, getArea } from "@/lib/areas";
-import { comboMeta, comboFaqs, comboParams, isIndexed, bookable } from "@/lib/areaServices";
+import { comboMeta, comboCopy, comboFaqs, comboParams, isIndexed, bookable } from "@/lib/areaServices";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
@@ -36,6 +36,7 @@ export default async function Page({ params }) {
   const { a, s } = await load(params);
   if (!a) notFound();
   const faqs = comboFaqs(a, s);
+  const c = comboCopy(a, s);
   const msg = wa(`Hi Little Heaven, I'm in ${a.name}, Bengaluru. I'd like to know about ${s.title}.`);
   const otherServices = bookable().filter((x) => x.slug !== s.slug && x.kind === s.kind).slice(0, 6);
   const otherAreas = AREA_PAGES.filter((x) => x.slug !== a.slug);
@@ -46,7 +47,7 @@ export default async function Page({ params }) {
       <JsonLd data={faqLd(faqs)} />
       <PageHero
         eyebrow={`Little Heaven · ${a.name}, ${OPEN_CITY}`}
-        title={`${s.title} at home in ${a.name}`}
+        title={c.hero}
         text={s.short}
         crumbs={[["Areas we serve", "/areas"], [a.name, `/areas/${a.slug}`], [s.title, `/areas/${a.slug}/${s.slug}`]]}
       />
@@ -58,9 +59,10 @@ export default async function Page({ params }) {
 
       <section className="section">
         <div className="container">
+          <p className="lede" style={{ maxWidth: "46rem", marginBottom: "1.5rem" }}>{c.lede}</p>
           <div className="area-split">
             <div>
-              <Head eyebrow={isPkg ? "Care package" : "Service"} title={`What you get in ${a.name}`} />
+              <Head eyebrow={isPkg ? "Care package" : "Service"} title={c.what} />
               <ul className="area-points">
                 {s.included.slice(0, 6).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
               </ul>
@@ -82,7 +84,7 @@ export default async function Page({ params }) {
       {s.how?.length > 0 && (
         <section className="section tint">
           <div className="container narrow">
-            <Head eyebrow="How it works" title={`Getting ${s.title.toLowerCase()} in ${a.name}`} />
+            <Head eyebrow="How it works" title={c.how} />
             <ol className="area-steps">{s.how.map((h) => <li key={h}>{h}</li>)}</ol>
           </div>
         </section>
@@ -90,7 +92,7 @@ export default async function Page({ params }) {
 
       <section className="section">
         <div className="container narrow">
-          <Head eyebrow="FAQs" title={`${s.title} in ${a.name}: questions`} />
+          <Head eyebrow="FAQs" title={c.faq} />
           {faqs.map(([q, ans]) => (
             <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{ans}</p></details>
           ))}

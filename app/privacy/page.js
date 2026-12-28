@@ -18,6 +18,7 @@ export default function Page() {
           <li><b>When you send an enquiry or book:</b> your name, mobile number, city, the plan or service you are interested in, and anything you tell us about what you need.</li>
           <li><b>When you message us on WhatsApp or call:</b> your number and the content of the conversation.</li>
           <li><b>When you visit the site:</b> basic usage information such as pages viewed, device and browser type, and approximate location, collected through Google Analytics cookies.</li>
+          <li><b>Our own visit log:</b> for each page you view we record the page, the website you came from (for example Google or an AI assistant), your approximate city, your device and browser type, and a random ID stored in your browser so we can count visits. We do not record your name, phone number or IP address in this log.</li>
         </ul>
         <p>We do not ask for payment card details on this website. Please do not send medical records through the enquiry form. If we need health details to plan a session, we ask for them directly and only what is needed.</p>
 
@@ -34,7 +35,7 @@ export default function Page() {
         <p>Enquiries are stored in our customer management system, which is hosted on cloud services (Vercel and MongoDB Atlas). Access is limited to our team. We share your details with the caregiver or expert assigned to your session only as far as needed to carry it out. Analytics are processed by Google. We may disclose information if the law requires it.</p>
 
         <h2>Cookies and analytics</h2>
-        <p>We use Google Analytics to understand how the site is used. It sets cookies in your browser. You can block or delete cookies in your browser settings, and the site will still work.</p>
+        <p>We use Google Analytics to understand how the site is used. It sets cookies in your browser. Our own visit log uses a random ID kept in your browser&rsquo;s local storage instead of a cookie. You can block cookies or clear site data in your browser settings, and the site will still work.</p>
 
         <h2>How long we keep it</h2>
         <p>We keep enquiry and booking details for as long as needed to serve you and to meet legal and accounting requirements. You can ask us to delete your details at any time (see below).</p>

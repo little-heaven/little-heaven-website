@@ -1,3 +1,4 @@
+import VisitTracker from "@/components/VisitTracker";
 import { Nunito, Young_Serif, Roboto } from "next/font/google";
 import Script from "next/script";
 
@@ -81,6 +82,7 @@ export default async function RootLayout({ children }) {
             <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}</Script>
           </>
         )}
+        <VisitTracker />
         <Nav catalogue={slimCatalogue()} />
         <main>{children}</main>
         <Footer />
