@@ -3,8 +3,9 @@ import Script from "next/script";
 
 // Optional: set NEXT_PUBLIC_GA_ID (GA4, e.g. G-XXXXXXXXXX) and GOOGLE_SITE_VERIFICATION (Search Console token) in .env.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-// Google Tag Manager container (public ID). Override with NEXT_PUBLIC_GTM_ID, or set it to "off" to disable.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-585SRFMK";
+// Google Tag Manager is OFF by default; GA4 loads directly via NEXT_PUBLIC_GA_ID.
+// To use GTM instead, set NEXT_PUBLIC_GTM_ID (e.g. GTM-585SRFMK) and add the GA4 tag inside the container.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "off";
 const GTM_ON = GTM_ID && GTM_ID !== "off";
 import "./globals.css";
 import Nav from "@/components/Nav";

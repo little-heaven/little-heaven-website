@@ -406,9 +406,10 @@ body{padding-bottom:4.5rem}
 .post-img .photo{border-radius:0;box-shadow:none}
 .post-body .badge{align-self:flex-start}
 .post-body{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}
-.post-body h2{font-size:1.25rem;margin:.15rem 0 0}
-.post-body p{margin:0;color:#2A3F5C}
-.post-body small{color:#62748A;font-size:.8125rem}
+.post-body h2,.post-body h3{font-size:1.0625rem;line-height:1.35;margin:.15rem 0 0}
+.post-body p{margin:0;color:#2A3F5C;font-size:.9375rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-body small{color:#62748A;font-size:.75rem}
+.post-img .photo,.post-img img{aspect-ratio:16/10;object-fit:cover}
 .prose{max-width:720px}
 .prose h1{margin:.6rem 0 .4rem}
 .prose h2{margin:2rem 0 .6rem;font-size:1.5rem}
