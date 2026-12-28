@@ -12,7 +12,9 @@ import Icon from "@/components/Icon";
 import PriceTag from "@/components/PriceTag";
 import ServiceArt from "@/components/ServiceArt";
 import RelatedLinks from "@/components/RelatedLinks";
-import { agesFor, guideSlug, siblingAreas } from "@/lib/links";
+import { agesFor, guideSlug } from "@/lib/links";
+import { relatedByNeed } from "@/lib/needs";
+import { publishedPosts } from "@/lib/blog";
 import DurationBadges from "@/components/DurationBadges";
 import { PlanButton } from "@/components/BookForm";
 import { PageHero, Head, CTA } from "@/components/Sections";
@@ -120,7 +122,10 @@ export default async function Page({ params }) {
 
       <RelatedLinks groups={[
         { eyebrow: "Read more", title: `${s.title} in ${a.name}: the guide`, links: [[`Read the ${a.name} guide to ${s.title}`, `/blog/${guideSlug(s.slug, a.slug, true)}`], [`${s.title} on its own in ${a.name}`, `/areas/${a.slug}/${s.slug}`], [`${s.title}, full details`, `/guide/${s.slug}`], [`All care in ${a.name}`, `/areas/${a.slug}`]] },
-        { eyebrow: s.title, title: "Nearby areas", links: siblingAreas(a.slug, 5).map((x) => [`${s.title} in ${x.name}`, `/areas/${x.slug}/add-ons/${s.slug}`]) },
+        { eyebrow: "Same need", title: `Other add-ons for the same need in ${a.name}`, links: relatedByNeed(s.slug, 8).map((k) => getService(k)).filter((x) => x && x.kind === "service" && x.status !== "soon").map((x) => [`${x.title} as an add-on in ${a.name}`, `/areas/${a.slug}/add-ons/${x.slug}`]) },
+        { eyebrow: "Packages", title: `Care packages in ${a.name}`, links: relatedByNeed(s.slug, 12).map((k) => getService(k)).filter((x) => x && x.kind !== "service" && x.status !== "soon").map((x) => [`${x.title} in ${a.name}`, `/areas/${a.slug}/${x.slug}`]) },
+        { eyebrow: s.title, title: "Other areas we serve", links: AREA_PAGES.filter((x) => x.slug !== a.slug).map((x) => [`${s.title} as an add-on in ${x.name}`, `/areas/${x.slug}/add-ons/${s.slug}`]) },
+        { eyebrow: "From the Journal", title: `Reading about ${s.title.toLowerCase()}`, links: publishedPosts().filter((x) => (x.related || []).includes(s.slug)).slice(0, 5).map((x) => [x.title, `/blog/${x.slug}`]) },
         { eyebrow: "By age", title: "Care by your child's age", links: agesFor(s.slug).map((x) => [`${x.name}: ${x.label}`, `/ages/${x.slug}`]) },
       ]} />
 

@@ -2405,3 +2405,5 @@ details:not(.co-more)[open]>summary{color:#142D52}
 .area-all li a .svc-art{aspect-ratio:16/9;border-radius:.75rem;margin-bottom:.35rem}
 .area-banner .svc-art-banner{aspect-ratio:auto;height:16rem;min-height:0}
 @media(max-width:700px){.area-banner .svc-art-banner{height:11rem}}
+
+.prose .takeaways{background:#F5F7FA;border:1px solid #DCE5F2;border-radius:.75rem;padding:1rem 1.25rem;margin:1.5rem 0}.prose .takeaways h2{font-size:1.125rem;margin:0 0 .5rem}.prose .takeaways ul{margin:0;padding-left:1.2rem}.prose .takeaways p{margin:0}

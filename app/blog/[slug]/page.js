@@ -56,7 +56,8 @@ export default async function Page({ params }) {
   ] : [
     { eyebrow: "Near you", title: "Get this care at home in Bengaluru", links: related.slice(0, 2).flatMap((r) => popular.map((a) => [`${r.title} in ${a.name}`, `/areas/${a.slug}/${r.slug}`])) },
     { eyebrow: "By age", title: "Guides by your child's age", links: ageLinks },
-    { eyebrow: "The Journal", title: "Journal guides by area", links: [["All guides by area", "/blog/areas"]] },
+    { eyebrow: "The Journal", title: "More from the Journal", links: [...publishedPosts().filter((x) => x.slug !== p.slug && ((x.related || []).some((r) => (p.related || []).includes(r)) || x.topic === p.topic)).sort((x, y) => ((y.related || []).filter((r) => (p.related || []).includes(r)).length - (x.related || []).filter((r) => (p.related || []).includes(r)).length) || (x.date < y.date ? 1 : -1)).slice(0, 6).map((x) => [x.title, `/blog/${x.slug}`]), ...(p.area ? [[`All care guides for ${area ? area.name : "your area"}`, `/blog/areas/${p.area}`]] : []), ["All guides by area", "/blog/areas"]] },
+    { eyebrow: "Explore", title: "Good places to go next", links: [["How it works", "/how-it-works"], ["Questions and answers", "/faq"], ["About Little Heaven", "/about"], ["Contact us", "/contact"], ["Areas we serve", "/areas"], ["Care by age", "/ages"], ["All Journal articles", "/blog"]] },
   ];
   return (
     <>
@@ -70,11 +71,13 @@ export default async function Page({ params }) {
           <p className="meta">By {p.author} · {fmtDate(p.date)} · {p.readMins} min read</p>
           {p.image && hasPhoto(p.image) && <div className="prose-img"><Photo name={p.image} alt={photoAlt(p.image)} ratio="16 / 9" priority sizes="(min-width:900px) 720px, 100vw" /></div>}
           {p.answer && <p className="answer">{p.answer}</p>}
+          {p.takeaways?.length > 0 && <div className="takeaways"><h2>Key takeaways</h2><ul>{p.takeaways.map((x, i) => <li key={i}>{x}</li>)}</ul></div>}
           {p.body.map((b, i) =>
             b.h ? <h2 key={i}>{b.h}</h2>
             : b.list ? <ul key={i}>{b.list.map((x, j) => <li key={j}>{x}</li>)}</ul>
             : b.quote ? <blockquote key={i}>{b.quote}</blockquote>
             : <p key={i}>{b.p}</p>)}
+          {p.doctor && <div className="takeaways"><h2>When to see a doctor</h2><p>{p.doctor}</p></div>}
           {p.faqs?.length > 0 && (
             <>
               <h2>Quick answers</h2>
