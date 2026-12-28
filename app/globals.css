@@ -2325,3 +2325,34 @@ body{overflow-x:clip}
 .ptag,.ptag *,.cp-from,.pkg-price,.pkg-price *,.card-price,.card-price *,.pdp-plans,.pdp-plans *,.pdp-price .ptag,.pdp-bar div span,.addon-card .ac-foot .ptag *{font-family:var(--price)!important}
 .ptag b{font-weight:500}
 .ptag.big b{font-weight:700}
+
+/* Add-on card footer: duration chip above the price, arrow on the right */
+.addon-card small{padding:0;background:none;border-radius:0;font-weight:inherit;font-size:inherit;color:inherit}
+.ac-info{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;min-width:0}
+.ac-info>small{padding:.2rem .6rem;border-radius:5rem;background:#F1F6FC;color:#315C91;font:700 .6875rem var(--sans);white-space:nowrap}
+.addon-card .ac-foot{align-items:flex-end}
+.addon-card .ac-foot .ptag{margin-left:0;white-space:nowrap}
+.addon-card .ac-foot .ptag small{font-size:.6875rem;color:#62748A;background:none;padding:0}
+@media (max-width:760px){
+  .ac-info>small{font-size:.625rem;padding:.15rem .5rem}
+  .addon-card .ac-foot .ptag b{font-size:.9375rem}
+  .addon-card .ac-foot .ptag small{font-size:.625rem}
+}
+
+/* Plan options as equal tiles */
+.pdp-plans{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:.5rem;margin:.75rem 0 .6rem}
+.pdp-plans li{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.15rem;padding:.7rem .75rem;border:1px solid #DCE4EF;background:#fff;border-radius:.75rem}
+.pdp-plans li span{font:600 .75rem var(--price)!important;color:#62748A}
+.pdp-plans li b{font:700 1.0625rem var(--price)!important;color:#142D52}
+.pdp-plans li small{font:500 .6875rem var(--price);color:#62748A}
+@media (max-width:420px){.pdp-plans li{padding:.6rem .55rem}.pdp-plans li b{font-size:.9375rem!important}}
+
+/* FAQ accordions: plain divided list instead of a box per question */
+details:not(.co-more){border:0;border-radius:0;background:none;box-shadow:none;margin:0;padding:0;border-bottom:1px solid #DCE4EF}
+details:not(.co-more):first-of-type{border-top:1px solid #DCE4EF}
+details:not(.co-more)>summary{padding:1.1rem .25rem;font:700 1rem/1.4 var(--sans);color:#142D52}
+details:not(.co-more)>summary:hover{color:#315C91}
+details:not(.co-more)>summary svg{width:1.1rem;height:1.1rem;color:#315C91}
+details:not(.co-more)>p{margin:0;padding:0 2.5rem 1.2rem .25rem;font-size:.9375rem;line-height:1.7;color:#4A5D75}
+details:not(.co-more)[open]>summary{color:#142D52}
+@media (max-width:760px){details:not(.co-more)>summary{font-size:.9375rem;padding:1rem 0}details:not(.co-more)>p{padding:0 1.5rem 1.1rem 0;font-size:.875rem}}

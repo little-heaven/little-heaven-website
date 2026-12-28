@@ -99,14 +99,14 @@ export default async function Page({ params }) {
 
               <ul className="pdp-pills">
                 {isSoon ? <li className="soon">Coming soon</li> : <li className="ok">Available in {OPEN_CITY}</li>}
-                {durationBadges(s).map((x) => <li key={x} className="dur-b">{x}</li>)}
+                {!s.plans?.length && durationBadges(s).map((x) => <li key={x} className="dur-b">{x}</li>)}
                 {s.booking && <li>{s.booking}</li>}
                 {s.ages && <li>{s.ages}</li>}
               </ul>
 
               <div className="pdp-price">
                 {showPrice ? <PriceTag slug={s.slug} className="big" /> : <b>{isSoon ? "Price at launch" : "Pricing on enquiry"}</b>}
-                {s.plans?.length > 0 && <ul className="pdp-plans">{s.plans.map((o) => <li key={o.label}><span>{o.label}</span><b>{o.price}</b></li>)}</ul>}
+                {s.plans?.length > 0 && <ul className="pdp-plans" style={{ "--n": s.plans.length }}>{s.plans.map((o) => <li key={o.label}><span>{o.label}</span><b>{o.price}</b>{s.priceUnit && s.plans[0].label !== "Single session" && !/session|days/.test(o.label) && <small>{s.priceUnit}</small>}</li>)}</ul>}
                 <span>{isSoon ? "Tell us you are interested and we will message you at launch." : s.priceNote ? s.priceNote.replace(/\.$/, "") + ". We confirm the final price when you enquire." : "We confirm the final price when you enquire."}</span>
               </div>
 

@@ -136,7 +136,7 @@ export function AddonScroller({ items }) {
             <ServiceArt slug={s.slug} size="card" />
             <span className="ac-body">
               <b>{s.title}</b>
-              <span className="ac-foot"><small>{s.duration}</small>{s.priceAmount && <PriceTag slug={s.slug} />}<i aria-hidden="true">→</i></span>
+              <span className="ac-foot"><span className="ac-info">{s.duration && <small>{s.duration}</small>}{s.priceAmount ? <PriceTag slug={s.slug} /> : null}</span><i aria-hidden="true">→</i></span>
             </span>
           </Link>
         </li>
