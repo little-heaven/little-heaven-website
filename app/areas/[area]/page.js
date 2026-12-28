@@ -16,6 +16,7 @@ import ServiceArt from "@/components/ServiceArt";
 import { collectionLd, placeLd } from "@/lib/schema";
 import RelatedLinks from "@/components/RelatedLinks";
 import { AGE_STAGES } from "@/lib/ages";
+import { areaExtra } from "@/lib/pageExtras";
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -46,6 +47,7 @@ export default async function Page({ params }) {
   ].filter(([, , items]) => items.length > 0);
   const soon = SERVICES.filter((s) => s.status === "soon");
 
+  const x = areaExtra(a);
   const faqs = [
     ...a.faqs,
     [`How do I book care in ${a.name}?`, `Choose a care package or service, tap Enquire, and send your enquiry on WhatsApp with your locality. We confirm the caregiver and the time with you.`],
@@ -113,6 +115,17 @@ export default async function Page({ params }) {
         <Link className="link-btn" href="/packages">Compare packages</Link>
       </div>
 
+      <section className="section tint" id="start-here">
+        <div className="container narrow">
+          <Head eyebrow={`Start here in ${a.name}`} title={`What families in ${a.name} usually book first`} />
+          <ul className="area-points">
+            {x.rows.map((r) => <li key={r.s.slug}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span><span><Link href={`/areas/${a.slug}/${r.s.slug}`}><b>{r.s.title}</b></Link>: {r.price}. {r.s.short} Available in {a.name} and around {r.locality}.</span></li>)}
+          </ul>
+          {x.starter && <p className="sub" style={{ marginTop: "1rem" }}>One session of each of these {x.starter.n} comes to {x.starter.total} in total, with prices shown before you book.</p>}
+          <p className="sub">We serve {a.name} and {x.nearby.slice(0, -1).join(", ")} and {x.nearby[x.nearby.length - 1]}. Send your locality and we confirm the caregiver and timing.</p>
+        </div>
+      </section>
+
       <section className="section" id="everything">
         <div className="container">
           <Head eyebrow={`Everything available in ${a.name}`} title="All our care, by type" text={`${live.length + addonServices().length} pages for ${a.name}. Prices are the same across Bengaluru.`} />
@@ -124,7 +137,7 @@ export default async function Page({ params }) {
               ) : (
                 <ul>
                   {items.map((s) => (
-                    <li key={s.slug}><Link href={href(s)}><ServiceArt slug={s.slug} size="card" /><b>{s.title}</b><span className="muted">{s.short}</span><PriceTag slug={s.slug} /></Link></li>
+                    <li key={s.slug}><Link href={href(s)}><ServiceArt slug={s.slug} size="card" /><b>{s.title}</b><PriceTag slug={s.slug} /></Link></li>
                   ))}
                 </ul>
               )}

@@ -17,6 +17,10 @@ export default function Page() {
       <section className="section">
         <div className="container">
           <Head eyebrow="Newborn to 5 years" title="Find your child's stage" />
+          <div className="narrow" style={{ marginBottom: "1.75rem" }}>
+            <p className="sub">Babies and young children change quickly, and what helps in the first weeks is not what helps at three. Each guide below covers one stage, from newborn to 5 years: what many children are doing, how sleep, feeding and play usually look, and where a little extra help at home makes the days easier.</p>
+            <p className="sub">Every guide also shows which Little Heaven care fits that stage, with what is included and the price, so you can decide what you need and what you do not. Children grow at their own pace, so use the ages as a guide, not a deadline.</p>
+          </div>
           <div className="grid svc-grid compact">
             {AGE_STAGES.map((s) => (
               <article key={s.slug} className="card">

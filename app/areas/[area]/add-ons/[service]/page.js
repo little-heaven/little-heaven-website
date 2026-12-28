@@ -14,6 +14,7 @@ import ServiceArt from "@/components/ServiceArt";
 import RelatedLinks from "@/components/RelatedLinks";
 import { agesFor, guideSlug } from "@/lib/links";
 import { relatedByNeed } from "@/lib/needs";
+import { addonExtra, rotate } from "@/lib/pageExtras";
 import { publishedPosts } from "@/lib/blog";
 import DurationBadges from "@/components/DurationBadges";
 import { PlanButton } from "@/components/BookForm";
@@ -40,7 +41,8 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { a, s } = await load(params);
   if (!a) notFound();
-  const faqs = addonFaqs(a, s);
+  const x = addonExtra(a, s);
+  const faqs = [...addonFaqs(a, s), ...(x.faq ? [x.faq] : []), ...(x.faq2 ? [x.faq2] : [])];
   const c = addonCopy(a, s);
   const { includedIn, canAddTo } = packagesFor(s);
   const msg = wa(`Hi Little Heaven, I'm in ${a.name}, Bengaluru. I'd like to add ${s.title} to my care plan.`);
@@ -86,6 +88,22 @@ export default async function Page({ params }) {
         </div>
       </section>
 
+      <section className="section">
+        <div className="container narrow">
+          <Head eyebrow={`In ${a.name}`} title={`Adding ${s.title.toLowerCase()} in ${a.name}`} />
+          {x.pairs && <p className="sub">{x.pairs}</p>}
+          <p className="sub">{x.nearby}</p>
+          {x.pairedLine && <p className="sub">{x.pairedLine}</p>}
+          {x.story.map((t) => <p key={t} className="sub">{t}</p>)}
+          {x.steps && (
+            <>
+              <p className="kicker" style={{ marginTop: "1.25rem" }}>What it adds up to</p>
+              <ul className="area-points">{x.steps.rows.map(([k, v]) => <li key={k}><b>{k}</b>: {v}</li>)}</ul>
+            </>
+          )}
+        </div>
+      </section>
+
       <section className="section tint">
         <div className="container narrow">
           <Head eyebrow="Packages" title={includedIn.length ? "Already included in" : "Add it to any package"} />
@@ -125,7 +143,7 @@ export default async function Page({ params }) {
         { eyebrow: "Same need", title: `Other add-ons for the same need in ${a.name}`, links: relatedByNeed(s.slug, 8).map((k) => getService(k)).filter((x) => x && x.kind === "service" && x.status !== "soon").map((x) => [`${x.title} as an add-on in ${a.name}`, `/areas/${a.slug}/add-ons/${x.slug}`]) },
         { eyebrow: "Packages", title: `Care packages in ${a.name}`, links: relatedByNeed(s.slug, 12).map((k) => getService(k)).filter((x) => x && x.kind !== "service" && x.status !== "soon").map((x) => [`${x.title} in ${a.name}`, `/areas/${a.slug}/${x.slug}`]) },
         { eyebrow: s.title, title: "Other areas we serve", links: AREA_PAGES.filter((x) => x.slug !== a.slug).map((x) => [`${s.title} as an add-on in ${x.name}`, `/areas/${x.slug}/add-ons/${s.slug}`]) },
-        { eyebrow: "From the Journal", title: `Reading about ${s.title.toLowerCase()}`, links: publishedPosts().filter((x) => (x.related || []).includes(s.slug)).slice(0, 5).map((x) => [x.title, `/blog/${x.slug}`]) },
+        { eyebrow: "From the Journal", title: `Reading about ${s.title.toLowerCase()}`, links: rotate(publishedPosts().filter((x) => (x.related || []).includes(s.slug)), AREA_PAGES.findIndex((z) => z.slug === a.slug) * 5).slice(0, 5).map((x) => [x.title, `/blog/${x.slug}`]) },
         { eyebrow: "By age", title: "Care by your child's age", links: agesFor(s.slug).map((x) => [`${x.name}: ${x.label}`, `/ages/${x.slug}`]) },
       ]} />
 
