@@ -24,7 +24,7 @@ export default function Page() {
       <section className="jr-strip">
         <div className="container">
           <h1>The Journal</h1>
-          <p>Gentle, practical reading for moms, dads and little ones.</p>
+          <p>Gentle, practical reading for moms, dads and little ones. <Link href="/blog/areas" style={{ textDecoration: "underline" }}>Guides by area</Link></p>
         </div>
       </section>
 

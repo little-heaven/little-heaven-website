@@ -40,7 +40,7 @@ export const metadata = {
 };
 
 const organization = {
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   "@id": `${SITE_URL}/#organization`,
   logo: `${SITE_URL}/icon.svg`,
   image: `${SITE_URL}/opengraph-image`,

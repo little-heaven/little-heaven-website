@@ -2,7 +2,7 @@
 import { firstTouch } from "@/components/VisitTracker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { wa, GENERAL, OPEN_CITY } from "@/lib/data";
+import { wa, GENERAL, OPEN_CITY, AREAS } from "@/lib/data";
 import { AUDIENCES, SERVICES, getService, applyCatalogue } from "@/lib/audience";
 import Icon from "./Icon";
 
@@ -46,6 +46,10 @@ function check(v) {
   if (!ph) e.phone = "Enter your phone number.";
   else if (!/^[6-9]\d{9}$/.test(cleanPhone(ph))) e.phone = "Enter a valid 10-digit mobile number.";
   if (!v.city.trim()) e.city = "Enter your city.";
+  else if (/bengaluru|bangalore|blr/i.test(v.city)) {
+    if (!v.area) e.area = "Choose your area.";
+    else if (v.area === "other" && v.areaOther.trim().length < 3) e.area = "Type your area or locality.";
+  }
   if (v.start && v.start < today()) e.start = "Choose today or a later date.";
   if (v.custom && v.need.trim().length < 8) e.need = "Tell us a little more, at least a short sentence.";
   return e;
@@ -59,6 +63,8 @@ export default function BookForm({ catalogue }) {
   const [addons, setAddons] = useState([]);
   const [city, setCity] = useState("Bengaluru");
   const [need, setNeed] = useState("");
+  const [area, setArea] = useState("");
+  const [areaOther, setAreaOther] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [start, setStart] = useState("");
@@ -98,8 +104,8 @@ export default function BookForm({ catalogue }) {
   const chosenAddons = addons.map(getService).filter(Boolean);
   const groupTitle = AUDIENCES.find((a) => a.slug === group)?.title;
   const outside = city.trim() && !/bengaluru|bangalore|blr/i.test(city);
-  const errors = check({ name, phone, city, start, need, custom });
-  const detailsReady = !errors.name && !errors.phone && !errors.city && !errors.start;
+  const errors = check({ name, phone, city, area, areaOther, start, need, custom });
+  const detailsReady = !errors.name && !errors.phone && !errors.city && !errors.area && !errors.start;
   const pkgReady = pkg && !(custom && errors.need);
   const touch = (k) => setTouched((s) => ({ ...s, [k]: true }));
   const err = (k) => (touched[k] && errors[k]) || "";
@@ -115,9 +121,10 @@ export default function BookForm({ catalogue }) {
   async function submit(e) {
     e.preventDefault();
     if (sending) return;
-    if (!detailsReady) { setTouched({ name: true, phone: true, city: true, start: true, need: true }); return; }
+    if (!detailsReady) { setTouched({ name: true, phone: true, city: true, area: true, start: true, need: true }); return; }
     const f = new FormData(e.currentTarget);
-    const lines = [`Hi Little Heaven! I'm ${f.get("name")} (+91 ${cleanPhone(String(f.get("phone")))}), ${f.get("city") || "city n/a"}.`];
+    const areaText = area === "other" ? areaOther.trim() : area;
+    const lines = [`Hi Little Heaven! I'm ${f.get("name")} (+91 ${cleanPhone(String(f.get("phone")))}), ${areaText ? areaText + ", " : ""}${f.get("city") || "city n/a"}.`];
     if (!group) lines.push(`I'd like to ENQUIRE about: ${GENERAL}`);
     else {
       lines.push(`I'd like to ENQUIRE about: ${groupTitle}`);
@@ -145,7 +152,7 @@ export default function BookForm({ catalogue }) {
           headers: { "Content-Type": "application/json" },
           signal: ctrl.signal,
           body: JSON.stringify({
-            name: f.get("name"), phone: f.get("phone"), city: f.get("city"), website: f.get("website") || "",
+            name: f.get("name"), phone: f.get("phone"), city: f.get("city"), area: areaText, website: f.get("website") || "",
             plan: pkgLabel || (group ? groupTitle : GENERAL), mode: custom ? "Custom plan" : group ? groupTitle : "",
             need: [custom && need.trim() ? need.trim() : "", chosenAddons.length ? `Add-ons: ${chosenAddons.map((s) => s.title).join(", ")}` : "", f.get("notes") || ""].filter(Boolean).join(" | "),
             startDate: f.get("start") || "", source: "Website /book", visit: firstTouch(),
@@ -227,6 +234,17 @@ export default function BookForm({ catalogue }) {
             {errMsg("city")}
             <span className={"hint" + (outside ? " warn" : "")}>{outside ? `We're currently open in ${OPEN_CITY}. Send it anyway and we'll tell you when we reach ${city.trim()}.` : `All services are open in ${OPEN_CITY}.`}</span>
           </label>
+          {!outside && (
+            <label>Your area in Bengaluru
+              <select name="area" value={area} onChange={(e) => setArea(e.target.value)} onBlur={() => touch("area")} {...bad("area")}>
+                <option value="">Choose your area</option>
+                {AREAS.map((n) => <option key={n} value={n}>{n}</option>)}
+                <option value="other">Other (not listed)</option>
+              </select>
+              {area === "other" && <input name="areaOther" value={areaOther} maxLength={60} placeholder="Type your area or locality" onChange={(e) => setAreaOther(e.target.value)} onBlur={() => touch("area")} style={{ marginTop: ".5rem" }} />}
+              {errMsg("area")}
+            </label>
+          )}
           <details className="co-more">
             <summary>More details <span className="opt">(optional)</span></summary>
             <div className="form-row">

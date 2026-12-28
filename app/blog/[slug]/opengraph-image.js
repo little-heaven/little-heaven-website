@@ -1,5 +1,6 @@
 import { renderOg, OG_SIZE } from "@/lib/ogImage";
-import { publishedPosts, getPost } from "@/lib/blog";
+import { publishedPosts } from "@/lib/blog";
+import { getAnyPost as getPost } from "@/lib/blogAreaPosts";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";

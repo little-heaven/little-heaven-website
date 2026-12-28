@@ -11,20 +11,21 @@ import { CTA } from "@/components/Sections";
 import CareLinks from "@/components/CareLinks";
 import Photo, { hasPhoto } from "@/components/Photo";
 import { photoAlt } from "@/lib/photos";
-import { publishedPosts, getPost, TOPICS, fmtDate } from "@/lib/blog";
+import { publishedPosts, TOPICS, fmtDate } from "@/lib/blog";
+import { areaPosts, getAnyPost as getPost, INDEX_AREA_POSTS } from "@/lib/blogAreaPosts";
 
 // Which care group an article topic leads to first.
 const TOPIC_GROUP = { moms: "mom", dads: "baby-and-mom", together: "baby-and-mom", "little-ones": "baby" };
 
 export function generateStaticParams() {
-  return publishedPosts().map((p) => ({ slug: p.slug }));
+  return [...publishedPosts(), ...areaPosts()].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  return buildMeta({ title: p.title, description: p.description, path: `/blog/${p.slug}`, image: `/blog/${p.slug}/opengraph-image/card` });
+  return buildMeta({ title: p.title, description: p.description, path: `/blog/${p.slug}`, noindex: !!p.generated && !INDEX_AREA_POSTS, image: `/blog/${p.slug}/opengraph-image/card` });
 }
 
 export default async function Page({ params }) {
@@ -52,7 +53,7 @@ export default async function Page({ params }) {
       {p.faqs?.length > 0 && <JsonLd data={faqLd(p.faqs)} />}
       <article className="section">
         <div className="container prose">
-          <Breadcrumbs items={[["The Journal", "/blog"], [p.title, `/blog/${p.slug}`]]} />
+          <Breadcrumbs items={p.generated ? [["The Journal", "/blog"], ["By area", "/blog/areas"], [p.title, `/blog/${p.slug}`]] : [["The Journal", "/blog"], [p.title, `/blog/${p.slug}`]]} />
           <span className="badge">{TOPICS[p.topic]?.title}</span>
           <h1>{p.title}</h1>
           <p className="meta">By {p.author} · {fmtDate(p.date)} · {p.readMins} min read</p>
@@ -67,6 +68,12 @@ export default async function Page({ params }) {
             <>
               <h2>Quick answers</h2>
               {p.faqs.map(([q, a]) => <details key={q} className="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
+            </>
+          )}
+          {p.links?.length > 0 && (
+            <>
+              <h2>Book or read more</h2>
+              <ul>{p.links.map(([l, h]) => <li key={h}><Link href={h}>{l}</Link></li>)}</ul>
             </>
           )}
           {p.area && AREA_PAGES.find((a) => a.slug === p.area) && (

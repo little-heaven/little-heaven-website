@@ -2,6 +2,8 @@ import { SITE_URL, BRAND, OPEN_CITY, CONTACT, faqs } from "@/lib/data";
 import { refreshCatalogue } from "@/lib/catalogue";
 import { publishedPosts } from "@/lib/blog";
 import { AUDIENCES, SERVICES } from "@/lib/audience";
+import { AREA_PAGES } from "@/lib/areas";
+import { AGE_STAGES } from "@/lib/ages";
 
 // /llms.txt: a plain-text summary for AI assistants and answer engines.
 // Built from the same data as the site, so it never goes out of date.
@@ -19,13 +21,20 @@ export async function GET() {
     `- Brand promise: ${BRAND.motto}`,
     `- Contact: WhatsApp and phone ${CONTACT.phone}, email ${CONTACT.email}`,
     `- Booking: every service starts with an enquiry. Prices are listed on each service page and confirmed on enquiry, and we continue on WhatsApp.`,
-    "- Offerings: 5 core care packages, 17 individual services and add-ons, 5 expert consultations, and 2 coming soon (Parent & Baby Workshops, Mom & Baby Essentials).",
+    "- Offerings: 5 core care packages, 16 individual services (each also bookable as an add-on to a package), 5 expert consultations, and 2 coming soon (Parent & Baby Workshops, Mom & Baby Essentials).",
+    `- Areas served in ${OPEN_CITY}: ${AREA_PAGES.map((a) => a.name).join(", ")}. Prices are the same in every area.`,
     "",
     "## Care groups",
     ...AUDIENCES.map((a) => `- [${a.title}](${SITE_URL}/for/${a.slug}): ${a.intro}`),
     "",
     "## Service details (what is included and not included)",
     ...SERVICES.map((s) => `- [${s.title}](${SITE_URL}/guide/${s.slug})${s.status === "soon" ? " (coming soon)" : ""}: ${s.short}`),
+    "",
+    "## Areas we serve (each has pages for every service, package, expert and add-on)",
+    ...AREA_PAGES.map((a) => `- [${a.name}](${SITE_URL}/areas/${a.slug}): ${a.hero} Service pages: ${SITE_URL}/areas/${a.slug}/<service>, add-ons: ${SITE_URL}/areas/${a.slug}/add-ons/<service>`),
+    "",
+    "## Care by your child's age",
+    ...AGE_STAGES.map((s) => `- [${s.name}: ${s.label}](${SITE_URL}/ages/${s.slug})`),
     "",
     "## Company",
     `- [About](${SITE_URL}/about): story, vision and philosophy`,
@@ -36,6 +45,8 @@ export async function GET() {
     "",
     "## The Journal (blog for moms and dads)",
     ...publishedPosts().map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`),
+    "",
+    `- Guides for every service in every area: ${SITE_URL}/blog/areas`,
     "",
     "## Frequently asked questions",
     ...faqs.flatMap(([q, a]) => [`### ${q}`, a, ""]),

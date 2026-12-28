@@ -4,7 +4,7 @@ import { refreshCatalogue } from "@/lib/catalogue";
 import { wa, OPEN_CITY } from "@/lib/data";
 import { SERVICES, getService, planOf, actionOf, ACTION_LABEL, hasPrice } from "@/lib/audience";
 import { AREA_PAGES, getArea } from "@/lib/areas";
-import { comboMeta, comboCopy, comboFaqs, comboParams, isIndexed, bookable } from "@/lib/areaServices";
+import { comboMeta, comboCopy, comboFaqs, areaServiceLd, comboParams, isIndexed, bookable } from "@/lib/areaServices";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
@@ -45,6 +45,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={faqLd(faqs)} />
+      <JsonLd data={areaServiceLd(a, s, `/areas/${a.slug}/${s.slug}`)} />
       <PageHero
         eyebrow={`Little Heaven · ${a.name}, ${OPEN_CITY}`}
         title={c.hero}
@@ -55,6 +56,7 @@ export default async function Page({ params }) {
         <PlanButton plan={planOf(s)} mode={actionOf(s)} className="btn btn-primary">{ACTION_LABEL[actionOf(s)]}</PlanButton>
         <a className="btn btn-ghost" href={msg} target="_blank" rel="noopener noreferrer">MESSAGE US FROM {a.name.toUpperCase()}</a>
         <Link className="link-btn" href={`/guide/${s.slug}`}>Full details</Link>
+        {s.kind === "service" && <Link className="link-btn" href={`/areas/${a.slug}/add-ons/${s.slug}`}>Add it to a package</Link>}
       </div>
 
       <section className="section">
