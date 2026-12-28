@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { buildMeta, faqLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/data";
 import { getService } from "@/lib/audience";
+import { AREA_PAGES } from "@/lib/areas";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CTA } from "@/components/Sections";
@@ -67,6 +68,9 @@ export default async function Page({ params }) {
               <h2>Quick answers</h2>
               {p.faqs.map(([q, a]) => <details key={q} className="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
             </>
+          )}
+          {p.area && AREA_PAGES.find((a) => a.slug === p.area) && (
+            <p className="related">Care at home in this area: <Link href={`/areas/${p.area}`}>{AREA_PAGES.find((a) => a.slug === p.area).name}</Link></p>
           )}
           {related.length > 0 && (
             <p className="related">Related: {related.map((c, i) => <span key={c.slug}>{i > 0 && " · "}<Link href={`/guide/${c.slug}`}>{c.title}</Link></span>)}</p>
