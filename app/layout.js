@@ -3,6 +3,9 @@ import Script from "next/script";
 
 // Optional: set NEXT_PUBLIC_GA_ID (GA4, e.g. G-XXXXXXXXXX) and GOOGLE_SITE_VERIFICATION (Search Console token) in .env.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// Google Tag Manager container (public ID). Override with NEXT_PUBLIC_GTM_ID, or set it to "off" to disable.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-585SRFMK";
+const GTM_ON = GTM_ID && GTM_ID !== "off";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -64,7 +67,14 @@ export default async function RootLayout({ children }) {
     <html lang="en-IN" className={`${body.variable} ${heading.variable} ${price.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        {GA_ID && (
+        {GTM_ON && (
+          <>
+            <Script id="gtm" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}</Script>
+            <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
+            <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>
+          </>
+        )}
+        {GA_ID && !GTM_ON && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
             <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}</Script>
