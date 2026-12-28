@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { refreshCatalogue } from "@/lib/catalogue";
 import { notFound } from "next/navigation";
 import { buildMeta, faqLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/data";
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function Page({ params }) {
+  await refreshCatalogue();
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) notFound();

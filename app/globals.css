@@ -2356,3 +2356,20 @@ details:not(.co-more)>summary svg{width:1.1rem;height:1.1rem;color:#315C91}
 details:not(.co-more)>p{margin:0;padding:0 2.5rem 1.2rem .25rem;font-size:.9375rem;line-height:1.7;color:#4A5D75}
 details:not(.co-more)[open]>summary{color:#142D52}
 @media (max-width:760px){details:not(.co-more)>summary{font-size:.9375rem;padding:1rem 0}details:not(.co-more)>p{padding:0 1.5rem 1.1rem 0;font-size:.875rem}}
+
+/* Packages link in the header: phones already have it in the bottom bar */
+@media (max-width:760px){.subbar a.sub-packages{display:none}}
+
+/* Skeleton loaders (shown while plans and prices load) */
+.sk{display:block;background:linear-gradient(90deg,#EAF0F8 25%,#F5F7FA 37%,#EAF0F8 63%);background-size:400% 100%;animation:sk-shimmer 1.4s ease infinite;border-radius:.5rem;max-width:100%}
+@keyframes sk-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.sk-gap{margin:.9rem 0}
+.sk-hero{background:#EAF0F8;padding:2.2rem 0 2.6rem}
+.sk-hero .container{display:grid;gap:.7rem}
+.sk-hero .sk{background:linear-gradient(90deg,#DCE6F3 25%,#EAF0F8 37%,#DCE6F3 63%);background-size:400% 100%}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.sk-card{display:grid;gap:.7rem;align-content:start;padding:1.25rem;border:1px solid #DCE4EF;border-radius:1rem;background:#fff}
+.sk-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.4rem}
+.sk-pdp{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media (min-width:900px){.sk-pdp{grid-template-columns:1.1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}

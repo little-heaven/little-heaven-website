@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Icon from "./Icon";
 import { BRAND, OPEN_CITY } from "@/lib/data";
-import { AUDIENCES, NAV_LABEL, servicesFor } from "@/lib/audience";
+import { AUDIENCES, NAV_LABEL, servicesFor, applyCatalogue } from "@/lib/audience";
 import CarePanel from "./CarePanel";
 
 // Sub-header: one button per family group (Baby Care, Mom Care, Baby & Mom), each opening a
 // mega-menu of its services with a photo and a short description, then the Journal.
-export default function Nav() {
+export default function Nav({ catalogue }) {
+  applyCatalogue(catalogue); // same data the server rendered with, so the menus match after hydration
   const path = usePathname();
   const onJournal = path.startsWith("/blog");
   return (
@@ -33,6 +34,7 @@ export default function Nav() {
       </div>
       <nav className="subbar" aria-label="Main sections">
         <div className="container subbar-in">
+          <Link href="/packages" className="sub-item sub-packages">Packages</Link>
           {AUDIENCES.map((a) => <MegaMenu key={a.slug} audience={a} />)}
           <Link href="/blog" className={"sub-item" + (onJournal ? " on" : "")}>Journal</Link>
         </div>

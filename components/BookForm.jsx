@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { wa, GENERAL, OPEN_CITY } from "@/lib/data";
-import { AUDIENCES, SERVICES, getService } from "@/lib/audience";
+import { AUDIENCES, SERVICES, getService, applyCatalogue } from "@/lib/audience";
 import Icon from "./Icon";
 
 // A button that opens the booking builder with a service already chosen.
@@ -50,7 +50,9 @@ function check(v) {
   return e;
 }
 
-export default function BookForm() {
+export default function BookForm({ catalogue }) {
+  applyCatalogue(catalogue);
+  const [sending, setSending] = useState(false);
   const [group, setGroup] = useState("");
   const [pkg, setPkg] = useState(""); // package slug, "custom", or "none" (individual services only)
   const [addons, setAddons] = useState([]);
@@ -109,8 +111,9 @@ export default function BookForm() {
   const goDetails = () => { setCur("details"); setTimeout(() => formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 0); };
   const place = () => detailsReady && formRef.current?.requestSubmit();
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
+    if (sending) return;
     if (!detailsReady) { setTouched({ name: true, phone: true, city: true, start: true, need: true }); return; }
     const f = new FormData(e.currentTarget);
     const lines = [`Hi Little Heaven! I'm ${f.get("name")} (+91 ${cleanPhone(String(f.get("phone")))}), ${f.get("city") || "city n/a"}.`];
@@ -128,7 +131,29 @@ export default function BookForm() {
     if (f.get("start")) lines.push(`Preferred start date: ${f.get("start")}`);
     if (f.get("age")) lines.push(`Baby / child's age: ${f.get("age")}`);
     if (f.get("notes")) lines.push(`Notes: ${f.get("notes")}`);
-    window.open(wa(lines.join("\n")), "_blank", "noopener");
+    // Save the lead in the CRM first, then hand the visitor to WhatsApp. A CRM hiccup never blocks the WhatsApp step.
+    const target = wa(lines.join("\n"));
+    const crm = process.env.NEXT_PUBLIC_CRM_URL;
+    if (crm) {
+      setSending(true);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        await fetch(`${crm.replace(/\/$/, "")}/api/capture`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: ctrl.signal,
+          body: JSON.stringify({
+            name: f.get("name"), phone: f.get("phone"), city: f.get("city"), website: f.get("website") || "",
+            plan: pkgLabel || (group ? groupTitle : GENERAL), mode: custom ? "Custom plan" : group ? groupTitle : "",
+            need: [custom && need.trim() ? need.trim() : "", chosenAddons.length ? `Add-ons: ${chosenAddons.map((s) => s.title).join(", ")}` : "", f.get("notes") || ""].filter(Boolean).join(" | "),
+            startDate: f.get("start") || "", source: "Website /book",
+          }),
+        });
+      } catch { /* continue to WhatsApp */ }
+      clearTimeout(timer);
+    }
+    window.location.href = target;
   }
 
   return (
@@ -207,9 +232,10 @@ export default function BookForm() {
               <label>Preferred start date<input name="start" type="date" min={today()} value={start} onChange={(e) => setStart(e.target.value)} onBlur={() => touch("start")} {...bad("start")} />{errMsg("start")}</label>
               <label>Baby / child's age<input name="age" maxLength={40} placeholder="e.g. 3 months" /></label>
             </div>
+            <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
             <label>Anything we should know?<textarea name="notes" rows={3} maxLength={500} placeholder="Timings, languages, area, special needs..." /></label>
           </details>
-          <button className="btn btn-primary co-next" type="submit" disabled={!detailsReady}>SEND ON WHATSAPP</button>
+          <button className="btn btn-primary co-next" type="submit" disabled={!detailsReady || sending}>{sending ? "SENDING..." : "SEND ON WHATSAPP"}</button>
           {!detailsReady && <p className="hint">Add your name and phone number to send.</p>}
         </Step>
       </div>

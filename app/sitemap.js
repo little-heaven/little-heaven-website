@@ -1,9 +1,13 @@
-import { SITE_URL } from "@/lib/data";
+import { SITE_URL, CONTENT_UPDATED } from "@/lib/data";
+import { refreshCatalogue } from "@/lib/catalogue";
 import { publishedPosts } from "@/lib/blog";
 import { AUDIENCES, SERVICES } from "@/lib/audience";
 
-export default function sitemap() {
-  const now = new Date();
+export const revalidate = 60;
+
+export default async function sitemap() {
+  await refreshCatalogue();
+  const now = new Date(CONTENT_UPDATED);
   const entry = (path, priority, changeFrequency = "monthly") => ({ url: SITE_URL + path, lastModified: now, changeFrequency, priority });
   return [
     entry("", 1, "weekly"),

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { refreshCatalogue } from "@/lib/catalogue";
 import { pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/data";
 import { AUDIENCES, SERVICES, priceFrom } from "@/lib/audience";
@@ -11,7 +12,10 @@ import { PageHero, Head, AddOnsBand, CTA } from "@/components/Sections";
 
 export const metadata = pageMeta("packages");
 
-export default function Page() {
+export const revalidate = 60;
+
+export default async function Page() {
+  await refreshCatalogue();
   // Each package is listed once, under its first care group.
   const groups = AUDIENCES.map((a) => ({ a, list: SERVICES.filter((s) => s.kind === "package" && s.audiences[0] === a.slug && s.status !== "soon") })).filter((g) => g.list.length);
   const all = groups.flatMap((g) => g.list);

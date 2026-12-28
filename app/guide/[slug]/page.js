@@ -1,4 +1,5 @@
 import PriceTag from "@/components/PriceTag";
+import { refreshCatalogue } from "@/lib/catalogue";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY, wa } from "@/lib/data";
@@ -14,23 +15,33 @@ import ServiceArt from "@/components/ServiceArt";
 import CompareTable from "@/components/CompareTable";
 
 
-export function generateStaticParams() {
+export const revalidate = 60;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  await refreshCatalogue();
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }) {
+  await refreshCatalogue();
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  const facts = [s.duration, s.booking].filter(Boolean).join(", ");
-  const description = `${s.short} ${facts ? facts + ". " : ""}What's included and what's not, at home in ${OPEN_CITY}. ${hasPrice(s) ? priceLine(s) + "." : "Pricing on enquiry."}`;
+  // Every service and package gets its own title and description. Override with metaTitle / metaDescription in data/services.json.
+  const priceBit = hasPrice(s) ? ` ${priceLine(s)}.` : s.status === "soon" ? " Coming soon." : "";
+  const description = s.metaDescription || `${s.short.replace(/\.$/, "")}.${priceBit} At home in ${OPEN_CITY}. See what is included.`;
+  const descShort = `${s.short.replace(/\.$/, "")}.${priceBit} At home in ${OPEN_CITY}.`;
   const photo = servicePhoto(s.slug);
-  return buildMeta({ title: serviceTitle(s), description: description.length > 158 ? description.slice(0, 157).replace(/\s+\S*$/, "") + "…" : description, path: `/guide/${s.slug}`, image: photo?.src });
+  const chosen = !s.metaDescription && description.length > 158 && descShort.length <= 158 ? descShort : description;
+  const finalDesc = chosen.length > 158 ? chosen.slice(0, 157).replace(/\s+\S*$/, "") + "…" : chosen;
+  return buildMeta({ title: s.metaTitle || serviceTitle(s), description: finalDesc, path: `/guide/${s.slug}`, image: photo?.src });
 }
 
 const TICK = <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>;
 
 export default async function Page({ params }) {
+  await refreshCatalogue();
   const { slug } = await params;
   const s = getService(slug);
   if (!s) notFound();

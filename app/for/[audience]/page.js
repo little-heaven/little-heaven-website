@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { refreshCatalogue } from "@/lib/catalogue";
 import { notFound } from "next/navigation";
 import { OPEN_CITY } from "@/lib/data";
 import PriceTag from "@/components/PriceTag";
@@ -13,11 +14,14 @@ import Icon from "@/components/Icon";
 import ServiceArt from "@/components/ServiceArt";
 import { PackageTable } from "@/components/CompareTable";
 
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return AUDIENCES.map((a) => ({ audience: a.slug }));
 }
 
 export async function generateMetadata({ params }) {
+  await refreshCatalogue();
   const { audience } = await params;
   const a = getAudience(audience);
   if (!a) return {};
@@ -37,6 +41,7 @@ const KIND_TEXT = {
 };
 
 export default async function Page({ params }) {
+  await refreshCatalogue();
   const { audience } = await params;
   const a = getAudience(audience);
   if (!a) notFound();

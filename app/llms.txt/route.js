@@ -1,12 +1,14 @@
 import { SITE_URL, BRAND, OPEN_CITY, CONTACT, faqs } from "@/lib/data";
+import { refreshCatalogue } from "@/lib/catalogue";
 import { publishedPosts } from "@/lib/blog";
 import { AUDIENCES, SERVICES } from "@/lib/audience";
 
 // /llms.txt: a plain-text summary for AI assistants and answer engines.
 // Built from the same data as the site, so it never goes out of date.
-export const dynamic = "force-static";
+export const revalidate = 60;
 
-export function GET() {
+export async function GET() {
+  await refreshCatalogue();
   const lines = [
     "# Little Heaven",
     "",

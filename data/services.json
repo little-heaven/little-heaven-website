@@ -1052,16 +1052,27 @@
       "duration": "Customised duration",
       "price": "From ₹1,099",
       "included": [
-        "Customised baby care",
-        "Customised mother care",
-        "Flexible caregiver hours",
-        "Baby developmental activities",
-        "Maternal wellness sessions",
-        "Expert consultations as selected",
-        "Dedicated care coordinator"
+        "Baby massage, bathing and skin care",
+        "Feeding assistance, diaper changing and sleep routine support",
+        "Postnatal massage and postpartum recovery support",
+        "Postnatal yoga, fitness and breathing exercises",
+        "Breastfeeding support, maternal nutrition and emotional wellbeing guidance",
+        "Sensory and developmental activities for your baby",
+        "Expert consultations as you select: paediatrician, gynaecologist, lactation, nutrition or physiotherapy",
+        "Flexible caregiver hours, from 2-hour visits",
+        "A dedicated care coordinator"
       ],
       "coversAddons": [
-        "sensory-development-activities"
+        "baby-massage",
+        "baby-bathing-hygiene",
+        "baby-massage-bathing-combo",
+        "sensory-development-activities",
+        "postnatal-massage",
+        "postnatal-yoga-fitness",
+        "breastfeeding",
+        "maternal-nutrition",
+        "postnatal-emotional",
+        "additional-caregiver-hours"
       ],
       "excluded": [
         "Medical diagnosis or treatment. Please see your doctor for any health concern.",

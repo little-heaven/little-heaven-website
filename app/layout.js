@@ -8,7 +8,8 @@ import Nav from "@/components/Nav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Footer } from "@/components/Sections";
 import { SITE_URL, COMPANY, CONTACT, AREAS } from "@/lib/data";
-import { SERVICES, AUDIENCES, getAudience } from "@/lib/audience";
+import { SERVICES, AUDIENCES, getAudience, slimCatalogue } from "@/lib/audience";
+import { refreshCatalogue } from "@/lib/catalogue";
 import { HOME } from "@/lib/seo";
 
 const body = Nunito({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body", display: "swap" });
@@ -48,17 +49,17 @@ const organization = {
   address: { "@type": "PostalAddress", streetAddress: "No. 42, 2nd Floor, 100 Feet Road, Indiranagar", addressLocality: "Bengaluru", addressRegion: "Karnataka", postalCode: "560038", addressCountry: "IN" },
   description: "Little Heaven operates city by city. All services are open in Bengaluru, Karnataka.",
   areaServed: [{ "@type": "City", name: "Bengaluru" }, ...AREAS.map((n) => ({ "@type": "Place", name: `${n}, Bengaluru` }))],
-  makesOffer: SERVICES.filter((s) => s.status === "available").map((s) => ({
-    "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, category: getAudience(s.audiences[0]).title },
-  })),
 };
 
-const website = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Little Heaven", description: HOME.description, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } };
-const jsonLd = { "@context": "https://schema.org", "@graph": [organization, website] };
+const website = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Little Heaven", alternateName: ["Little Heaven Bengaluru", "littleheaven.in"], description: HOME.description, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } };
+export const revalidate = 60; // plans and prices come from the CRM database, refreshed every minute
+const buildLd = () => ({ "@context": "https://schema.org", "@graph": [{ ...organization, makesOffer: SERVICES.filter((s) => s.status === "available").map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, category: getAudience(s.audiences[0]).title } })) }, website] });
 
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#142D52" };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  await refreshCatalogue();
+  const jsonLd = buildLd();
   return (
     <html lang="en-IN" className={`${body.variable} ${heading.variable} ${price.variable}`}>
       <body>
@@ -69,7 +70,7 @@ export default function RootLayout({ children }) {
             <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}</Script>
           </>
         )}
-        <Nav />
+        <Nav catalogue={slimCatalogue()} />
         <main>{children}</main>
         <Footer />
         <WhatsAppFloat />
