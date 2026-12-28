@@ -1,3 +1,4 @@
+import PriceTag from "./PriceTag";
 import Link from "next/link";
 import Image from "next/image";
 import Icon from "./Icon";
@@ -135,7 +136,7 @@ export function AddonScroller({ items }) {
             <ServiceArt slug={s.slug} size="card" />
             <span className="ac-body">
               <b>{s.title}</b>
-              <span className="ac-foot"><small>{s.booking || s.duration}</small><i aria-hidden="true">→</i></span>
+              <span className="ac-foot"><small>{s.duration}</small>{s.priceAmount && <PriceTag slug={s.slug} />}<i aria-hidden="true">→</i></span>
             </span>
           </Link>
         </li>

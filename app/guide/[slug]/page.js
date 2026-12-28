@@ -1,7 +1,8 @@
+import PriceTag from "@/components/PriceTag";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY, wa } from "@/lib/data";
-import { SERVICES, KIND_LABEL, servicesFor, getService, getAudience, faqsFor, serviceLd, serviceTitle, servicePhoto, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
+import { SERVICES, KIND_LABEL, servicesFor, getService, getAudience, faqsFor, serviceLd, serviceTitle, servicePhoto, hasPrice, priceLine, durationBadges, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { Head, CTA, AddonScroller } from "@/components/Sections";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }) {
   const s = getService(slug);
   if (!s) return {};
   const facts = [s.duration, s.booking].filter(Boolean).join(", ");
-  const description = `${s.short} ${facts ? facts + ". " : ""}What's included and what's not, at home in ${OPEN_CITY}. Pricing on enquiry.`;
+  const description = `${s.short} ${facts ? facts + ". " : ""}What's included and what's not, at home in ${OPEN_CITY}. ${hasPrice(s) ? priceLine(s) + "." : "Pricing on enquiry."}`;
   const photo = servicePhoto(s.slug);
   return buildMeta({ title: serviceTitle(s), description: description.length > 158 ? description.slice(0, 157).replace(/\s+\S*$/, "") + "…" : description, path: `/guide/${s.slug}`, image: photo?.src });
 }
@@ -39,7 +40,7 @@ export default async function Page({ params }) {
   const isPkg = s.kind === "package";
   const faqs = faqsFor(s);
   const photo = servicePhoto(s.slug);
-  const showPrice = s.price && !/^(Pricing on enquiry|Free|Coming soon)/.test(s.price);
+  const showPrice = hasPrice(s);
 
   // Add-ons that are not already inside this package.
   const addonGroups = isPkg
@@ -64,11 +65,11 @@ export default async function Page({ params }) {
   const facts = [
     ["Care group", audiences.map((a) => a.title).join(", ")],
     ["Type", isPkg ? "Core care package" : s.kind === "expert" ? "Expert consultation" : s.kind === "soon" ? "Coming soon" : "Individual service or add-on"],
-    s.duration && ["Duration", s.duration],
+    durationBadges(s).length > 0 && ["Duration", durationBadges(s).join(", ")],
     s.booking && ["Booked", s.booking],
     s.ages && ["Ages", s.ages],
     ["Where", `At your home in ${OPEN_CITY}`],
-    ["Pricing", showPrice ? s.price : "On enquiry, shared on WhatsApp"],
+    ["Pricing", showPrice ? priceLine(s) : s.status === "soon" ? "Announced at launch" : "On enquiry, shared on WhatsApp"],
   ].filter(Boolean);
 
   return (
@@ -98,14 +99,15 @@ export default async function Page({ params }) {
 
               <ul className="pdp-pills">
                 {isSoon ? <li className="soon">Coming soon</li> : <li className="ok">Available in {OPEN_CITY}</li>}
-                {s.duration && <li>{s.duration}</li>}
+                {durationBadges(s).map((x) => <li key={x} className="dur-b">{x}</li>)}
                 {s.booking && <li>{s.booking}</li>}
                 {s.ages && <li>{s.ages}</li>}
               </ul>
 
               <div className="pdp-price">
-                <b>{showPrice ? s.price : "Pricing on enquiry"}</b>
-                <span>{isSoon ? "Tell us you are interested and we will message you at launch." : "Tell us what you need and we share the price on WhatsApp."}</span>
+                {showPrice ? <PriceTag slug={s.slug} className="big" /> : <b>{isSoon ? "Price at launch" : "Pricing on enquiry"}</b>}
+                {s.plans?.length > 0 && <ul className="pdp-plans">{s.plans.map((o) => <li key={o.label}><span>{o.label}</span><b>{o.price}</b></li>)}</ul>}
+                <span>{isSoon ? "Tell us you are interested and we will message you at launch." : s.priceNote ? s.priceNote.replace(/\.$/, "") + ". We confirm the final price when you enquire." : "We confirm the final price when you enquire."}</span>
               </div>
 
               <div className="pdp-incl">
@@ -208,7 +210,7 @@ export default async function Page({ params }) {
                 <li key={x.slug}>
                   <Link href={`/guide/${x.slug}`}>
                     <b>{x.title}</b>
-                    <span>{x.duration || x.booking}</span>
+                    <span>{durationBadges(x).join(" · ") || x.booking}</span>
                     <i aria-hidden="true">View details</i>
                   </Link>
                 </li>
@@ -266,7 +268,7 @@ export default async function Page({ params }) {
 
       {/* Phone: always-visible enquiry bar */}
       <div className="pdp-bar">
-        <div><b>{s.title}</b><span>{showPrice ? s.price : "Pricing on enquiry"}</span></div>
+        <div><b>{s.title}</b><span>{priceLine(s)}</span></div>
         <PlanButton plan={planOf(s)} mode={isSoon ? "enquire" : actionOf(s)} className="btn btn-primary">{ACTION_LABEL[actionOf(s)]}</PlanButton>
       </div>
     </>

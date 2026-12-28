@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OPEN_CITY } from "@/lib/data";
+import PriceTag from "@/components/PriceTag";
+import DurationBadges from "@/components/DurationBadges";
 import CardActions from "@/components/CardActions";
 import { AUDIENCES, KIND_LABEL, PACKAGE_COMPARISON, getService, getAudience, servicesFor, priceFrom, actionOf, planOf, ACTION_LABEL } from "@/lib/audience";
 import { buildMeta, faqLd } from "@/lib/seo";
@@ -94,13 +96,14 @@ function PackageCards({ items }) {
         <article key={p.slug} className="pkg-card">
           <header>
             <h3><Link href={`/guide/${p.slug}`}>{p.title}</Link></h3>
-            {p.duration && <em>{p.duration}</em>}
+            <DurationBadges s={p} />
           </header>
           <p className="pkg-short">{p.short}</p>
           <ul>
             {p.included.slice(0, 4).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
           </ul>
           {p.included.length > 4 && <p className="pkg-more">+ {p.included.length - 4} more included</p>}
+          <p className="pkg-price"><PriceTag slug={p.slug} /></p>
           <CardActions href={`/guide/${p.slug}`} plan={planOf(p)} />
         </article>
       ))}
@@ -119,8 +122,10 @@ function ServiceCards({ items }) {
           </div>
           <h3>{s.title}</h3>
           <p className="muted">{s.short}</p>
-          {(s.duration || s.booking) && <p className="card-price"><b>{s.duration || s.booking}</b></p>}
-          {priceFrom(s.slug) && <p className="card-price">{priceFrom(s.slug).text ? priceFrom(s.slug).text : <>From <b>{priceFrom(s.slug).value}</b> <small>{priceFrom(s.slug).unit}</small></>}</p>}
+          <div className="card-meta">
+            <DurationBadges s={s} />
+          </div>
+          {s.status !== "soon" && <p className="card-price">{priceFrom(s.slug) ? <PriceTag slug={s.slug} /> : <small>Pricing on enquiry</small>}</p>}
           <CardActions href={`/guide/${s.slug}`} plan={planOf(s)} mode={actionOf(s) === "notify" ? "enquire" : actionOf(s)} label={ACTION_LABEL[actionOf(s)]} />
         </article>
       ))}

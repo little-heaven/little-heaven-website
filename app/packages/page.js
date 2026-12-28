@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/data";
-import { AUDIENCES, SERVICES } from "@/lib/audience";
+import { AUDIENCES, SERVICES, priceFrom } from "@/lib/audience";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
+import PriceTag from "@/components/PriceTag";
+import DurationBadges from "@/components/DurationBadges";
 import CardActions from "@/components/CardActions";
 import { PageHero, Head, AddOnsBand, CTA } from "@/components/Sections";
 
@@ -33,13 +35,14 @@ export default function Page() {
                 <article key={p.slug} className="pkg-card">
                   <header>
                     <h3><Link href={`/guide/${p.slug}`}>{p.title}</Link></h3>
-                    {p.duration && <em>{p.duration}</em>}
+                    <DurationBadges s={p} />
                   </header>
                   <p className="pkg-short">{p.short}</p>
                   <ul>
                     {p.included.slice(0, 4).map((x) => <li key={x}><span className="mk yes"><Icon name="check" size={12} stroke={3} /></span>{x}</li>)}
                   </ul>
                   {p.included.length > 4 && <p className="pkg-more">+ {p.included.length - 4} more included</p>}
+                  <p className="pkg-price"><PriceTag slug={p.slug} /></p>
                   <CardActions href={`/guide/${p.slug}`} plan={p.title} />
                 </article>
               ))}

@@ -16,7 +16,7 @@ export function GET() {
     `- Where we operate: city by city. All services are open in ${OPEN_CITY}.`,
     `- Brand promise: ${BRAND.motto}`,
     `- Contact: WhatsApp and phone ${CONTACT.phone}, email ${CONTACT.email}`,
-    `- Booking: every service starts with an enquiry. Pricing is shared on enquiry, and we continue on WhatsApp.`,
+    `- Booking: every service starts with an enquiry. Prices are listed on each service page and confirmed on enquiry, and we continue on WhatsApp.`,
     "- Offerings: 5 core care packages, 17 individual services and add-ons, 5 expert consultations, and 2 coming soon (Parent & Baby Workshops, Mom & Baby Essentials).",
     "",
     "## Care groups",

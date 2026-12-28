@@ -12,7 +12,7 @@
       "photo": "baby-massage",
       "short": "Gentle infant massage, with simple techniques you can keep up at home.",
       "booking": "Per session",
-      "price": "Pricing on enquiry",
+      "price": "₹399",
       "included": [
         "Demonstration of gentle massage strokes suited to your baby's age",
         "Guidance on when and how long to massage",
@@ -75,7 +75,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "30 min",
+      "priceAmount": 399,
+      "priceUnit": "per session"
     },
     {
       "slug": "baby-hydrotherapy",
@@ -89,7 +92,7 @@
       "short": "Gentle, guided warm-water sessions that support relaxation, sleep and early movement, after safety checks.",
       "ages": "Start only with your paediatrician's go-ahead",
       "booking": "Per session",
-      "price": "Pricing on enquiry",
+      "price": "₹1,499",
       "included": [
         "A warm-water session led by a trained practitioner",
         "Gentle movement and massage in the water",
@@ -156,7 +159,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "30 min slot",
+      "priceAmount": 1499,
+      "priceUnit": "per session"
     },
     {
       "slug": "postnatal-massage",
@@ -169,7 +175,7 @@
       "photo": "postnatal-massage",
       "short": "Hands-on postnatal massage at home, to ease tension and support recovery after delivery.",
       "booking": "Per session",
-      "price": "Pricing on enquiry",
+      "price": "₹849",
       "included": [
         "Postnatal massage by a trained therapist at home",
         "Gentle techniques paced to your recovery",
@@ -230,7 +236,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "60 min",
+      "priceAmount": 849,
+      "priceUnit": "per session"
     },
     {
       "slug": "breastfeeding",
@@ -243,7 +252,7 @@
       "photo": "breastfeeding",
       "short": "One-to-one help with latch, positioning, milk supply and painful feeding, at home or online.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹1,299",
       "included": [
         "Latch and positioning assessment",
         "Help with milk supply concerns",
@@ -304,7 +313,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "45 min",
+      "priceAmount": 1299,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "postnatal-emotional",
@@ -317,7 +329,7 @@
       "photo": "postnatal-emotional",
       "short": "Confidential check-ins and support for the emotional side of new parenthood. Being confirmed before launch.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹1,099",
       "included": [
         "A confidential one-to-one check-in with a qualified counsellor (proposed)",
         "A referral to a psychiatrist or doctor when needed (proposed)",
@@ -376,7 +388,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "45-60 min",
+      "priceAmount": 1099,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "parent-baby-workshops",
@@ -464,7 +479,7 @@
       "photo": "milestones",
       "short": "Help planning and hosting the little milestones that matter, simply and without stress.",
       "booking": "Per event",
-      "price": "Pricing on enquiry",
+      "price": "₹3,299",
       "included": [
         "Planning help for first-month, six-month and first-year milestones",
         "Simple venue and décor ideas",
@@ -522,7 +537,11 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "Custom duration",
+      "priceAmount": 3299,
+      "priceUnit": "per event",
+      "priceNote": "Basic setup price"
     },
     {
       "slug": "essentials",
@@ -603,7 +622,7 @@
       "short": "Hourly care for your newborn or infant by a trained caregiver, in blocks of 2, 4 or 8 hours.",
       "ages": "Birth to under 1 year",
       "duration": "2, 4 or 8 hours",
-      "price": "Pricing on enquiry",
+      "price": "From ₹549",
       "included": [
         "Newborn care assistance",
         "Baby massage",
@@ -679,7 +698,27 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "plans": [
+        {
+          "label": "2 hours",
+          "price": "₹549",
+          "amount": 549
+        },
+        {
+          "label": "4 hours",
+          "price": "₹1,049",
+          "amount": 1049
+        },
+        {
+          "label": "8 hours",
+          "price": "₹1,599",
+          "amount": 1599
+        }
+      ],
+      "priceAmount": 549,
+      "priceUnit": "per visit",
+      "priceFrom": true
     },
     {
       "slug": "toddler-childcare",
@@ -693,7 +732,7 @@
       "short": "Full-day care with a dedicated caregiver, with play, learning and a steady daily routine.",
       "ages": "1 to 5 years",
       "duration": "8, 10 or 24 hours",
-      "price": "Pricing on enquiry",
+      "price": "From ₹1,399",
       "included": [
         "Dedicated caregiver",
         "Feeding assistance",
@@ -763,7 +802,27 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "plans": [
+        {
+          "label": "8 hours",
+          "price": "₹1,399",
+          "amount": 1399
+        },
+        {
+          "label": "10 hours",
+          "price": "₹1,499",
+          "amount": 1499
+        },
+        {
+          "label": "24 hours",
+          "price": "₹2,899",
+          "amount": 2899
+        }
+      ],
+      "priceAmount": 1399,
+      "priceUnit": "per day",
+      "priceFrom": true
     },
     {
       "slug": "postnatal-mother-care",
@@ -776,7 +835,7 @@
       "photo": "postnatal-massage",
       "short": "A complete recovery package for you: massage, gentle fitness, feeding support, nutrition and emotional wellbeing.",
       "duration": "Single session, 15 or 30 sessions",
-      "price": "Pricing on enquiry",
+      "price": "From ₹949",
       "included": [
         "Postpartum recovery support",
         "Postnatal massage",
@@ -851,7 +910,28 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "plans": [
+        {
+          "label": "Single session",
+          "price": "₹949",
+          "amount": 949
+        },
+        {
+          "label": "15 sessions",
+          "price": "₹10,499",
+          "amount": 10499
+        },
+        {
+          "label": "30 sessions",
+          "price": "₹18,499",
+          "amount": 18499
+        }
+      ],
+      "priceAmount": 949,
+      "priceUnit": "per session",
+      "priceNote": "60-90 min per session. Prices for 15 and 30 sessions are package totals.",
+      "priceFrom": true
     },
     {
       "slug": "baby-and-mom-care",
@@ -864,7 +944,7 @@
       "photo": "family-support",
       "short": "Care for newborn and mother together, for the first weeks at home.",
       "duration": "15 or 30 days",
-      "price": "Pricing on enquiry",
+      "price": "From ₹14,499",
       "included": [
         "Newborn and infant care",
         "Baby massage and bathing",
@@ -941,7 +1021,23 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "plans": [
+        {
+          "label": "15 days",
+          "price": "₹14,499",
+          "amount": 14499
+        },
+        {
+          "label": "30 days",
+          "price": "₹23,499",
+          "amount": 23499
+        }
+      ],
+      "priceAmount": 14499,
+      "priceUnit": "for 15 days",
+      "priceNote": "Package totals. Pricing assumes a 2-hour daily visit.",
+      "priceFrom": true
     },
     {
       "slug": "personalised-mother-baby-care",
@@ -954,7 +1050,7 @@
       "photo": "parent-baby-workshops",
       "short": "A care plan built around your family, with flexible hours and a dedicated care coordinator.",
       "duration": "Customised duration",
-      "price": "Pricing on enquiry",
+      "price": "From ₹1,099",
       "included": [
         "Customised baby care",
         "Customised mother care",
@@ -1019,7 +1115,11 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "priceAmount": 1099,
+      "priceUnit": "per 2-hour visit",
+      "priceNote": "Built around your family. Quote shared on enquiry.",
+      "priceFrom": true
     },
     {
       "slug": "baby-bathing-hygiene",
@@ -1032,7 +1132,7 @@
       "photo": "baby-hydrotherapy",
       "short": "A trained caregiver bathes your baby and handles everyday hygiene, with tips you can reuse.",
       "booking": "Per session",
-      "price": "Pricing on enquiry",
+      "price": "₹399",
       "included": [
         "A gentle bath suited to your baby's age",
         "Cord, skin and nappy-area care",
@@ -1083,7 +1183,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "30 min",
+      "priceAmount": 399,
+      "priceUnit": "per session"
     },
     {
       "slug": "baby-massage-bathing-combo",
@@ -1096,7 +1199,7 @@
       "photo": "baby-massage",
       "short": "A gentle massage followed by a warm bath, in one visit.",
       "booking": "Per session",
-      "price": "Pricing on enquiry",
+      "price": "₹749",
       "included": [
         "Massage with strokes suited to your baby's age",
         "A warm bath straight after",
@@ -1146,7 +1249,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "60 min",
+      "priceAmount": 749,
+      "priceUnit": "per session"
     },
     {
       "slug": "hourly-babysitting",
@@ -1159,7 +1265,7 @@
       "photo": "nanny-care",
       "short": "A trained, verified caregiver for the hours you need, whether you are working, resting or out.",
       "booking": "Per hour",
-      "price": "Pricing on enquiry",
+      "price": "₹279",
       "included": [
         "A verified and trained caregiver",
         "Feeding, nappy changes and settling",
@@ -1211,7 +1317,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "60 min",
+      "priceAmount": 279,
+      "priceUnit": "per hour"
     },
     {
       "slug": "sensory-development-activities",
@@ -1224,7 +1333,7 @@
       "photo": "cognitive-play",
       "short": "Play sessions with textures, sounds, colours and movement that suit your baby's age.",
       "booking": "Per session",
-      "price": "Pricing on enquiry",
+      "price": "₹599",
       "included": [
         "Age-suited sensory play led by a trained caregiver",
         "Simple activities for you to repeat at home",
@@ -1276,7 +1385,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "45 min",
+      "priceAmount": 599,
+      "priceUnit": "per session"
     },
     {
       "slug": "night-nanny-support",
@@ -1289,7 +1401,7 @@
       "photo": "baby-sleep-consult",
       "short": "A trained night nanny handles feeds, nappies and settling, so you can sleep.",
       "booking": "Per night",
-      "price": "Pricing on enquiry",
+      "price": "₹1,599",
       "included": [
         "Overnight care at your home",
         "Night feeds, burping and nappy changes",
@@ -1340,7 +1452,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "8-10 hr, as agreed",
+      "priceAmount": 1599,
+      "priceUnit": "per night"
     },
     {
       "slug": "postnatal-yoga-fitness",
@@ -1353,7 +1468,7 @@
       "photo": "postnatal-movement",
       "short": "Gentle yoga, breathing and strength work to rebuild your body after birth.",
       "booking": "Per session",
-      "price": "Pricing on enquiry",
+      "price": "₹999",
       "included": [
         "A session planned around how you delivered and how you feel",
         "Breathing, posture and core-safe movement",
@@ -1408,7 +1523,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "60 min",
+      "priceAmount": 999,
+      "priceUnit": "per session"
     },
     {
       "slug": "postpartum-physiotherapy",
@@ -1421,7 +1539,7 @@
       "photo": "postnatal-movement",
       "short": "A physiotherapist assesses your recovery and guides you on pelvic floor, back and core strength.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹999",
       "included": [
         "An assessment of your recovery",
         "Pelvic floor and core guidance",
@@ -1472,7 +1590,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "45 min",
+      "priceAmount": 999,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "mother-baby-massage-combo",
@@ -1485,7 +1606,7 @@
       "photo": "postnatal-massage",
       "short": "Postnatal massage for you and a gentle massage for your baby, in one home visit.",
       "booking": "Per visit",
-      "price": "Pricing on enquiry",
+      "price": "₹1,099",
       "included": [
         "Postnatal massage for mom",
         "Gentle massage for baby",
@@ -1538,7 +1659,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "90 min",
+      "priceAmount": 1099,
+      "priceUnit": "per visit"
     },
     {
       "slug": "additional-caregiver-hours",
@@ -1551,7 +1675,7 @@
       "photo": "family-support",
       "short": "Extra caregiver hours on top of any care package, whenever you need more help.",
       "booking": "Per hour",
-      "price": "Pricing on enquiry",
+      "price": "₹249",
       "included": [
         "A verified, trained caregiver for the extra hours",
         "Baby care and support for mom, as your plan needs",
@@ -1602,7 +1726,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "60 min",
+      "priceAmount": 249,
+      "priceUnit": "per hour"
     },
     {
       "slug": "maternal-nutrition",
@@ -1615,7 +1742,7 @@
       "photo": "nutrition",
       "short": "Diet guidance for your recovery and breastfeeding, in a one-to-one consultation.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹899",
       "included": [
         "A one-to-one consultation with a nutrition expert, online or at home",
         "Diet for your recovery and breastfeeding",
@@ -1673,7 +1800,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "30 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "paediatrician",
@@ -1687,7 +1817,7 @@
       "photo": "online-consult",
       "short": "Talk to a paediatrician about your baby's health, growth, feeding and development.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹899",
       "included": [
         "A consultation with a paediatrician",
         "Advice on growth, feeding, sleep and development",
@@ -1736,7 +1866,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "30 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "gynaecologist",
@@ -1750,7 +1883,7 @@
       "photo": "online-consult",
       "short": "Talk to a gynaecologist about your recovery and health after birth.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹999",
       "included": [
         "A consultation with a gynaecologist",
         "Advice on postpartum recovery and health",
@@ -1799,7 +1932,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "30 min",
+      "priceAmount": 999,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "lactation-consultant",
@@ -1813,7 +1949,7 @@
       "photo": "breastfeeding",
       "short": "One-to-one guidance on latch, milk supply and feeding challenges.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹1,299",
       "included": [
         "A consultation with a lactation consultant",
         "Latch, positioning and supply guidance",
@@ -1862,7 +1998,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "45 min",
+      "priceAmount": 1299,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "nutritionist",
@@ -1877,7 +2016,7 @@
       "photo": "nutrition",
       "short": "Diet guidance for mom's recovery and breastfeeding, and for baby's feeding stage.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹899",
       "included": [
         "A consultation with a nutrition expert",
         "Diet for mom's recovery and breastfeeding",
@@ -1927,7 +2066,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "30 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
     },
     {
       "slug": "physiotherapist",
@@ -1940,7 +2082,7 @@
       "photo": "postnatal-movement",
       "short": "Expert physiotherapy guidance on pain, posture and strength after birth.",
       "booking": "Per consultation",
-      "price": "Pricing on enquiry",
+      "price": "₹899",
       "included": [
         "A consultation with a physiotherapist",
         "Assessment of pain, posture and core strength",
@@ -1989,7 +2131,10 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "duration": "45 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
     }
   ],
   "packageComparison": {

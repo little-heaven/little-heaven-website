@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DurationBadges from "./DurationBadges";
 import { AUDIENCES, servicesFor } from "@/lib/audience";
 
 const SUB = { baby: "Newborn to 5 years", mom: "Recovery and wellbeing", "baby-and-mom": "Care for both of you" };
@@ -42,7 +43,7 @@ export default function CareLinks({ highlight, compact = false, title = "Explore
               <p className="clc-sub">{SUB[a.slug]}</p>
               <p className="clc-l">Care packages</p>
               <ul>
-                {pk.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}><span>{s.title}</span>{s.duration && <em>{s.duration}</em>}</Link></li>)}
+                {pk.map((s) => <li key={s.slug}><Link href={`/guide/${s.slug}`}><span>{s.title}</span><DurationBadges s={s} /></Link></li>)}
               </ul>
               {more.length > 0 && <p className="clc-more">+ {more.length} add-ons and consultations</p>}
               <Link href={`/for/${a.slug}`} className="clc-btn">See {a.title} <span>→</span></Link>

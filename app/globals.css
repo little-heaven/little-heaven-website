@@ -2286,3 +2286,42 @@ body{overflow-x:clip}
 .svc-grid.compact .card-actions{margin:auto .75rem .85rem}
 .svc-grid.compact .card-actions .btn{display:none}
 .svc-grid.compact .card-actions .link-btn{font-size:.75rem}
+
+/* Duration badges, prices */
+.dur{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+.dur em{font:700 .6875rem var(--sans);font-style:normal;padding:.22rem .6rem;border-radius:5rem;background:#EAF0F8;color:#315C91;white-space:nowrap}
+.pkg-card header .dur{flex-basis:100%}
+.card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin:.2rem 0 0}
+.card-meta small{color:#62748A;font-size:.75rem;font-weight:600}
+.pkg-price{margin:.5rem 0 0;font-size:.8125rem;color:#62748A}
+.pkg-price b{font:500 1.25rem var(--serif);color:#142D52}
+.card-price small{font-weight:600}
+.pdp-price b small{font:600 .8125rem var(--sans);color:#62748A}
+.pdp-plans{list-style:none;margin:.55rem 0 .35rem;padding:0;display:grid;gap:.3rem}
+.pdp-plans li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem .75rem;border-radius:.5rem;background:#F5F7FA;font-size:.875rem;color:#2A3F5C}
+.pdp-plans li b{display:inline;font:700 .9375rem var(--sans);color:#142D52}
+.clc .dur em,.cp-col .dur em{font-size:.625rem;padding:.15rem .5rem}
+.cp-from{display:block;font:600 .8125rem var(--sans);color:#62748A;margin:.15rem 0 .1rem}
+.cp-from b{font:700 1rem var(--sans);color:#142D52}
+.sub-mega .cp-from{font-size:.75rem}
+.sub-mega .cp-from b{font-size:.8125rem}
+
+/* One price style everywhere */
+.ptag{font:600 .8125rem var(--sans);color:#62748A}
+.ptag i{font-style:normal;margin-right:.1rem}
+.ptag b{font:500 1.25rem var(--serif);color:#142D52}
+.ptag small{font-size:.75rem;color:#62748A}
+.ptag.big b{font-size:1.6rem}
+.pdp-price .ptag b{display:inline;font-size:1.6rem}
+.cp-from{margin:.15rem 0}
+.cp-from .ptag b,.sub-mega .cp-from .ptag b{font-size:1.0625rem}
+.addon-card .ac-foot{gap:.5rem}
+.addon-card .ac-foot .ptag b{font-size:1rem}
+.addon-card .ac-foot .ptag{margin-left:auto}
+.card-price .ptag b{font-size:1.125rem}
+
+/* Prices always in Roboto */
+:root{--price:var(--font-price),Roboto,system-ui,sans-serif}
+.ptag,.ptag *,.cp-from,.pkg-price,.pkg-price *,.card-price,.card-price *,.pdp-plans,.pdp-plans *,.pdp-price .ptag,.pdp-bar div span,.addon-card .ac-foot .ptag *{font-family:var(--price)!important}
+.ptag b{font-weight:500}
+.ptag.big b{font-weight:700}

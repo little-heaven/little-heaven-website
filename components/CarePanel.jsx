@@ -1,4 +1,6 @@
 import Link from "next/link";
+import DurationBadges from "./DurationBadges";
+import PriceTag from "./PriceTag";
 import Icon from "./Icon";
 
 // One care group at a glance, shared by the header dropdown and the home tabs.
@@ -16,7 +18,8 @@ export default function CarePanel({ audience, packages, addons }) {
           <div className="cp-cols" style={{ "--n": packages.length }}>
             {packages.map((p) => (
               <Link key={p.slug} href={`/guide/${p.slug}`} className="cp-col">
-                <span className="cp-head"><b>{p.title}</b>{p.duration && <em>{p.duration}</em>}</span>
+                <span className="cp-head"><b>{p.title}</b><DurationBadges s={p} /></span>
+                <span className="cp-from"><PriceTag slug={p.slug} /></span>
                 <span className="cp-short">{p.short}</span>
                 <ul style={{ "--rows": Math.ceil(p.included.length / 2) }}>{p.included.map((x) => <li key={x}><Icon name="check" size={13} stroke={3} />{x}</li>)}</ul>
                 {p.included.length > 4 && <span className="cp-more">+ {p.included.length - 4} more included</span>}

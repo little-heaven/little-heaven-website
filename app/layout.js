@@ -1,4 +1,4 @@
-import { Nunito, Young_Serif } from "next/font/google";
+import { Nunito, Young_Serif, Roboto } from "next/font/google";
 import Script from "next/script";
 
 // Optional: set NEXT_PUBLIC_GA_ID (GA4, e.g. G-XXXXXXXXXX) and GOOGLE_SITE_VERIFICATION (Search Console token) in .env.
@@ -12,6 +12,7 @@ import { SERVICES, AUDIENCES, getAudience } from "@/lib/audience";
 import { HOME } from "@/lib/seo";
 
 const body = Nunito({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body", display: "swap" });
+const price = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-price", display: "swap" });
 const heading = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-heading", display: "swap" });
 
 export const metadata = {
@@ -59,7 +60,7 @@ export const viewport = { width: "device-width", initialScale: 1, themeColor: "#
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={`${body.variable} ${heading.variable}`}>
+    <html lang="en-IN" className={`${body.variable} ${heading.variable} ${price.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {GA_ID && (
