@@ -485,7 +485,6 @@ export function Footer() {
           <div className="f-tiles">
             <a className="fc" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}><span className="fl">Call</span><span className="ft">{CONTACT.phone}</span></a>
             <a className="fc" href={`mailto:${CONTACT.email}`}><span className="fl">Email</span><span className="ft">{CONTACT.email}</span></a>
-            <a className="fc" href={wa("Hi Little Heaven, I'd like to know more.")} target="_blank" rel="noopener"><span className="fl">WhatsApp</span><span className="ft">Message our team</span></a>
             <p className="fc plain"><span className="fl">City</span><span className="ft">{OPEN_CITY}</span></p>
           </div>
         </div>
