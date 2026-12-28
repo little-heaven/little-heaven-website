@@ -15,6 +15,7 @@ import ServiceArt from "@/components/ServiceArt";
 import RelatedLinks from "@/components/RelatedLinks";
 import { AREA_PAGES } from "@/lib/areas";
 import { agesFor } from "@/lib/links";
+import { relatedByNeed } from "@/lib/needs";
 import { publishedPosts } from "@/lib/blog";
 import CompareTable from "@/components/CompareTable";
 
@@ -282,9 +283,10 @@ export default async function Page({ params }) {
 
       {s.status !== "soon" && (
         <RelatedLinks groups={[
+          { eyebrow: "Same need", title: `Care that goes with ${s.title.toLowerCase()}`, links: relatedByNeed(s.slug, 8).map((k) => getService(k)).filter(Boolean).map((x) => [x.title, `/guide/${x.slug}`]) },
           { eyebrow: "At your door", title: `${s.title} in your area`, links: AREA_PAGES.map((x) => [`${s.title} in ${x.name}`, `/areas/${x.slug}/${s.slug}`]) },
           ...(s.kind === "service" ? [{ eyebrow: "Add it to a package", title: `${s.title} as an add-on`, links: AREA_PAGES.slice(0, 6).map((x) => [`${x.name}`, `/areas/${x.slug}/add-ons/${s.slug}`]) }] : []),
-          { eyebrow: "From the Journal", title: `Reading about ${s.title.toLowerCase()}`, links: [...publishedPosts().filter((x) => (x.related || []).includes(s.slug) && !x.generated).slice(0, 4).map((x) => [x.title, `/blog/${x.slug}`]), [`Guides for ${s.title} by area`, `/blog/areas`]] },
+          { eyebrow: "From the Journal", title: `Reading about ${s.title.toLowerCase()}`, links: [...publishedPosts().filter((x) => (x.related || []).includes(s.slug) && !x.generated).slice(0, 6).map((x) => [x.title, `/blog/${x.slug}`]), [`Guides for ${s.title} by area`, `/blog/areas`]] },
           { eyebrow: "By age", title: "Care by your child's age", links: agesFor(s.slug).map((x) => [`${x.name}: ${x.label}`, `/ages/${x.slug}`]) },
         ]} />
       )}

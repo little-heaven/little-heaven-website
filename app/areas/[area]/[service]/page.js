@@ -12,6 +12,8 @@ import PriceTag from "@/components/PriceTag";
 import ServiceArt from "@/components/ServiceArt";
 import RelatedLinks from "@/components/RelatedLinks";
 import { agesFor, guideSlug, siblingAreas } from "@/lib/links";
+import { relatedByNeed, needsFor } from "@/lib/needs";
+import { publishedPosts } from "@/lib/blog";
 import DurationBadges from "@/components/DurationBadges";
 import { PlanButton } from "@/components/BookForm";
 import { PageHero, Head, CTA } from "@/components/Sections";
@@ -107,7 +109,9 @@ export default async function Page({ params }) {
 
       <RelatedLinks groups={[
         { eyebrow: "Read more", title: `${s.title} in ${a.name}: the guide`, links: [[`Read the ${a.name} guide to ${s.title}`, `/blog/${guideSlug(s.slug, a.slug, false)}`], ...(s.kind === "service" ? [[`${s.title} as an add-on in ${a.name}`, `/areas/${a.slug}/add-ons/${s.slug}`]] : []), [`${s.title}, full details`, `/guide/${s.slug}`], [`All care in ${a.name}`, `/areas/${a.slug}`]] },
-        { eyebrow: s.title, title: "Nearby areas", links: siblingAreas(a.slug, 5).map((x) => [`${s.title} in ${x.name}`, `/areas/${x.slug}/${s.slug}`]) },
+        { eyebrow: "Same need", title: `Care that goes with ${s.title.toLowerCase()} in ${a.name}`, links: relatedByNeed(s.slug, 8).map((k) => getService(k)).filter((x) => x && x.status !== "soon").map((x) => [`${x.title} in ${a.name}`, `/areas/${a.slug}/${x.slug}`]) },
+        { eyebrow: s.title, title: "Other areas we serve", links: AREA_PAGES.filter((x) => x.slug !== a.slug).map((x) => [`${s.title} in ${x.name}`, `/areas/${x.slug}/${s.slug}`]) },
+        { eyebrow: "From the Journal", title: `Reading about ${s.title.toLowerCase()}`, links: publishedPosts().filter((x) => (x.related || []).includes(s.slug)).slice(0, 5).map((x) => [x.title, `/blog/${x.slug}`]) },
         { eyebrow: "By age", title: "Care by your child's age", links: agesFor(s.slug).map((x) => [`${x.name}: ${x.label}`, `/ages/${x.slug}`]) },
       ]} />
 
